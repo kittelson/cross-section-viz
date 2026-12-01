@@ -4,6 +4,7 @@ import {
   type AlternativeConfigFormValues,
 } from '@/alternativeConfig';
 import { defaultCapacityScenarios, type CapacityScenario } from '@/capacity';
+import { devPrefill, isDevPrefillEnabled } from '@/devPrefill';
 import {
   defaultMinSafeDimension,
   type MinSafeDimensionState,
@@ -13,8 +14,11 @@ import {
   type ProjectDetailsFormValues,
 } from '@/projectDetails';
 
+const prefill = isDevPrefillEnabled();
+
 export const projectDetailsAtom = atom<ProjectDetailsFormValues>({
   ...defaultProjectDetails,
+  ...(prefill && devPrefill.projectDetails),
   goals: { ...defaultProjectDetails.goals },
 });
 
@@ -25,10 +29,13 @@ export type CrossSectionLocation = {
   lng: number;
 } | null;
 
-export const crossSectionLocationAtom = atom<CrossSectionLocation>(null);
+export const crossSectionLocationAtom = atom<CrossSectionLocation>(
+  prefill ? { ...devPrefill.crossSectionLocation } : null,
+);
 
 export const minSafeDimensionAtom = atom<MinSafeDimensionState>({
   ...defaultMinSafeDimension,
+  ...(prefill && devPrefill.minSafeDimension),
 });
 
 export const capacityScenariosAtom = atom<CapacityScenario[]>(
