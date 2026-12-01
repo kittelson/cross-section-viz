@@ -19,6 +19,17 @@ Fix the root cause, not the symptom.
 - When you present options, include at least one that removes the cause. Label each option **root-cause fix** or **workaround**.
 - If the right fix is bigger than the task, say so and propose it. Don't quietly ship the smaller patch.
 
+## Decisions
+
+Architecture decisions and their reasons live in `docs/decisions/` (index and
+template in `docs/decisions/README.md`). Read the relevant record before
+working against a rule below.
+
+The rules follow current decisions; they are not permanent. If a rule gets in
+the way of a better design, say so and propose the change. Don't work around
+it silently. When a change is agreed, add a new decision record that
+supersedes the old one, and update the rules here.
+
 ## Local development
 
 - `npm run dev` prefills required form fields that have no default
