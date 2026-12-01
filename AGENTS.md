@@ -18,3 +18,16 @@ Fix the root cause, not the symptom.
 - Don't fix things by suppressing, gating, or special-casing (flags, early returns, `try/catch` that swallows, `!important`, `@ts-expect-error`, retries, timeouts) unless the root cause is outside this repo or out of scope. When that happens, say so explicitly and name the real fix.
 - When you present options, include at least one that removes the cause. Label each option **root-cause fix** or **workaround**.
 - If the right fix is bigger than the task, say so and propose it. Don't quietly ship the smaller patch.
+
+## Local development
+
+- `npm run dev` prefills required form fields that have no default
+  (`src/devPrefill.ts`), so every step can be reached without filling forms.
+  It is switched on by `VITE_PREFILL_FORMS=true` in the committed
+  `.env.development`. Tests and production builds start empty.
+- To see empty forms as users do, set `VITE_PREFILL_FORMS=false` in
+  `.env.development.local` (not committed). Don't change the team default in
+  `.env.development` for personal preference.
+- A new required field with no default gets a value in `devPrefill` and a
+  check in `src/devPrefill.test.ts`.
+  ([0005](docs/decisions/0005-prefill-required-fields-in-dev.md))
