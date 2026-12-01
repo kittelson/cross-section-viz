@@ -1,10 +1,7 @@
 import { cn } from 'cn';
 import type { GoalEffect } from '@/components/GoalEffectsSummary';
 import { goalIcons } from '@/lib/iconHelpers';
-import {
-  ImpactGradeToLabel,
-  isPositiveImpactGrade,
-} from '@/suggestedEdits';
+import { ImpactGradeToLabel, isPositiveImpactGrade } from '@/suggestedEdits';
 
 export function GoalEffectsDetails({
   goalEffects,
