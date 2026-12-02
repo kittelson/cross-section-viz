@@ -1,11 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { cn } from '@/lib/utils';
@@ -43,6 +37,7 @@ export function Carousel<T>({
   className?: string;
 }) {
   const [pageIndex, setPageIndex] = useState(0);
+  const [direction, setDirection] = useState<'next' | 'previous'>('next');
   const [itemsPerPage, setItemsPerPage] = useState(1);
   const viewportRef = useRef<HTMLDivElement>(null);
 
@@ -55,6 +50,15 @@ export function Carousel<T>({
   const currentPage = pages[safePageIndex] ?? [];
   const canGoPrevious = safePageIndex > 0;
   const canGoNext = safePageIndex < pageCount - 1;
+
+  function goToPage(nextIndex: number) {
+    const clamped = Math.min(Math.max(nextIndex, 0), pageCount - 1);
+    if (clamped === safePageIndex) {
+      return;
+    }
+    setDirection(clamped > safePageIndex ? 'next' : 'previous');
+    setPageIndex(clamped);
+  }
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -100,19 +104,25 @@ export function Carousel<T>({
           className="shrink-0 border border-border shadow-sm"
           disabled={!canGoPrevious}
           aria-label={previousLabel}
-          onClick={() => setPageIndex((current) => Math.max(0, current - 1))}
+          onClick={() => goToPage(safePageIndex - 1)}
         >
           <ChevronLeft className="size-5" aria-hidden />
         </Button>
 
         <div
           ref={viewportRef}
-          className="min-w-0 flex-1"
+          className="min-w-0 flex-1 overflow-hidden"
           aria-live="polite"
           aria-atomic="false"
         >
           <div
-            className="grid"
+            key={safePageIndex}
+            className={cn(
+              'grid animate-in duration-500 fade-in-0 fill-mode-both motion-reduce:animate-none',
+              direction === 'next'
+                ? 'slide-in-from-right-8'
+                : 'slide-in-from-left-8',
+            )}
             style={{
               gap,
               gridTemplateColumns: `repeat(${itemsPerPage}, minmax(0, 1fr))`,
@@ -136,9 +146,7 @@ export function Carousel<T>({
           className="shrink-0 border border-border shadow-sm"
           disabled={!canGoNext}
           aria-label={nextLabel}
-          onClick={() =>
-            setPageIndex((current) => Math.min(pageCount - 1, current + 1))
-          }
+          onClick={() => goToPage(safePageIndex + 1)}
         >
           <ChevronRight className="size-5" aria-hidden />
         </Button>
@@ -151,7 +159,7 @@ export function Carousel<T>({
           </p>
           <RadioGroup
             value={String(safePageIndex)}
-            onValueChange={(value) => setPageIndex(Number(value))}
+            onValueChange={(value) => goToPage(Number(value))}
             aria-label={pagesLabel}
             className="flex w-auto flex-row items-center justify-center gap-2"
           >
