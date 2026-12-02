@@ -20,6 +20,7 @@ import {
 } from '@/components/ui/table';
 import { TextField } from '@/components/ui/text-field';
 import { YesNoField } from '@/components/ui/yes-no-field';
+import { StreetEditor } from './StreetEditor';
 
 export function AlternativeConfigForm({
   value,
@@ -172,6 +173,7 @@ export function AlternativeConfigForm({
           Delete <Trash className="ml-2 h-4 w-4" />
         </Button>
       </div>
+      <StreetEditor />
     </form>
   );
 }

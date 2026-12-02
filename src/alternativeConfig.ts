@@ -17,7 +17,9 @@ export const ALTERNATIVE_CONFIG_SCHEMA = z.object({
     .number({ error: 'Enter a valid average daily traffic.' })
     .int({ error: 'Average daily traffic must be a whole number.' })
     .min(0, { error: 'Average daily traffic must be at least 0.' })
-    .max(1000000),
+    .max(1000000)
+    .optional()
+    .nullable(),
 });
 
 export type AlternativeConfigFormValues = z.infer<
