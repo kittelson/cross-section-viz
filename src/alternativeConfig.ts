@@ -39,14 +39,13 @@ export function nextAlternativeName(
 
 export function createAlternativeConfig(
   alternativeName: string,
-  projectDetails: ProjectDetailsFormValues = defaultProjectDetails,
 ): AlternativeConfigFormValues {
   return {
     id: crypto.randomUUID(),
     alternativeName,
     hasParallelBikeFacility: false,
-    averageDailyTraffic: projectDetails.averageDailyTraffic || 6000,
-    targetSpeedMph: projectDetails.postedSpeedLimitMph,
+    averageDailyTraffic: undefined,
+    targetSpeedMph: undefined,
   };
 }
 

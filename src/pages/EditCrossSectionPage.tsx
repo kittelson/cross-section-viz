@@ -52,10 +52,7 @@ export function EditCrossSectionPage() {
   );
 
   function addAlternative() {
-    const next = createAlternativeConfig(
-      nextAlternativeName(alternatives),
-      projectDetails,
-    );
+    const next = createAlternativeConfig(nextAlternativeName(alternatives));
     setAlternatives((current) => [...current, next]);
     setActiveAlternativeId(next.id);
   }
