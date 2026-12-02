@@ -10,7 +10,6 @@ import {
   ACTIVE_ALTERNATIVE_ID_ATOM,
   ALTERNATIVES_ATOM,
   MIN_SAFE_DIMENSION_ATOM,
-  PROJECT_DETAILS_ATOM,
   ROADWAY_RIGHT_OF_WAY_FT_ATOM,
 } from '@/atoms';
 import { AlternativeConfigForm } from '@/components/AlternativeConfigForm';
@@ -25,7 +24,6 @@ import {
 } from '@/minSafeDimension';
 
 export function EditCrossSectionPage() {
-  const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
   const [alternatives, setAlternatives] = useAtom(ALTERNATIVES_ATOM);
   const rightOfWayFt = useAtomValue(ROADWAY_RIGHT_OF_WAY_FT_ATOM);
   const { selectedOption } = useAtomValue(MIN_SAFE_DIMENSION_ATOM);
@@ -52,10 +50,7 @@ export function EditCrossSectionPage() {
   );
 
   function addAlternative() {
-    const next = createAlternativeConfig(
-      getNextAlternativeName(alternatives),
-      projectDetails,
-    );
+    const next = createAlternativeConfig(getNextAlternativeName(alternatives));
     setAlternatives((current) => [...current, next]);
     setActiveAlternativeId(next.id);
   }

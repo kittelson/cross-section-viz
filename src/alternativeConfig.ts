@@ -1,8 +1,4 @@
 import { z } from 'zod';
-import {
-  DEFAULT_PROJECT_DETAILS,
-  type ProjectDetailsFormValues,
-} from '@/projectDetails';
 
 export const ALTERNATIVE_CONFIG_SCHEMA = z.object({
   id: z.string(),
@@ -39,14 +35,13 @@ export function getNextAlternativeName(
 
 export function createAlternativeConfig(
   alternativeName: string,
-  projectDetails: ProjectDetailsFormValues = DEFAULT_PROJECT_DETAILS,
 ): AlternativeConfigFormValues {
   return {
     id: crypto.randomUUID(),
     alternativeName,
     hasParallelBikeFacility: false,
-    averageDailyTraffic: projectDetails.averageDailyTraffic || 6000,
-    targetSpeedMph: projectDetails.postedSpeedLimitMph,
+    averageDailyTraffic: undefined,
+    targetSpeedMph: undefined,
   };
 }
 
