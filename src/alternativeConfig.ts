@@ -8,15 +8,15 @@ export const alternativeConfigSchema = z.object({
   id: z.string(),
   alternativeName: z.string().min(1, { error: 'Enter an alternative name.' }),
   targetSpeedMph: z
-    .number({ error: 'Enter the target speed.' })
-    .min(0)
+    .number({ error: 'Enter a valid target speed.' })
+    .min(5, { error: 'Target speed must be at least 5 mph.' })
     .optional()
     .nullable(),
   hasParallelBikeFacility: z.boolean(),
   averageDailyTraffic: z
-    .number({ error: 'Enter an average daily traffic.' })
+    .number({ error: 'Enter a valid average daily traffic.' })
     .int({ error: 'Average daily traffic must be a whole number.' })
-    .min(0)
+    .min(0, { error: 'Average daily traffic must be at least 0.' })
     .max(1000000),
 });
 

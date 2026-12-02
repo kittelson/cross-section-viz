@@ -99,9 +99,9 @@ export const projectDetailsSchema = z.object({
     .min(5, { error: 'Speed limit must be at least 5 mph.' })
     .max(90, { error: 'Speed limit must be at most 90 mph.' }),
   percentileSpeed85Mph: z
-    .number({ error: 'Enter the 85th percentile speed.' })
-    .min(0)
-    .optional(),
+    .number({ error: 'Enter a valid 85th percentile speed.' })
+    .min(0, { error: '85th percentile speed must be at least 0.' })
+    .nullish(),
   averageDailyTraffic: z
     .number({ error: 'Enter an average daily traffic.' })
     .int({ error: 'Average daily traffic must be a whole number.' })
