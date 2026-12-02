@@ -2,6 +2,17 @@ import existing from '@/images/streetmixPlaceholders/existing.png';
 import finalAlternative1 from '@/images/streetmixPlaceholders/finalAlternative1.png';
 import minSafeDimension from '@/images/streetmixPlaceholders/minSafeDimension.png';
 import showDetails from '@/images/streetmixPlaceholders/showDetails.png';
+import { minDimensionWidthFt } from '@/lib/utils';
+
+export function getRemainingRightOfWayFt(rightOfWayFt: number | null) {
+  return (rightOfWayFt ?? 0) - minDimensionWidthFt;
+}
+
+export function isRowSmallerThanMinSafeDimension(
+  rightOfWayFt: number | null,
+) {
+  return getRemainingRightOfWayFt(rightOfWayFt) <= 0;
+}
 
 export const minSafeDimensionOptionValues = [
   'reduceSpeedsAddSharrows',

@@ -5,6 +5,10 @@ import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { MinSafeDimensionDoesNotFit } from '@/components/MinSafeDimensionDoesNotFit';
 import { MinSafeDimensionFits } from '@/components/MinSafeDimensionFits';
 import { minDimensionWidthFt } from '@/lib/utils';
+import {
+  getRemainingRightOfWayFt,
+  isRowSmallerThanMinSafeDimension,
+} from '@/minSafeDimension';
 import { paths } from '@/paths';
 
 export function MinSafeDimensionPage() {
@@ -18,8 +22,7 @@ export function MinSafeDimensionPage() {
     return null;
   }
 
-  const remainingRightOfWayFt = rightOfWayFt - minDimensionWidthFt;
-  const requiresIdeaSelection = remainingRightOfWayFt <= 0;
+  const remainingRightOfWayFt = getRemainingRightOfWayFt(rightOfWayFt);
   const summaryProps = {
     minDimensionWidthFt,
     rightOfWayFt,
@@ -45,7 +48,10 @@ export function MinSafeDimensionPage() {
       <BottomNavButtons
         backTo={paths.projectDetails}
         continueTo={paths.editCrossSection}
-        continueDisabled={requiresIdeaSelection && selectedOption == null}
+        continueDisabled={
+          isRowSmallerThanMinSafeDimension(rightOfWayFt) &&
+          selectedOption == null
+        }
       />
     </div>
   );
