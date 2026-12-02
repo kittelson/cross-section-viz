@@ -1,5 +1,5 @@
 import { useAtom, useAtomValue } from 'jotai';
-import { Plus, Trash } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useCallback } from 'react';
 import {
   createAlternativeConfig,
@@ -104,15 +104,8 @@ export function EditCrossSectionPage() {
             <AlternativeConfigForm
               value={alternative}
               onChange={updateAlternative}
+              onDelete={() => deleteAlternative(alternative.id)}
             />
-            <Button
-              type="button"
-              variant="destructive"
-              aria-label="Delete alternative"
-              onClick={() => deleteAlternative(alternative.id)}
-            >
-              Delete <Trash className="ml-2 h-4 w-4" />
-            </Button>
             <StreetEditor />
           </TabsContent>
         ))}

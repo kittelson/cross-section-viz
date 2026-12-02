@@ -13,14 +13,16 @@ export function YesNoField({
   invalid = false,
   error,
   onChange,
+  'aria-label': ariaLabel,
 }: {
   name: string;
-  label: string;
+  label?: string;
   tooltip?: string;
   value: boolean;
   invalid?: boolean;
   error?: { message?: string };
   onChange: (value: boolean) => void;
+  'aria-label'?: string;
 }) {
   return (
     <RadioGroupField
@@ -32,6 +34,7 @@ export function YesNoField({
       error={error}
       options={yesNoOptions}
       onChange={(nextValue) => onChange(nextValue === 'yes')}
+      aria-label={ariaLabel}
     />
   );
 }

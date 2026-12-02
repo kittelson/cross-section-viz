@@ -23,6 +23,7 @@ export function NumberField({
   placeholder,
   startAdornment,
   endAdornment,
+  'aria-label': ariaLabel,
 }: {
   name: string;
   label?: string;
@@ -39,6 +40,7 @@ export function NumberField({
   placeholder?: string;
   startAdornment?: ReactNode;
   endAdornment?: ReactNode;
+  'aria-label'?: string;
 }) {
   const [draft, setDraft] = useState(() => toDraft(value));
 
@@ -84,6 +86,7 @@ export function NumberField({
         }}
         onBlur={onBlur}
         aria-invalid={invalid}
+        aria-label={ariaLabel}
       />
       {invalid && <FieldError errors={[error]} />}
     </Field>
