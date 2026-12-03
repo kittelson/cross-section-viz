@@ -1,9 +1,10 @@
 import { atom } from 'jotai';
 import {
-  defaultAlternatives,
+  createAlternativeCrossSection,
   type AlternativeCrossSectionFormValues,
 } from '@/alternativeCrossSection';
 import { defaultCapacityScenarios, type CapacityScenario } from '@/capacity';
+import { createDefaultStreet } from '@/defaultStreet';
 import { devPrefill, isDevPrefillEnabled } from '@/devPrefill';
 import {
   createExistingCrossSection,
@@ -31,8 +32,10 @@ export type CrossSectionLocation = {
   lng: number;
 } | null;
 
+const defaultStreet = createDefaultStreet();
+
 export const existingCrossSectionAtom = atom<ExistingCrossSectionFormValues>({
-  ...createExistingCrossSection(),
+  ...createExistingCrossSection(defaultStreet),
   location: prefill ? { ...devPrefill.crossSectionLocation } : null,
 });
 
@@ -45,10 +48,15 @@ export const capacityScenariosAtom = atom<CapacityScenario[]>(
   defaultCapacityScenarios.map((scenario) => ({ ...scenario })),
 );
 
-export const alternativesAtom = atom<AlternativeCrossSectionFormValues[]>(
-  defaultAlternatives.map((alternative) => ({ ...alternative })),
+const defaultAlternative = createAlternativeCrossSection(
+  'Alternative 1',
+  defaultStreet,
 );
 
-export const activeAlternativeIdAtom = atom<string>(defaultAlternatives[0].id);
+export const alternativesAtom = atom<AlternativeCrossSectionFormValues[]>([
+  defaultAlternative,
+]);
+
+export const activeAlternativeIdAtom = atom<string>(defaultAlternative.id);
 
 export const furthestStepIndexAtom = atom(0);

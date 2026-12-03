@@ -9,6 +9,7 @@ import {
 import {
   activeAlternativeIdAtom,
   alternativesAtom,
+  existingCrossSectionAtom,
   projectDetailsAtom,
 } from '@/atoms';
 import { AlternativeCrossSectionForm } from '@/components/AlternativeCrossSectionForm';
@@ -21,6 +22,7 @@ import { paths } from '@/paths';
 
 export function EditCrossSectionPage() {
   const projectDetails = useAtomValue(projectDetailsAtom);
+  const existingStreet = useAtomValue(existingCrossSectionAtom).street;
   const [alternatives, setAlternatives] = useAtom(alternativesAtom);
   const [activeAlternativeId, setActiveAlternativeId] = useAtom(
     activeAlternativeIdAtom,
@@ -42,8 +44,13 @@ export function EditCrossSectionPage() {
   );
 
   function addAlternative() {
+    const { width } = existingStreet;
+    if (width == null) {
+      return;
+    }
     const next = createAlternativeCrossSection(
       nextAlternativeName(alternatives),
+      { ...existingStreet, width },
       projectDetails,
     );
     setAlternatives((current) => [...current, next]);

@@ -1,11 +1,13 @@
 import { z } from 'zod';
+import { copyStreet } from '@/defaultStreet';
 import {
   defaultProjectDetails,
   type ProjectDetailsFormValues,
 } from '@/projectDetails';
+import { streetSchema, type Street } from '@/schema/street';
 
 export const alternativeCrossSectionSchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
   alternativeName: z.string().min(1, { error: 'Enter an alternative name.' }),
   targetSpeedMph: z
     .number({ error: 'Enter the target speed.' })
@@ -18,6 +20,7 @@ export const alternativeCrossSectionSchema = z.object({
     .int({ error: 'Average daily traffic must be a whole number.' })
     .min(0)
     .max(1000000),
+  street: streetSchema,
 });
 
 export type AlternativeCrossSectionFormValues = z.infer<
@@ -35,8 +38,10 @@ export function nextAlternativeName(
   return `Alternative ${nextNumber}`;
 }
 
+// A new alternative starts from a copy of the existing street.
 export function createAlternativeCrossSection(
   alternativeName: string,
+  existingStreet: Street,
   projectDetails: ProjectDetailsFormValues = defaultProjectDetails,
 ): AlternativeCrossSectionFormValues {
   return {
@@ -45,9 +50,6 @@ export function createAlternativeCrossSection(
     hasParallelBikeFacility: false,
     averageDailyTraffic: projectDetails.averageDailyTraffic || 6000,
     targetSpeedMph: projectDetails.postedSpeedLimitMph,
+    street: copyStreet(existingStreet),
   };
 }
-
-export const defaultAlternatives: AlternativeCrossSectionFormValues[] = [
-  createAlternativeCrossSection('Alternative 1'),
-];
