@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// Lengths are in feet. Streetmix stores meters; src/streetConversion.ts
+// Lengths are in feet. Streetmix stores meters; src/streetmixAdapter.ts
 // converts at the editor boundary.
 
 export const segmentSchema = z.object({
