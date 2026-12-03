@@ -2,6 +2,7 @@ import type { FieldErrors, FieldValues } from 'react-hook-form';
 import { formatCapacityDemoHour } from '@/capacityDemo';
 
 export type CapacityDemoFormErrorSummary = {
+  path: string;
   tab:
     | 'Existing Volume'
     | 'Proposed Volume'
@@ -108,6 +109,7 @@ function walkErrors(
 
   if (isErrorMessage(record) && record.message) {
     out.push({
+      path: path || 'form',
       tab: tabForPath(path),
       field: labelForPath(path || 'form'),
       message: record.message,
@@ -125,6 +127,10 @@ function walkErrors(
 
 export function summarizeCapacityDemoFormErrors<T extends FieldValues>(
   errors: FieldErrors<T>,
+  options?: {
+    /** Only include errors under these form path roots (e.g. `signalTiming`). */
+    roots?: readonly string[];
+  },
 ): {
   items: CapacityDemoFormErrorSummary[];
   total: number;
@@ -132,8 +138,16 @@ export function summarizeCapacityDemoFormErrors<T extends FieldValues>(
   const all: CapacityDemoFormErrorSummary[] = [];
   walkErrors(errors, '', all);
 
+  const filtered = options?.roots?.length
+    ? all.filter((item) =>
+        options.roots!.some(
+          (root) => item.path === root || item.path.startsWith(`${root}.`),
+        ),
+      )
+    : all;
+
   return {
-    items: all.slice(0, MAX_ERRORS),
-    total: all.length,
+    items: filtered.slice(0, MAX_ERRORS),
+    total: filtered.length,
   };
 }
