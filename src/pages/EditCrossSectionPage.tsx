@@ -2,16 +2,16 @@ import { useAtom, useAtomValue } from 'jotai';
 import { Plus, Trash } from 'lucide-react';
 import { useCallback } from 'react';
 import {
-  createAlternativeConfig,
+  createAlternativeCrossSection,
   nextAlternativeName,
-  type AlternativeConfigFormValues,
-} from '@/alternativeConfig';
+  type AlternativeCrossSectionFormValues,
+} from '@/alternativeCrossSection';
 import {
   activeAlternativeIdAtom,
   alternativesAtom,
   projectDetailsAtom,
 } from '@/atoms';
-import { AlternativeConfigForm } from '@/components/AlternativeConfigForm';
+import { AlternativeCrossSectionForm } from '@/components/AlternativeCrossSectionForm';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { StreetEditor } from '@/components/StreetEditor';
 import { SuggestedEditsGrid } from '@/components/SuggestedEditsGrid';
@@ -31,7 +31,7 @@ export function EditCrossSectionPage() {
     ) ?? alternatives[0];
 
   const updateAlternative = useCallback(
-    (next: AlternativeConfigFormValues) => {
+    (next: AlternativeCrossSectionFormValues) => {
       setAlternatives((current) =>
         current.map((alternative) =>
           alternative.id === next.id ? next : alternative,
@@ -42,7 +42,7 @@ export function EditCrossSectionPage() {
   );
 
   function addAlternative() {
-    const next = createAlternativeConfig(
+    const next = createAlternativeCrossSection(
       nextAlternativeName(alternatives),
       projectDetails,
     );
@@ -101,7 +101,7 @@ export function EditCrossSectionPage() {
             value={alternative.id}
             className="mt-1 space-y-3 rounded-lg border bg-muted/30 p-3"
           >
-            <AlternativeConfigForm
+            <AlternativeCrossSectionForm
               value={alternative}
               onChange={updateAlternative}
             />

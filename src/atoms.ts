@@ -1,8 +1,8 @@
 import { atom } from 'jotai';
 import {
   defaultAlternatives,
-  type AlternativeConfigFormValues,
-} from '@/alternativeConfig';
+  type AlternativeCrossSectionFormValues,
+} from '@/alternativeCrossSection';
 import { defaultCapacityScenarios, type CapacityScenario } from '@/capacity';
 import { devPrefill, isDevPrefillEnabled } from '@/devPrefill';
 import {
@@ -42,7 +42,7 @@ export const capacityScenariosAtom = atom<CapacityScenario[]>(
   defaultCapacityScenarios.map((scenario) => ({ ...scenario })),
 );
 
-export const alternativesAtom = atom<AlternativeConfigFormValues[]>(
+export const alternativesAtom = atom<AlternativeCrossSectionFormValues[]>(
   defaultAlternatives.map((alternative) => ({ ...alternative })),
 );
 

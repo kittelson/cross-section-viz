@@ -4,7 +4,7 @@ import {
   type ProjectDetailsFormValues,
 } from '@/projectDetails';
 
-export const alternativeConfigSchema = z.object({
+export const alternativeCrossSectionSchema = z.object({
   id: z.string(),
   alternativeName: z.string().min(1, { error: 'Enter an alternative name.' }),
   targetSpeedMph: z
@@ -20,12 +20,12 @@ export const alternativeConfigSchema = z.object({
     .max(1000000),
 });
 
-export type AlternativeConfigFormValues = z.infer<
-  typeof alternativeConfigSchema
+export type AlternativeCrossSectionFormValues = z.infer<
+  typeof alternativeCrossSectionSchema
 >;
 
 export function nextAlternativeName(
-  alternatives: AlternativeConfigFormValues[],
+  alternatives: AlternativeCrossSectionFormValues[],
 ) {
   let nextNumber = alternatives.length + 1;
   const names = new Set(alternatives.map((alt) => alt.alternativeName));
@@ -35,10 +35,10 @@ export function nextAlternativeName(
   return `Alternative ${nextNumber}`;
 }
 
-export function createAlternativeConfig(
+export function createAlternativeCrossSection(
   alternativeName: string,
   projectDetails: ProjectDetailsFormValues = defaultProjectDetails,
-): AlternativeConfigFormValues {
+): AlternativeCrossSectionFormValues {
   return {
     id: crypto.randomUUID(),
     alternativeName,
@@ -48,6 +48,6 @@ export function createAlternativeConfig(
   };
 }
 
-export const defaultAlternatives: AlternativeConfigFormValues[] = [
-  createAlternativeConfig('Alternative 1'),
+export const defaultAlternatives: AlternativeCrossSectionFormValues[] = [
+  createAlternativeCrossSection('Alternative 1'),
 ];
