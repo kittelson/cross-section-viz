@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { PATHS } from '@/paths';
 import { AboutPage } from '@/pages/AboutPage';
+import { CapacityDemoPage } from '@/pages/CapacityDemoPage';
 import { EditCrossSectionPage } from '@/pages/EditCrossSectionPage';
 import { ExistingCrossSectionPage } from '@/pages/ExistingCrossSectionPage';
 import { HomePage } from '@/pages/HomePage';
@@ -27,6 +28,7 @@ export const ROUTES: RouteObject[] = [
       { path: PATHS.minSafeDimension, Component: MinSafeDimensionPage },
       { path: PATHS.editCrossSection, Component: EditCrossSectionPage },
       { path: PATHS.output, Component: OutputPage },
+      { path: PATHS.capacityDemo, Component: CapacityDemoPage },
     ],
   },
 ];

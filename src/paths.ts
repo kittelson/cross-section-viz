@@ -6,4 +6,5 @@ export const PATHS = {
   minSafeDimension: '/min-safe-dimension',
   editCrossSection: '/edit-cross-section',
   output: '/output',
+  capacityDemo: '/capacity-demo',
 } as const;
