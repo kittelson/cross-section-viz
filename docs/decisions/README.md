@@ -13,6 +13,7 @@ supersedes the old one (see [Changing a decision](#changing-a-decision)).
 | #                                              | Decision                            | Status   |
 | ---------------------------------------------- | ----------------------------------- | -------- |
 | [0001](0001-prefill-required-fields-in-dev.md) | Prefill required form fields in dev | Accepted |
+| [0002](0002-store-streets-in-feet.md)          | Store cross-section streets in feet | Accepted |
 
 Numbers are assigned in order when a record is written, and an open pull
 request may hold numbers that are not on `main` yet.

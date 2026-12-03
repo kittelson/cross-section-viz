@@ -42,3 +42,10 @@ supersedes the old one, and update the rules here.
 - A new required field with no default gets a value in `devPrefill` and a
   check in `src/devPrefill.test.ts`.
   ([0001](docs/decisions/0001-prefill-required-fields-in-dev.md))
+
+## Streets
+
+- A cross section's `street` stores lengths in feet. Convert to and from
+  Streetmix's meters only through `toStreetmix` / `fromStreetmix`
+  (`src/streetmixAdapter.ts`).
+  ([0002](docs/decisions/0002-store-streets-in-feet.md))
