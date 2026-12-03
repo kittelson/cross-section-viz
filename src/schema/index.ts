@@ -1,4 +1,8 @@
 import { z } from 'zod';
+import { alternativeCrossSectionSchema } from '@/alternativeCrossSection';
+import { existingCrossSectionSchema } from '@/existingCrossSection';
+
+export * from '@/schema/street';
 
 // ---- Overview (high → low) ----
 // Types are listed here as an outline; the schemas they come from are
@@ -15,7 +19,6 @@ export type ProjectOutputs = Pick<
 export type ProjectInputs = z.infer<typeof projectInputsSchema>;
 export type LandUseContext = z.infer<typeof landUseContextSchema>;
 export type RoadFunction = z.infer<typeof roadFunctionSchema>;
-export type CrossSection = z.infer<typeof crossSectionSchema>;
 export type MeasureGoalMatrix = z.infer<typeof measureGoalMatrixSchema>;
 export type MeasureGoalCell = z.infer<typeof measureGoalCellSchema>;
 export type MeasureValue = z.infer<typeof measureValueSchema>;
@@ -91,28 +94,6 @@ export const projectInputsSchema = z.object({
   backgroundPlanning: backgroundPlanningSchema,
 });
 
-// ---- Cross section ----
-
-// Minimal slice of Streetmix's StreetJson (packages/types in streetmix/streetmix).
-// Loose objects keep fields we don't model, so a street round-trips intact.
-export const streetmixSegmentSchema = z.looseObject({
-  type: z.string(),
-  variantString: z.string(),
-  width: z.number(),
-});
-
-export const streetmixStreetSchema = z.looseObject({
-  schemaVersion: z.number().int(),
-  width: z.number(),
-  segments: z.array(streetmixSegmentSchema),
-});
-
-export const crossSectionSchema = z.object({
-  id: z.uuid(),
-  name: z.string().trim().min(1).max(100),
-  street: streetmixStreetSchema,
-});
-
 // ---- Measure × goal matrix ----
 
 // Rows of the measure × goal matrix
@@ -182,17 +163,17 @@ export const capacityAnalysisSchema = z.object({
 
 // ---- Analysis ----
 
-// Units: lengths in feet, speeds in mph. Convert only at the Streetmix boundary.
-// A step is null until the user completes it.
+// Units: lengths in feet, speeds in mph. Streets are converted to Streetmix's
+// meters in src/streetmixAdapter.ts. A step is null until the user completes it.
 export const analysisSchema = z.object({
   id: z.uuid(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
   projectInputs: projectInputsSchema.nullable(),
-  existing: crossSectionSchema.nullable(),
+  existing: existingCrossSectionSchema.nullable(),
   // Existing right of way minus a value TBD
   minimumSafeDimensionFt: z.number().nonnegative().nullable(),
-  alternatives: z.array(crossSectionSchema),
+  alternatives: z.array(alternativeCrossSectionSchema),
   // Suggested edits (glyphs) and impact summary (values).
   // Keyed by cross-section id (existing or an alternative)
   measureGoalMatrix: z.record(z.uuid(), measureGoalMatrixSchema),
