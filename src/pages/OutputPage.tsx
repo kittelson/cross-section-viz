@@ -3,7 +3,7 @@ import { CapacityTab } from '@/components/output/CapacityTab';
 import { ComparisonTab } from '@/components/output/ComparisonTab';
 import { SuggestedEditsGrid } from '@/components/SuggestedEditsGrid';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { paths } from '@/paths';
+import { PATHS } from '@/paths';
 
 export function OutputPage() {
   return (
@@ -25,7 +25,7 @@ export function OutputPage() {
           <CapacityTab />
         </TabsContent>
       </Tabs>
-      <BottomNavButtons backTo={paths.editCrossSection} />
+      <BottomNavButtons backTo={PATHS.editCrossSection} />
     </div>
   );
 }

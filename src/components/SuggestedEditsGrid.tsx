@@ -1,37 +1,37 @@
 import { useAtomValue } from 'jotai';
 import { useMemo } from 'react';
-import { projectDetailsAtom } from '@/atoms';
+import { PROJECT_DETAILS_ATOM } from '@/atoms';
 import { SuggestedEditCard } from '@/components/SuggestedEditCard';
 import { Carousel } from '@/components/ui/carousel';
-import { projectGoalOptions } from '@/projectDetails';
+import { PROJECT_GOAL_OPTIONS } from '@/projectDetails';
 import {
   getSuggestedEditTotalScore,
-  suggestedEditRows,
+  SUGGESTED_EDIT_ROWS,
   type ImpactGoalKey,
 } from '@/suggestedEdits';
 
 function getSelectedGoals(goals: Record<ImpactGoalKey, boolean>) {
-  return projectGoalOptions
-    .map((goal) => goal.name)
-    .filter((goal) => goals[goal]);
+  return PROJECT_GOAL_OPTIONS.map((goal) => goal.name).filter(
+    (goal) => goals[goal],
+  );
 }
 
 export function SuggestedEditsGrid() {
-  const projectDetails = useAtomValue(projectDetailsAtom);
+  const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
   const selectedGoals = useMemo(
     () => getSelectedGoals(projectDetails.goals),
     [projectDetails.goals],
   );
 
   const rankedRows = useMemo(() => {
-    return suggestedEditRows
-      .filter((row) => getSuggestedEditTotalScore(row, selectedGoals) > 0)
-      .sort((left, right) => {
-        return (
-          getSuggestedEditTotalScore(right, selectedGoals) -
-          getSuggestedEditTotalScore(left, selectedGoals)
-        );
-      });
+    return SUGGESTED_EDIT_ROWS.filter(
+      (row) => getSuggestedEditTotalScore(row, selectedGoals) > 0,
+    ).sort((left, right) => {
+      return (
+        getSuggestedEditTotalScore(right, selectedGoals) -
+        getSuggestedEditTotalScore(left, selectedGoals)
+      );
+    });
   }, [selectedGoals]);
 
   return (

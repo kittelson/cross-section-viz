@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const existingCrossSectionSchema = z.object({
+export const EXISTING_CROSS_SECTION_SCHEMA = z.object({
   rightOfWayFt: z
     .number({ error: 'Enter the right-of-way width.' })
     .min(1, { error: 'Right-of-way must be at least 1 ft.' }),
@@ -20,4 +20,6 @@ export type ExistingCrossSectionFormValues = {
   location: { lat: number; lng: number } | null;
 };
 
-export type ExistingCrossSection = z.infer<typeof existingCrossSectionSchema>;
+export type ExistingCrossSection = z.infer<
+  typeof EXISTING_CROSS_SECTION_SCHEMA
+>;

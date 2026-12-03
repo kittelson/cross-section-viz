@@ -13,7 +13,7 @@ export function isDevPrefillEnabled(
   return env.MODE === 'development' && env.VITE_PREFILL_FORMS === 'true';
 }
 
-export const devPrefill = {
+export const DEV_PREFILL = {
   projectDetails: {
     existingLandUseContext: 'suburban',
     plannedLandUseContext: 'urban',

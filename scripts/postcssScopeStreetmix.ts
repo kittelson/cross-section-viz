@@ -1,8 +1,8 @@
 import path from 'node:path';
 import type { AtRule, Plugin, Rule } from 'postcss';
 
-const ROOT = '.streetmix-root';
-const LAYER = 'streetmix';
+const rootSelector = '.streetmix-root';
+const layerName = 'streetmix';
 
 // Vendored Streetmix CSS was written to own the whole page. This scopes it to
 // the editor's element so it can't style the rest of the app:
@@ -34,7 +34,7 @@ export function postcssScopeStreetmix(dir: string): Plugin {
         );
       });
 
-      const layer = new AtRule({ name: 'layer', params: LAYER });
+      const layer = new AtRule({ name: 'layer', params: layerName });
       root.each((node) => {
         if (
           node.type === 'atrule' &&
@@ -68,16 +68,18 @@ function isInKeyframes(rule: Rule) {
 }
 
 function scopeSelector(selector: string) {
-  if (selector.includes(ROOT)) return selector;
+  if (selector.includes(rootSelector)) return selector;
   const page = /^(html|body|:root)(?=[.:[\s]|$)\S*/.exec(selector);
-  if (!page) return `${ROOT} ${selector}`;
+  if (!page) return `${rootSelector} ${selector}`;
 
   // A bare page rule (`:root { --var }`, `body { … }`) styled Streetmix's
   // whole page, which is now the editor root.
   const rest = selector.slice(page[0].length).trimStart();
-  if (!rest && page[0] === page[1]) return ROOT;
+  if (!rest && page[0] === page[1]) return rootSelector;
 
   // Otherwise it reads page-level state (`body.safari`, `:root[dir=rtl]`);
   // keep that compound first and scope what follows it.
-  return rest ? `${page[0]} ${ROOT} ${rest}` : `${page[0]} ${ROOT}`;
+  return rest
+    ? `${page[0]} ${rootSelector} ${rest}`
+    : `${page[0]} ${rootSelector}`;
 }

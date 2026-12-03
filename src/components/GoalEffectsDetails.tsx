@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import type { GoalEffect } from '@/components/GoalEffectsSummary';
-import { goalIcons } from '@/lib/iconHelpers';
-import { ImpactGradeToLabel, isPositiveImpactGrade } from '@/suggestedEdits';
+import { GOAL_ICONS } from '@/lib/iconHelpers';
+import { IMPACT_GRADE_TO_LABEL, isPositiveImpactGrade } from '@/suggestedEdits';
 
 export function GoalEffectsDetails({
   goalEffects,
@@ -34,11 +34,11 @@ export function GoalEffectsDetails({
                   positive ? 'text-emerald-600' : 'text-destructive',
                 )}
               >
-                {goalIcons[goal]}
+                {GOAL_ICONS[goal]}
               </span>{' '}
               {label}
               {' · '}
-              {ImpactGradeToLabel[effect.score]}
+              {IMPACT_GRADE_TO_LABEL[effect.score]}
             </p>
             <p className="mt-1 text-pretty">
               {effect.description || 'No description provided.'}

@@ -1,7 +1,10 @@
-import { devPrefill, isDevPrefillEnabled } from '@/devPrefill';
-import { existingCrossSectionSchema } from '@/existingCrossSection';
-import { minSafeDimensionOptionValues } from '@/minSafeDimension';
-import { defaultProjectDetails, projectDetailsSchema } from '@/projectDetails';
+import { DEV_PREFILL, isDevPrefillEnabled } from '@/devPrefill';
+import { EXISTING_CROSS_SECTION_SCHEMA } from '@/existingCrossSection';
+import { MIN_SAFE_DIMENSION_OPTION_VALUES } from '@/minSafeDimension';
+import {
+  DEFAULT_PROJECT_DETAILS,
+  PROJECT_DETAILS_SCHEMA,
+} from '@/projectDetails';
 
 describe('isDevPrefillEnabled', () => {
   it.each([
@@ -22,21 +25,24 @@ describe('isDevPrefillEnabled', () => {
 // Prefilled forms must pass the real validation, or prefill stops helping.
 describe('devPrefill values', () => {
   it('complete a valid project details form', () => {
-    const values = { ...defaultProjectDetails, ...devPrefill.projectDetails };
-    expect(projectDetailsSchema.safeParse(values).success).toBe(true);
+    const values = {
+      ...DEFAULT_PROJECT_DETAILS,
+      ...DEV_PREFILL.projectDetails,
+    };
+    expect(PROJECT_DETAILS_SCHEMA.safeParse(values).success).toBe(true);
   });
 
   it('complete a valid existing cross-section form', () => {
     const values = {
       rightOfWayFt: 82,
-      location: devPrefill.crossSectionLocation,
+      location: DEV_PREFILL.crossSectionLocation,
     };
-    expect(existingCrossSectionSchema.safeParse(values).success).toBe(true);
+    expect(EXISTING_CROSS_SECTION_SCHEMA.safeParse(values).success).toBe(true);
   });
 
   it('select a known minimum safe dimension idea', () => {
-    expect(minSafeDimensionOptionValues).toContain(
-      devPrefill.minSafeDimension.selectedOption,
+    expect(MIN_SAFE_DIMENSION_OPTION_VALUES).toContain(
+      DEV_PREFILL.minSafeDimension.selectedOption,
     );
   });
 });

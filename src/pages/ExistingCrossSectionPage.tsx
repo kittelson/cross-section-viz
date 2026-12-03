@@ -1,27 +1,27 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAtom } from 'jotai';
-import { roadwayRightOfWayFtAtom } from '@/atoms';
+import { ROADWAY_RIGHT_OF_WAY_FT_ATOM } from '@/atoms';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { StreetEditor } from '@/components/StreetEditor';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { crossSectionLocationAtom } from '@/atoms';
+import { CROSS_SECTION_LOCATION_ATOM } from '@/atoms';
 import { CrossSectionLocationMap } from '@/components/CrossSectionLocationMap';
 import { NumberField } from '@/components/ui/number-field';
 import {
-  existingCrossSectionSchema,
+  EXISTING_CROSS_SECTION_SCHEMA,
   type ExistingCrossSectionFormValues,
 } from '@/existingCrossSection';
-import { paths } from '@/paths';
+import { PATHS } from '@/paths';
 
 export function ExistingCrossSectionPage() {
   const navigate = useNavigate();
-  const [rightOfWay, setRightOfWay] = useAtom(roadwayRightOfWayFtAtom);
-  const [location, setLocation] = useAtom(crossSectionLocationAtom);
+  const [rightOfWay, setRightOfWay] = useAtom(ROADWAY_RIGHT_OF_WAY_FT_ATOM);
+  const [location, setLocation] = useAtom(CROSS_SECTION_LOCATION_ATOM);
 
   const form = useForm<ExistingCrossSectionFormValues>({
     resolver: zodResolver(
-      existingCrossSectionSchema,
+      EXISTING_CROSS_SECTION_SCHEMA,
     ) as Resolver<ExistingCrossSectionFormValues>,
     defaultValues: {
       rightOfWayFt: rightOfWay,
@@ -29,14 +29,14 @@ export function ExistingCrossSectionPage() {
     },
   });
 
-  function onSubmit(values: ExistingCrossSectionFormValues) {
+  function saveExistingCrossSection(values: ExistingCrossSectionFormValues) {
     if (values.rightOfWayFt == null || values.location == null) {
       return;
     }
 
     setRightOfWay(values.rightOfWayFt);
     setLocation(values.location);
-    navigate(paths.projectDetails);
+    navigate(PATHS.projectDetails);
   }
 
   return (
@@ -48,7 +48,11 @@ export function ExistingCrossSectionPage() {
         Use the widgets below to build your existing cross section.
       </p>
 
-      <form className="mt-6" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+      <form
+        className="mt-6"
+        onSubmit={form.handleSubmit(saveExistingCrossSection)}
+        noValidate
+      >
         <div className="max-w-40">
           <Controller
             name="rightOfWayFt"
@@ -89,7 +93,7 @@ export function ExistingCrossSectionPage() {
             />
           )}
         />
-        <BottomNavButtons backTo={paths.home} continueSubmit />
+        <BottomNavButtons backTo={PATHS.home} continueSubmit />
       </form>
     </div>
   );

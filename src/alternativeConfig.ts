@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import {
-  defaultProjectDetails,
+  DEFAULT_PROJECT_DETAILS,
   type ProjectDetailsFormValues,
 } from '@/projectDetails';
 
-export const alternativeConfigSchema = z.object({
+export const ALTERNATIVE_CONFIG_SCHEMA = z.object({
   id: z.string(),
   alternativeName: z.string().min(1, { error: 'Enter an alternative name.' }),
   targetSpeedMph: z
@@ -21,10 +21,10 @@ export const alternativeConfigSchema = z.object({
 });
 
 export type AlternativeConfigFormValues = z.infer<
-  typeof alternativeConfigSchema
+  typeof ALTERNATIVE_CONFIG_SCHEMA
 >;
 
-export function nextAlternativeName(
+export function getNextAlternativeName(
   alternatives: AlternativeConfigFormValues[],
 ) {
   let nextNumber = alternatives.length + 1;
@@ -37,7 +37,7 @@ export function nextAlternativeName(
 
 export function createAlternativeConfig(
   alternativeName: string,
-  projectDetails: ProjectDetailsFormValues = defaultProjectDetails,
+  projectDetails: ProjectDetailsFormValues = DEFAULT_PROJECT_DETAILS,
 ): AlternativeConfigFormValues {
   return {
     id: crypto.randomUUID(),
@@ -48,6 +48,6 @@ export function createAlternativeConfig(
   };
 }
 
-export const defaultAlternatives: AlternativeConfigFormValues[] = [
+export const DEFAULT_ALTERNATIVES: AlternativeConfigFormValues[] = [
   createAlternativeConfig('Alternative 1'),
 ];

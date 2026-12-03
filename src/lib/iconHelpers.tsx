@@ -10,21 +10,21 @@ import {
   RefreshCcw,
 } from 'lucide-react';
 
-export const safetyIcon = <AlertTriangle className="h-4 w-4" />;
-export const economicIcon = <DollarSign className="h-4 w-4" />;
-export const environmentalIcon = <Leaf className="h-4 w-4" />;
-export const accessToDestinationsIcon = <Globe className="h-4 w-4" />;
-export const modeShiftIcon = <RefreshCcw className="h-4 w-4" />;
+export const SAFETY_ICON = <AlertTriangle className="h-4 w-4" />;
+export const ECONOMIC_ICON = <DollarSign className="h-4 w-4" />;
+export const ENVIRONMENTAL_ICON = <Leaf className="h-4 w-4" />;
+export const ACCESS_TO_DESTINATIONS_ICON = <Globe className="h-4 w-4" />;
+export const MODE_SHIFT_ICON = <RefreshCcw className="h-4 w-4" />;
 
-export const goalIcons = {
-  safety: safetyIcon,
-  economic: economicIcon,
-  environmental: environmentalIcon,
-  accessToDestinations: accessToDestinationsIcon,
-  modeShift: modeShiftIcon,
+export const GOAL_ICONS = {
+  safety: SAFETY_ICON,
+  economic: ECONOMIC_ICON,
+  environmental: ENVIRONMENTAL_ICON,
+  accessToDestinations: ACCESS_TO_DESTINATIONS_ICON,
+  modeShift: MODE_SHIFT_ICON,
 } as const;
 
-export const measureModeIcons = {
+export const MEASURE_MODE_ICONS = {
   bike: <Bike className="h-5 w-5" />,
   pedestrian: <Footprints className="h-5 w-5" />,
   transit: <Bus className="h-5 w-5" />,

@@ -3,13 +3,13 @@ import { Plus, Trash } from 'lucide-react';
 import { useCallback } from 'react';
 import {
   createAlternativeConfig,
-  nextAlternativeName,
+  getNextAlternativeName,
   type AlternativeConfigFormValues,
 } from '@/alternativeConfig';
 import {
-  activeAlternativeIdAtom,
-  alternativesAtom,
-  projectDetailsAtom,
+  ACTIVE_ALTERNATIVE_ID_ATOM,
+  ALTERNATIVES_ATOM,
+  PROJECT_DETAILS_ATOM,
 } from '@/atoms';
 import { AlternativeConfigForm } from '@/components/AlternativeConfigForm';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
@@ -17,13 +17,13 @@ import { StreetEditor } from '@/components/StreetEditor';
 import { SuggestedEditsGrid } from '@/components/SuggestedEditsGrid';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { paths } from '@/paths';
+import { PATHS } from '@/paths';
 
 export function EditCrossSectionPage() {
-  const projectDetails = useAtomValue(projectDetailsAtom);
-  const [alternatives, setAlternatives] = useAtom(alternativesAtom);
+  const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
+  const [alternatives, setAlternatives] = useAtom(ALTERNATIVES_ATOM);
   const [activeAlternativeId, setActiveAlternativeId] = useAtom(
-    activeAlternativeIdAtom,
+    ACTIVE_ALTERNATIVE_ID_ATOM,
   );
   const activeAlternative =
     alternatives.find(
@@ -43,7 +43,7 @@ export function EditCrossSectionPage() {
 
   function addAlternative() {
     const next = createAlternativeConfig(
-      nextAlternativeName(alternatives),
+      getNextAlternativeName(alternatives),
       projectDetails,
     );
     setAlternatives((current) => [...current, next]);
@@ -119,8 +119,8 @@ export function EditCrossSectionPage() {
       </Tabs>
       <SuggestedEditsGrid />
       <BottomNavButtons
-        backTo={paths.minSafeDimension}
-        continueTo={paths.output}
+        backTo={PATHS.minSafeDimension}
+        continueTo={PATHS.output}
       />
     </div>
   );

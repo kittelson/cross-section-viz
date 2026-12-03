@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useAtom } from 'jotai';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { projectDetailsAtom } from '@/atoms';
+import { PROJECT_DETAILS_ATOM } from '@/atoms';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { Button } from '@/components/ui/button';
 import { CheckboxField } from '@/components/ui/checkbox-field';
@@ -11,32 +11,32 @@ import { NumberField } from '@/components/ui/number-field';
 import { SelectField } from '@/components/ui/select-field';
 import { TextField } from '@/components/ui/text-field';
 import { YesNoField } from '@/components/ui/yes-no-field';
-import { paths } from '@/paths';
+import { PATHS } from '@/paths';
 import {
-  defaultProjectDetails,
-  intersectionTypeOptions,
-  landUseContextOptions,
-  projectDetailsSchema,
-  projectGoalOptions,
-  roadwayFunctionOptions,
+  DEFAULT_PROJECT_DETAILS,
+  INTERSECTION_TYPE_OPTIONS,
+  LAND_USE_CONTEXT_OPTIONS,
+  PROJECT_DETAILS_SCHEMA,
+  PROJECT_GOAL_OPTIONS,
+  ROADWAY_FUNCTION_OPTIONS,
   type ProjectDetailsFormValues,
 } from '@/projectDetails';
 import { InfoTooltip } from '@/components/InfoTooltip';
 
 export function ProjectDetailsPage() {
-  const [projectDetails, setProjectDetails] = useAtom(projectDetailsAtom);
+  const [projectDetails, setProjectDetails] = useAtom(PROJECT_DETAILS_ATOM);
   const navigate = useNavigate();
 
   const form = useForm<ProjectDetailsFormValues>({
     resolver: zodResolver(
-      projectDetailsSchema,
+      PROJECT_DETAILS_SCHEMA,
     ) as Resolver<ProjectDetailsFormValues>,
     defaultValues: projectDetails,
   });
 
-  function onSubmit(values: ProjectDetailsFormValues) {
+  function saveProjectDetails(values: ProjectDetailsFormValues) {
     setProjectDetails(values);
-    navigate(paths.minSafeDimension);
+    navigate(PATHS.minSafeDimension);
   }
 
   return (
@@ -46,7 +46,11 @@ export function ProjectDetailsPage() {
         Enter project information and goals.
       </p>
 
-      <form className="mt-8" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+      <form
+        className="mt-8"
+        onSubmit={form.handleSubmit(saveProjectDetails)}
+        noValidate
+      >
         <FieldGroup className="gap-10">
           <FieldSet>
             <FieldLegend>Basic Project Information</FieldLegend>
@@ -179,7 +183,7 @@ export function ProjectDetailsPage() {
                     value={field.value}
                     invalid={fieldState.invalid}
                     error={fieldState.error}
-                    options={landUseContextOptions}
+                    options={LAND_USE_CONTEXT_OPTIONS}
                     onValueChange={field.onChange}
                   />
                 )}
@@ -196,7 +200,7 @@ export function ProjectDetailsPage() {
                     value={field.value}
                     invalid={fieldState.invalid}
                     error={fieldState.error}
-                    options={roadwayFunctionOptions}
+                    options={ROADWAY_FUNCTION_OPTIONS}
                     onValueChange={field.onChange}
                   />
                 )}
@@ -213,7 +217,7 @@ export function ProjectDetailsPage() {
                     value={field.value}
                     invalid={fieldState.invalid}
                     error={fieldState.error}
-                    options={landUseContextOptions}
+                    options={LAND_USE_CONTEXT_OPTIONS}
                     onValueChange={field.onChange}
                   />
                 )}
@@ -229,7 +233,7 @@ export function ProjectDetailsPage() {
                     value={field.value}
                     invalid={fieldState.invalid}
                     error={fieldState.error}
-                    options={intersectionTypeOptions}
+                    options={INTERSECTION_TYPE_OPTIONS}
                     onValueChange={field.onChange}
                   />
                 )}
@@ -305,7 +309,7 @@ export function ProjectDetailsPage() {
                 Do project goals include any of the following outcomes?
               </p>
               <div className="grid gap-3">
-                {projectGoalOptions.map((goal) => (
+                {PROJECT_GOAL_OPTIONS.map((goal) => (
                   <Controller
                     key={goal.name}
                     name={`goals.${goal.name}`}
@@ -334,17 +338,17 @@ export function ProjectDetailsPage() {
             type="button"
             variant="outline"
             onClick={() => {
-              form.reset(defaultProjectDetails);
+              form.reset(DEFAULT_PROJECT_DETAILS);
               setProjectDetails({
-                ...defaultProjectDetails,
-                goals: { ...defaultProjectDetails.goals },
+                ...DEFAULT_PROJECT_DETAILS,
+                goals: { ...DEFAULT_PROJECT_DETAILS.goals },
               });
             }}
           >
             Reset
           </Button>
         </div>
-        <BottomNavButtons backTo={paths.existingCrossSection} continueSubmit />
+        <BottomNavButtons backTo={PATHS.existingCrossSection} continueSubmit />
       </form>
     </div>
   );
