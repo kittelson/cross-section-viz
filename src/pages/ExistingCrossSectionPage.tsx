@@ -1,11 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAtom } from 'jotai';
-import { roadwayRightOfWayFtAtom } from '@/atoms';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { StreetEditor } from '@/components/StreetEditor';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { crossSectionLocationAtom } from '@/atoms';
+import { existingCrossSectionAtom } from '@/atoms';
 import { CrossSectionLocationMap } from '@/components/CrossSectionLocationMap';
 import { NumberField } from '@/components/ui/number-field';
 import {
@@ -16,26 +15,17 @@ import { paths } from '@/paths';
 
 export function ExistingCrossSectionPage() {
   const navigate = useNavigate();
-  const [rightOfWay, setRightOfWay] = useAtom(roadwayRightOfWayFtAtom);
-  const [location, setLocation] = useAtom(crossSectionLocationAtom);
+  const [existing, setExisting] = useAtom(existingCrossSectionAtom);
 
   const form = useForm<ExistingCrossSectionFormValues>({
     resolver: zodResolver(
       existingCrossSectionSchema,
     ) as Resolver<ExistingCrossSectionFormValues>,
-    defaultValues: {
-      rightOfWayFt: rightOfWay,
-      location,
-    },
+    defaultValues: existing,
   });
 
   function onSubmit(values: ExistingCrossSectionFormValues) {
-    if (values.rightOfWayFt == null || values.location == null) {
-      return;
-    }
-
-    setRightOfWay(values.rightOfWayFt);
-    setLocation(values.location);
+    setExisting(values);
     navigate(paths.projectDetails);
   }
 
@@ -51,7 +41,7 @@ export function ExistingCrossSectionPage() {
       <form className="mt-6" onSubmit={form.handleSubmit(onSubmit)} noValidate>
         <div className="max-w-40">
           <Controller
-            name="rightOfWayFt"
+            name="street.width"
             control={form.control}
             render={({ field, fieldState }) => (
               <NumberField
@@ -66,7 +56,10 @@ export function ExistingCrossSectionPage() {
                 error={fieldState.error}
                 onChange={(nextValue) => {
                   field.onChange(nextValue);
-                  setRightOfWay(nextValue);
+                  setExisting((current) => ({
+                    ...current,
+                    street: { ...current.street, width: nextValue },
+                  }));
                 }}
                 onBlur={field.onBlur}
               />
@@ -82,7 +75,10 @@ export function ExistingCrossSectionPage() {
               value={field.value}
               onChange={(nextLocation) => {
                 field.onChange(nextLocation);
-                setLocation(nextLocation);
+                setExisting((current) => ({
+                  ...current,
+                  location: nextLocation,
+                }));
               }}
               invalid={fieldState.invalid}
               error={fieldState.error}

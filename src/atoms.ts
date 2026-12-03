@@ -6,6 +6,10 @@ import {
 import { defaultCapacityScenarios, type CapacityScenario } from '@/capacity';
 import { devPrefill, isDevPrefillEnabled } from '@/devPrefill';
 import {
+  createExistingCrossSection,
+  type ExistingCrossSectionFormValues,
+} from '@/existingCrossSection';
+import {
   defaultMinSafeDimension,
   type MinSafeDimensionState,
 } from '@/minSafeDimension';
@@ -22,16 +26,15 @@ export const projectDetailsAtom = atom<ProjectDetailsFormValues>({
   goals: { ...defaultProjectDetails.goals },
 });
 
-export const roadwayRightOfWayFtAtom = atom<number | null>(82);
-
 export type CrossSectionLocation = {
   lat: number;
   lng: number;
 } | null;
 
-export const crossSectionLocationAtom = atom<CrossSectionLocation>(
-  prefill ? { ...devPrefill.crossSectionLocation } : null,
-);
+export const existingCrossSectionAtom = atom<ExistingCrossSectionFormValues>({
+  ...createExistingCrossSection(),
+  location: prefill ? { ...devPrefill.crossSectionLocation } : null,
+});
 
 export const minSafeDimensionAtom = atom<MinSafeDimensionState>({
   ...defaultMinSafeDimension,
