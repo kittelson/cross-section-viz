@@ -7,12 +7,15 @@ import {
 } from 'react-hook-form';
 import {
   calculateApproachCapacity,
+  calculateConflictingVolume,
   calculateGcRatio,
   capacityControlTypeOptions,
   capacityDemoHours,
   formatCapacityDemoHour,
+  getApproachDirection,
   getCorridorDirectionLabels,
   getSaturationFlowRate,
+  isRoundaboutControlType,
   parseHourlyVolumePaste,
   primaryCorridorDirectionOptions,
   type CapacityDemoFormValues,
@@ -87,6 +90,8 @@ export function MainInputTab({
   const signalTiming = useWatch({ control, name: 'signalTiming' });
   const hourlyCapacity = useWatch({ control, name: 'hourlyCapacity' });
   const hourlyVolume = useWatch({ control, name: 'hourlyVolume' });
+  const existingVolume = useWatch({ control, name: 'existingVolume' });
+  const proposedVolume = useWatch({ control, name: 'proposedVolume' });
 
   const labels = useMemo(
     () => getCorridorDirectionLabels(direction),
@@ -175,11 +180,9 @@ export function MainInputTab({
         <div>
           <h2 className="text-lg font-medium">1. Capacity</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Enter hourly capacity for the existing and proposed scenarios if
-            available. If you leave capacity blank, it is calculated as
-            saturation flow × thru lanes × g/C from Signal Timing (same as the
-            spreadsheet VBA for Signal control). Roundabout auto-calc is not
-            ported yet.
+            Enter hourly capacity if available. Blank cells auto-calculate:
+            Signal uses saturation flow × thru lanes × g/C; roundabouts use the
+            RAB Calc exponential formulas from conflicting turning volumes.
           </p>
         </div>
 
@@ -190,6 +193,7 @@ export function MainInputTab({
                 ? existingControlType
                 : proposedControlType;
             const saturation = getSaturationFlowRate(controlType);
+            const isRoundabout = isRoundaboutControlType(controlType);
 
             return (
               <div key={scenario} className="space-y-3 rounded-md border p-3">
@@ -234,6 +238,10 @@ export function MainInputTab({
                     <p className="text-xs text-muted-foreground">
                       Automatically set for signals.
                     </p>
+                  ) : isRoundabout ? (
+                    <p className="text-xs text-muted-foreground">
+                      Not used for roundabouts (capacity from RAB Calc).
+                    </p>
                   ) : null}
                 </Field>
 
@@ -243,64 +251,82 @@ export function MainInputTab({
                       <Label className="text-xs">
                         # of thru lanes ({labels.primary})
                       </Label>
-                      <OptionalCue />
+                      {!isRoundabout ? <OptionalCue /> : null}
                     </div>
-                    <Controller
-                      name={`${scenario}.thruLanesPrimary`}
-                      control={control}
-                      render={({ field, fieldState }) => (
-                        <>
-                          <CompactNumberInput
-                            name={field.name}
-                            value={field.value}
-                            invalid={fieldState.invalid}
-                            aria-label={`${scenario} thru lanes ${labels.primary}`}
-                            min={1}
-                            max={10}
-                            onChange={field.onChange}
-                            onBlur={field.onBlur}
-                          />
-                          {fieldState.invalid ? (
-                            <FieldError
-                              errors={[fieldState.error]}
-                              className="mt-1"
+                    {isRoundabout ? (
+                      <>
+                        <CalculatedValue value="NA" />
+                        <p className="text-xs text-muted-foreground">
+                          Spreadsheet sets thru lanes to NA for roundabouts.
+                        </p>
+                      </>
+                    ) : (
+                      <Controller
+                        name={`${scenario}.thruLanesPrimary`}
+                        control={control}
+                        render={({ field, fieldState }) => (
+                          <>
+                            <CompactNumberInput
+                              name={field.name}
+                              value={field.value}
+                              invalid={fieldState.invalid}
+                              aria-label={`${scenario} thru lanes ${labels.primary}`}
+                              min={1}
+                              max={10}
+                              onChange={field.onChange}
+                              onBlur={field.onBlur}
                             />
-                          ) : null}
-                        </>
-                      )}
-                    />
+                            {fieldState.invalid ? (
+                              <FieldError
+                                errors={[fieldState.error]}
+                                className="mt-1"
+                              />
+                            ) : null}
+                          </>
+                        )}
+                      />
+                    )}
                   </Field>
                   <Field className="gap-1">
                     <div className="flex items-center gap-2">
                       <Label className="text-xs">
                         # of thru lanes ({labels.opposite})
                       </Label>
-                      <OptionalCue />
+                      {!isRoundabout ? <OptionalCue /> : null}
                     </div>
-                    <Controller
-                      name={`${scenario}.thruLanesOpposite`}
-                      control={control}
-                      render={({ field, fieldState }) => (
-                        <>
-                          <CompactNumberInput
-                            name={field.name}
-                            value={field.value}
-                            invalid={fieldState.invalid}
-                            aria-label={`${scenario} thru lanes ${labels.opposite}`}
-                            min={1}
-                            max={10}
-                            onChange={field.onChange}
-                            onBlur={field.onBlur}
-                          />
-                          {fieldState.invalid ? (
-                            <FieldError
-                              errors={[fieldState.error]}
-                              className="mt-1"
+                    {isRoundabout ? (
+                      <>
+                        <CalculatedValue value="NA" />
+                        <p className="text-xs text-muted-foreground">
+                          Spreadsheet sets thru lanes to NA for roundabouts.
+                        </p>
+                      </>
+                    ) : (
+                      <Controller
+                        name={`${scenario}.thruLanesOpposite`}
+                        control={control}
+                        render={({ field, fieldState }) => (
+                          <>
+                            <CompactNumberInput
+                              name={field.name}
+                              value={field.value}
+                              invalid={fieldState.invalid}
+                              aria-label={`${scenario} thru lanes ${labels.opposite}`}
+                              min={1}
+                              max={10}
+                              onChange={field.onChange}
+                              onBlur={field.onBlur}
                             />
-                          ) : null}
-                        </>
-                      )}
-                    />
+                            {fieldState.invalid ? (
+                              <FieldError
+                                errors={[fieldState.error]}
+                                className="mt-1"
+                              />
+                            ) : null}
+                          </>
+                        )}
+                      />
+                    )}
                   </Field>
                 </div>
               </div>
@@ -367,30 +393,68 @@ export function MainInputTab({
                       timing?.proposedOppositeCycle,
                     ),
                   };
+                  const primaryApproach = getApproachDirection(
+                    direction,
+                    'primary',
+                  );
+                  const oppositeApproach = getApproachDirection(
+                    direction,
+                    'opposite',
+                  );
+                  const existingTurning = existingVolume?.[index];
+                  const proposedTurning = proposedVolume?.[index];
                   const auto = {
                     existingPrimary: calculateApproachCapacity({
+                      controlType: existingControlType,
                       saturationFlowRate: existingSat,
                       thruLanes: existingThruLanesPrimary,
                       gcRatio: gc.existingPrimary,
                       enteredCapacity: null,
+                      conflictingVolume: primaryApproach
+                        ? calculateConflictingVolume(
+                            existingTurning,
+                            primaryApproach,
+                          )
+                        : null,
                     }),
                     proposedPrimary: calculateApproachCapacity({
+                      controlType: proposedControlType,
                       saturationFlowRate: proposedSat,
                       thruLanes: proposedThruLanesPrimary,
                       gcRatio: gc.proposedPrimary,
                       enteredCapacity: null,
+                      conflictingVolume: primaryApproach
+                        ? calculateConflictingVolume(
+                            proposedTurning,
+                            primaryApproach,
+                          )
+                        : null,
                     }),
                     existingOpposite: calculateApproachCapacity({
+                      controlType: existingControlType,
                       saturationFlowRate: existingSat,
                       thruLanes: existingThruLanesOpposite,
                       gcRatio: gc.existingOpposite,
                       enteredCapacity: null,
+                      conflictingVolume: oppositeApproach
+                        ? calculateConflictingVolume(
+                            existingTurning,
+                            oppositeApproach,
+                          )
+                        : null,
                     }),
                     proposedOpposite: calculateApproachCapacity({
+                      controlType: proposedControlType,
                       saturationFlowRate: proposedSat,
                       thruLanes: proposedThruLanesOpposite,
                       gcRatio: gc.proposedOpposite,
                       enteredCapacity: null,
+                      conflictingVolume: oppositeApproach
+                        ? calculateConflictingVolume(
+                            proposedTurning,
+                            oppositeApproach,
+                          )
+                        : null,
                     }),
                   };
 

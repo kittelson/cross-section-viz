@@ -11,6 +11,20 @@ export const capacityDemoDirections = [
 
 export const capacityDemoMovements = ['left', 'thru', 'right'] as const;
 
+type MovementCountsForm = {
+  left: number | null;
+  thru: number | null;
+  right: number | null;
+};
+
+export type TurningHourForm = {
+  hour: number;
+  northbound: MovementCountsForm;
+  southbound: MovementCountsForm;
+  eastbound: MovementCountsForm;
+  westbound: MovementCountsForm;
+};
+
 export function formatCapacityDemoHour(hour: number) {
   return `${String(hour).padStart(2, '0')}:00`;
 }
@@ -76,6 +90,40 @@ export function getSaturationFlowRate(
   );
 }
 
+export function isRoundaboutControlType(
+  controlType: (typeof capacityControlTypeValues)[number] | '' | null | undefined,
+): controlType is
+  | 'rab1entry1circ'
+  | 'rab1entry2circ'
+  | 'rab2entry2circ' {
+  return (
+    controlType === 'rab1entry1circ' ||
+    controlType === 'rab1entry2circ' ||
+    controlType === 'rab2entry2circ'
+  );
+}
+
+export type CapacityApproachDirection =
+  (typeof capacityDemoDirections)[number];
+
+/** Primary = NB/EB, opposite = SB/WB — same mapping as Main Input E28/I28. */
+export function getApproachDirection(
+  corridorDirection:
+    | (typeof primaryCorridorDirectionValues)[number]
+    | ''
+    | null
+    | undefined,
+  side: 'primary' | 'opposite',
+): CapacityApproachDirection | null {
+  if (corridorDirection === 'northSouth') {
+    return side === 'primary' ? 'northbound' : 'southbound';
+  }
+  if (corridorDirection === 'eastWest') {
+    return side === 'primary' ? 'eastbound' : 'westbound';
+  }
+  return null;
+}
+
 export function calculateGcRatio(
   greenTimeSec: number | null | undefined,
   cycleLengthSec: number | null | undefined,
@@ -92,26 +140,119 @@ export function calculateGcRatio(
   return Math.round((greenTimeSec / cycleLengthSec) * 100) / 100;
 }
 
+function movementOrZero(value: number | null | undefined) {
+  return value ?? 0;
+}
+
 /**
- * Signal auto-capacity from Main Input VBA (Sheet3 Worksheet_Change):
- * capacity = saturationFlowRate × thruLanes × g/C
- * Entered capacity overrides the auto value (blue cells in the spreadsheet).
- * Roundabout capacities come from separate RAB Calc sheets (not ported yet).
+ * Conflicting circulating volume for an entry approach.
+ * Matches RAB Calc Existing/Proposed row labels (E8/L8/S8/Z8).
+ */
+export function calculateConflictingVolume(
+  hour: TurningHourForm | null | undefined,
+  approach: CapacityApproachDirection,
+) {
+  if (!hour) {
+    return null;
+  }
+
+  switch (approach) {
+    case 'northbound':
+      // SBL + EBL + EBT
+      return (
+        movementOrZero(hour.southbound.left) +
+        movementOrZero(hour.eastbound.left) +
+        movementOrZero(hour.eastbound.thru)
+      );
+    case 'southbound':
+      // NBL + WBL + WBT
+      return (
+        movementOrZero(hour.northbound.left) +
+        movementOrZero(hour.westbound.left) +
+        movementOrZero(hour.westbound.thru)
+      );
+    case 'eastbound':
+      // WBL + SBL + SBT
+      return (
+        movementOrZero(hour.westbound.left) +
+        movementOrZero(hour.southbound.left) +
+        movementOrZero(hour.southbound.thru)
+      );
+    case 'westbound':
+      // EBL + NBL + NBT
+      return (
+        movementOrZero(hour.eastbound.left) +
+        movementOrZero(hour.northbound.left) +
+        movementOrZero(hour.northbound.thru)
+      );
+  }
+}
+
+/**
+ * Roundabout entry capacity from RAB Calc sheets:
+ * 1×1: 1380·e^(-1.02e-3·Vc)
+ * 1×2: 1420·e^(-0.85e-3·Vc)
+ * 2×2: 1420·e^(-0.85e-3·Vc) + 1350·e^(-0.92e-3·Vc)
+ * Main Input VBA rounds the sheet value to 0 decimals when writing capacity.
+ */
+export function calculateRoundaboutCapacity({
+  controlType,
+  conflictingVolume,
+}: {
+  controlType: 'rab1entry1circ' | 'rab1entry2circ' | 'rab2entry2circ';
+  conflictingVolume: number;
+}) {
+  if (!Number.isFinite(conflictingVolume) || conflictingVolume < 0) {
+    return null;
+  }
+
+  switch (controlType) {
+    case 'rab1entry1circ':
+      return Math.round(1380 * Math.exp(-1.02e-3 * conflictingVolume));
+    case 'rab1entry2circ':
+      return Math.round(1420 * Math.exp(-0.85e-3 * conflictingVolume));
+    case 'rab2entry2circ':
+      return Math.round(
+        1420 * Math.exp(-0.85e-3 * conflictingVolume) +
+          1350 * Math.exp(-0.92e-3 * conflictingVolume),
+      );
+  }
+}
+
+/**
+ * Auto-capacity with optional override (blue cells in the spreadsheet).
+ * Signal (Main Input VBA): saturationFlowRate × thruLanes × g/C
+ * Roundabout: RAB Calc exponential formulas from conflicting turning volumes
  */
 export function calculateApproachCapacity({
+  controlType,
   saturationFlowRate,
   thruLanes,
   gcRatio,
   enteredCapacity,
+  conflictingVolume,
 }: {
+  controlType?: (typeof capacityControlTypeValues)[number] | '' | null;
   saturationFlowRate: number | null | undefined;
   thruLanes: number | null | undefined;
   gcRatio: number | null | undefined;
   enteredCapacity: number | null | undefined;
+  conflictingVolume?: number | null;
 }) {
   if (enteredCapacity != null) {
     return enteredCapacity;
   }
+
+  if (isRoundaboutControlType(controlType)) {
+    if (conflictingVolume == null) {
+      return null;
+    }
+    return calculateRoundaboutCapacity({
+      controlType,
+      conflictingVolume,
+    });
+  }
+
   if (
     saturationFlowRate == null ||
     saturationFlowRate <= 0 ||
@@ -249,20 +390,6 @@ export const capacityDemoSchema = z.object({
   hourlyCapacity: z.array(hourlyCapacitySchema).length(24),
   hourlyVolume: z.array(hourlyVolumeSchema).length(24),
 });
-
-type MovementCountsForm = {
-  left: number | null;
-  thru: number | null;
-  right: number | null;
-};
-
-export type TurningHourForm = {
-  hour: number;
-  northbound: MovementCountsForm;
-  southbound: MovementCountsForm;
-  eastbound: MovementCountsForm;
-  westbound: MovementCountsForm;
-};
 
 export type CapacityDemoFormValues = {
   intersection: string;
@@ -695,6 +822,10 @@ export function buildCapacityDemoOutput(values: CapacityDemoFormValues) {
       const timing = values.signalTiming[hour];
       const volume = values.hourlyVolume[hour];
       const capacityRow = values.hourlyCapacity[hour];
+      const turningHour =
+        scenario === 'existing'
+          ? values.existingVolume[hour]
+          : values.proposedVolume[hour];
 
       const green =
         side === 'primary'
@@ -729,13 +860,22 @@ export function buildCapacityDemoOutput(values: CapacityDemoFormValues) {
           : values[scenario].thruLanesOpposite;
       const controlType = values[scenario].controlType;
       const isSignal = controlType === 'signal';
+      const approachDirection = getApproachDirection(
+        values.primaryCorridorDirection,
+        side,
+      );
+      const conflictingVolume = approachDirection
+        ? calculateConflictingVolume(turningHour, approachDirection)
+        : null;
 
       const capacity = calculateApproachCapacity({
+        controlType,
         saturationFlowRate:
           scenario === 'existing' ? existingSat : proposedSat,
         thruLanes: lanes,
         gcRatio: gc,
         enteredCapacity,
+        conflictingVolume,
       });
 
       const demand =
@@ -801,7 +941,6 @@ export function getCapacityDemoOutputGaps(
 
   for (const scenario of ['existing', 'proposed'] as const) {
     const config = values[scenario];
-    const sat = getSaturationFlowRate(config.controlType);
     const scenarioLabel = scenario === 'existing' ? 'Existing' : 'Proposed';
 
     if (!config.controlType) {
@@ -812,25 +951,19 @@ export function getCapacityDemoOutputGaps(
       continue;
     }
 
-    if (sat == null) {
-      gaps.push({
-        tab: 'Main Input',
-        message: `${scenarioLabel}: roundabout capacity auto-calc is not ported yet — enter hourly capacity manually, or choose Signal.`,
-      });
-      continue;
-    }
-
-    if (config.thruLanesPrimary == null) {
-      gaps.push({
-        tab: 'Main Input',
-        message: `${scenarioLabel}: enter thru lanes for ${labels.primary}.`,
-      });
-    }
-    if (config.thruLanesOpposite == null) {
-      gaps.push({
-        tab: 'Main Input',
-        message: `${scenarioLabel}: enter thru lanes for ${labels.opposite}.`,
-      });
+    if (config.controlType === 'signal') {
+      if (config.thruLanesPrimary == null) {
+        gaps.push({
+          tab: 'Main Input',
+          message: `${scenarioLabel}: enter thru lanes for ${labels.primary}.`,
+        });
+      }
+      if (config.thruLanesOpposite == null) {
+        gaps.push({
+          tab: 'Main Input',
+          message: `${scenarioLabel}: enter thru lanes for ${labels.opposite}.`,
+        });
+      }
     }
   }
 
@@ -838,48 +971,92 @@ export function getCapacityDemoOutputGaps(
     const timing = values.signalTiming[hour];
     const capacityRow = values.hourlyCapacity[hour];
     const checks: Array<{
+      controlType: (typeof capacityControlTypeValues)[number] | '';
       entered: number | null | undefined;
       green: number | null | undefined;
       cycle: number | null | undefined;
       lanes: number | null | undefined;
       sat: number | null;
+      conflictingVolume: number | null;
     }> = [
       {
+        controlType: values.existing.controlType,
         entered: capacityRow.existingPrimaryCapacity,
         green: timing.existingPrimaryGreen,
         cycle: timing.existingPrimaryCycle,
         lanes: values.existing.thruLanesPrimary,
         sat: getSaturationFlowRate(values.existing.controlType),
+        conflictingVolume: (() => {
+          const approach = getApproachDirection(
+            values.primaryCorridorDirection,
+            'primary',
+          );
+          return approach
+            ? calculateConflictingVolume(values.existingVolume[hour], approach)
+            : null;
+        })(),
       },
       {
+        controlType: values.proposed.controlType,
         entered: capacityRow.proposedPrimaryCapacity,
         green: timing.proposedPrimaryGreen,
         cycle: timing.proposedPrimaryCycle,
         lanes: values.proposed.thruLanesPrimary,
         sat: getSaturationFlowRate(values.proposed.controlType),
+        conflictingVolume: (() => {
+          const approach = getApproachDirection(
+            values.primaryCorridorDirection,
+            'primary',
+          );
+          return approach
+            ? calculateConflictingVolume(values.proposedVolume[hour], approach)
+            : null;
+        })(),
       },
       {
+        controlType: values.existing.controlType,
         entered: capacityRow.existingOppositeCapacity,
         green: timing.existingOppositeGreen,
         cycle: timing.existingOppositeCycle,
         lanes: values.existing.thruLanesOpposite,
         sat: getSaturationFlowRate(values.existing.controlType),
+        conflictingVolume: (() => {
+          const approach = getApproachDirection(
+            values.primaryCorridorDirection,
+            'opposite',
+          );
+          return approach
+            ? calculateConflictingVolume(values.existingVolume[hour], approach)
+            : null;
+        })(),
       },
       {
+        controlType: values.proposed.controlType,
         entered: capacityRow.proposedOppositeCapacity,
         green: timing.proposedOppositeGreen,
         cycle: timing.proposedOppositeCycle,
         lanes: values.proposed.thruLanesOpposite,
         sat: getSaturationFlowRate(values.proposed.controlType),
+        conflictingVolume: (() => {
+          const approach = getApproachDirection(
+            values.primaryCorridorDirection,
+            'opposite',
+          );
+          return approach
+            ? calculateConflictingVolume(values.proposedVolume[hour], approach)
+            : null;
+        })(),
       },
     ];
 
     return checks.some((check) => {
       const capacity = calculateApproachCapacity({
+        controlType: check.controlType,
         saturationFlowRate: check.sat,
         thruLanes: check.lanes,
         gcRatio: calculateGcRatio(check.green, check.cycle),
         enteredCapacity: check.entered,
+        conflictingVolume: check.conflictingVolume,
       });
       return capacity == null;
     });
@@ -888,7 +1065,7 @@ export function getCapacityDemoOutputGaps(
   if (capacityMissingHours > 0) {
     gaps.push({
       tab: 'Main Input',
-      message: `Hourly capacity: ${capacityMissingHours} of 24 hours cannot be resolved (enter capacity, or set Signal + thru lanes + green/cycle).`,
+      message: `Hourly capacity: ${capacityMissingHours} of 24 hours cannot be resolved (enter capacity, or set Signal + thru lanes + green/cycle, or a roundabout control type + corridor direction + turning volumes).`,
     });
   }
 

@@ -54,8 +54,8 @@ export function OutputTab({
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Metrics use Main Input hourly volume and capacity. Capacity comes
-              from an entered value or Signal auto-calc (sat flow × thru lanes ×
-              g/C).
+              from an entered value, Signal auto-calc (sat flow × thru lanes ×
+              g/C), or roundabout RAB Calc formulas from turning volumes.
             </p>
           </div>
           <div className="text-sm">
