@@ -44,13 +44,14 @@ export function GoalEffectsSummary({
             const label =
               PROJECT_GOAL_OPTIONS.find((option) => option.name === goal)
                 ?.label ?? goal;
+            const GoalIcon = GOAL_ICONS[goal];
             return (
               <span
                 key={`${goal}-neutral`}
                 title={`${label}: No significant effect`}
                 className="inline-flex h-8 min-w-28 items-center justify-center gap-1 rounded-md border border-border bg-muted px-2 text-xs font-medium text-muted-foreground"
               >
-                <span className="[&_svg]:size-3.5">{GOAL_ICONS[goal]}</span>
+                <GoalIcon className="size-3.5" />
                 <span className="truncate">No significant effect</span>
               </span>
             );

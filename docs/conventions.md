@@ -27,7 +27,10 @@ Lint ignores two folders of code this repo doesn't write:
 | Folder              | lowercase, one word where possible                            | `components/output`, `lib`, `schema`                   |
 
 A component file exports one component. Put shared constants and helpers in
-a camelCase module, so fast refresh keeps working.
+a camelCase `.ts` module, so fast refresh keeps working. Lint treats an
+exported UPPER_SNAKE constant in a `.tsx` file as a component, so a constant
+that needs an icon stores the icon component (`GOAL_ICONS = { safety:
+AlertTriangle }`), not JSX, and the caller renders it.
 
 ## Functions
 

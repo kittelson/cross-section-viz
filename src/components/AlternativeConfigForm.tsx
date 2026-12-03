@@ -25,12 +25,14 @@ export function AlternativeConfigForm({
     defaultValues: value,
   });
 
-  useEffect(() => {
-    const subscription = form.watch(() => {
-      onChange(form.getValues());
-    });
-    return () => subscription.unsubscribe();
-  }, [form, onChange]);
+  useEffect(
+    () =>
+      form.subscribe({
+        formState: { values: true },
+        callback: ({ values }) => onChange(values),
+      }),
+    [form, onChange],
+  );
 
   return (
     <form

@@ -84,11 +84,12 @@ Would block merges on existing drift until it is renamed.
 ## Consequences
 
 - Turning on the `unicorn` plugin also turns on its default correctness
-  rules, which currently add one warning in `scripts/`.
+  rules.
 - About 70 exported constants and four functions were renamed. Open branches rename
   their new names before they merge.
-- `scripts/build-sprites.mjs` keeps a kebab-case file name until it is
-  touched, so it shows a filename warning.
+- `react/only-export-components` treats any capitalized export in a `.tsx`
+  file as a component, so exported UPPER_SNAKE constants belong in `.ts`
+  modules, not next to components.
 - zod schemas and jotai atoms read differently from library docs
   (`PROJECT_DETAILS_SCHEMA`, not `projectDetailsSchema`).
 - A new kind of name gets a row in `docs/conventions.md` before it spreads.

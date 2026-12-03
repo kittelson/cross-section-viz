@@ -63,7 +63,7 @@ function isTopLevel(rule: Rule) {
 function isInKeyframes(rule: Rule) {
   const parent = rule.parent;
   return (
-    parent?.type === 'atrule' && /keyframes$/.test((parent as AtRule).name)
+    parent?.type === 'atrule' && (parent as AtRule).name.endsWith('keyframes')
   );
 }
 

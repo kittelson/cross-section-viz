@@ -43,6 +43,7 @@ export function SuggestedEditCard({
   applied: boolean;
 }) {
   const mode = getSuggestedEditMode(row.measure);
+  const ModeIcon = MEASURE_MODE_ICONS[mode];
   const goalEffects = getGoalEffects(row, selectedGoals);
   const positiveEffects = goalEffects.filter(({ effect }) =>
     isPositiveImpactGrade(effect.score),
@@ -62,7 +63,7 @@ export function SuggestedEditCard({
         >
           <div className="flex items-start gap-3">
             <span className="mt-0.5 text-muted-foreground" aria-hidden>
-              {MEASURE_MODE_ICONS[mode]}
+              <ModeIcon className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-3">
@@ -92,7 +93,7 @@ export function SuggestedEditCard({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 pr-8">
             <span className="text-muted-foreground" aria-hidden>
-              {MEASURE_MODE_ICONS[mode]}
+              <ModeIcon className="h-5 w-5" />
             </span>
             {row.measure}
           </DialogTitle>

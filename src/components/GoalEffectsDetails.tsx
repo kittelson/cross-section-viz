@@ -20,6 +20,7 @@ export function GoalEffectsDetails({
     <div className="space-y-2">
       {goalEffects.map(({ goal, label, effect }, index) => {
         const positive = isPositiveImpactGrade(effect.score);
+        const GoalIcon = GOAL_ICONS[goal];
         return (
           <div
             key={`${goal}-detail-${index}`}
@@ -34,7 +35,7 @@ export function GoalEffectsDetails({
                   positive ? 'text-emerald-600' : 'text-destructive',
                 )}
               >
-                {GOAL_ICONS[goal]}
+                <GoalIcon className="h-4 w-4" />
               </span>{' '}
               {label}
               {' · '}

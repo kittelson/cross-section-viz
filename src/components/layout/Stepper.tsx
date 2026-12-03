@@ -6,7 +6,7 @@ import { FURTHEST_STEP_INDEX_ATOM } from '@/atoms';
 import { cn } from '@/lib/utils';
 import { PATHS } from '@/paths';
 
-export const STEPS = [
+const steps = [
   { to: PATHS.home, label: 'Home' },
   { to: PATHS.existingCrossSection, label: 'Existing Cross Section' },
   { to: PATHS.projectDetails, label: 'Project Details' },
@@ -16,7 +16,7 @@ export const STEPS = [
 ] as const;
 
 function getStepIndex(pathname: string) {
-  return STEPS.findIndex((step) => step.to === pathname);
+  return steps.findIndex((step) => step.to === pathname);
 }
 
 export function Stepper() {
@@ -35,7 +35,7 @@ export function Stepper() {
   return (
     <nav aria-label="Workflow steps">
       <ol className="flex flex-col">
-        {STEPS.map((step, index) => {
+        {steps.map((step, index) => {
           const isCurrent = index === currentIndex;
           const isFuture = index > reachedIndex;
           const isCompleted = index <= reachedIndex;
@@ -62,7 +62,7 @@ export function Stepper() {
                     index + 1
                   )}
                 </span>
-                {index < STEPS.length - 1 && (
+                {index < steps.length - 1 && (
                   <span
                     aria-hidden
                     className={cn(

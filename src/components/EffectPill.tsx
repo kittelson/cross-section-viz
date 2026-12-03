@@ -27,6 +27,7 @@ export function EffectPill({
   variant: 'positive' | 'adverse';
 }) {
   const magnitude = getImpactGradeMagnitude(effect.score);
+  const GoalIcon = GOAL_ICONS[goal];
 
   return (
     <span
@@ -40,7 +41,7 @@ export function EffectPill({
           'border-1 border-destructive bg-background text-destructive',
       )}
     >
-      <span className="[&_svg]:size-4">{GOAL_ICONS[goal]}</span>
+      <GoalIcon className="size-4" />
     </span>
   );
 }
