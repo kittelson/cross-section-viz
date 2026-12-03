@@ -19,6 +19,13 @@ Fix the root cause, not the symptom.
 - When you present options, include at least one that removes the cause. Label each option **root-cause fix** or **workaround**.
 - If the right fix is bigger than the task, say so and propose it. Don't quietly ship the smaller patch.
 
+## Naming
+
+Follow [docs/conventions.md](docs/conventions.md) for file, function,
+variable and type names: exported constants are UPPER_SNAKE_CASE, and
+functions start with a verb (`get…`, `build…`, `convert…`). `npm run lint`
+warns on file names, `interface` and constant case. ([0004](docs/decisions/0004-naming-conventions.md))
+
 ## Decisions
 
 Architecture decisions and their reasons live in `docs/decisions/` (index and
@@ -39,6 +46,6 @@ supersedes the old one, and update the rules here.
 - To see empty forms as users do, set `VITE_PREFILL_FORMS=false` in
   `.env.development.local` (not committed). Don't change the team default in
   `.env.development` for personal preference.
-- A new required field with no default gets a value in `devPrefill` and a
+- A new required field with no default gets a value in `DEV_PREFILL` and a
   check in `src/devPrefill.test.ts`.
   ([0005](docs/decisions/0005-prefill-required-fields-in-dev.md))
