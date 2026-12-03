@@ -41,4 +41,4 @@ supersedes the old one, and update the rules here.
   `.env.development` for personal preference.
 - A new required field with no default gets a value in `devPrefill` and a
   check in `src/devPrefill.test.ts`.
-  ([0005](docs/decisions/0005-prefill-required-fields-in-dev.md))
+  ([0001](docs/decisions/0001-prefill-required-fields-in-dev.md))
