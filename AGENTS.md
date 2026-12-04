@@ -24,7 +24,7 @@ Fix the root cause, not the symptom.
 Follow [docs/conventions.md](docs/conventions.md) for file, function,
 variable and type names: exported constants are UPPER_SNAKE_CASE, and
 functions start with a verb (`get…`, `build…`, `convert…`). `npm run lint`
-warns on file names, `interface` and constant case. ([0004](docs/decisions/0004-naming-conventions.md))
+warns on file names, `interface` and constant case. ([0003](docs/decisions/0003-naming-conventions.md))
 
 ## Decisions
 

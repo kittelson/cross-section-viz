@@ -14,7 +14,7 @@ supersedes the old one (see [Changing a decision](#changing-a-decision)).
 | ---------------------------------------------- | ----------------------------------- | -------- |
 | [0001](0001-prefill-required-fields-in-dev.md) | Prefill required form fields in dev | Accepted |
 | [0002](0002-store-streets-in-feet.md)          | Store cross-section streets in feet | Accepted |
-| [0004](0004-naming-conventions.md)             | Follow written naming conventions   | Accepted |
+| [0003](0003-naming-conventions.md)             | Follow written naming conventions   | Accepted |
 
 Numbers are assigned in order when a record is written, and an open pull
 request may hold numbers that are not on `main` yet.
