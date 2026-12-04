@@ -4,23 +4,23 @@ import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { PROJECT_DETAILS_ATOM } from '@/atoms';
 import {
-  ALTERNATIVE_CONFIG_SCHEMA,
-  type AlternativeConfigFormValues,
-} from '@/alternativeConfig';
+  ALTERNATIVE_CROSS_SECTION_SCHEMA,
+  type AlternativeCrossSectionFormValues,
+} from '@/alternativeCrossSection';
 import { NumberField } from '@/components/ui/number-field';
 import { TextField } from '@/components/ui/text-field';
 import { YesNoField } from '@/components/ui/yes-no-field';
 
-export function AlternativeConfigForm({
+export function AlternativeCrossSectionForm({
   value,
   onChange,
 }: {
-  value: AlternativeConfigFormValues;
-  onChange: (value: AlternativeConfigFormValues) => void;
+  value: AlternativeCrossSectionFormValues;
+  onChange: (value: AlternativeCrossSectionFormValues) => void;
 }) {
   const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
-  const form = useForm<AlternativeConfigFormValues>({
-    resolver: zodResolver(ALTERNATIVE_CONFIG_SCHEMA),
+  const form = useForm<AlternativeCrossSectionFormValues>({
+    resolver: zodResolver(ALTERNATIVE_CROSS_SECTION_SCHEMA),
     mode: 'onBlur',
     defaultValues: value,
   });

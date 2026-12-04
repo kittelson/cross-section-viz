@@ -1,6 +1,6 @@
 import { useAtomValue } from 'jotai';
 import { useNavigate } from 'react-router-dom';
-import { MIN_SAFE_DIMENSION_ATOM, ROADWAY_RIGHT_OF_WAY_FT_ATOM } from '@/atoms';
+import { EXISTING_CROSS_SECTION_ATOM, MIN_SAFE_DIMENSION_ATOM } from '@/atoms';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { MinSafeDimensionDoesNotFit } from '@/components/MinSafeDimensionDoesNotFit';
 import { MinSafeDimensionFits } from '@/components/MinSafeDimensionFits';
@@ -9,7 +9,7 @@ import { PATHS } from '@/paths';
 
 export function MinSafeDimensionPage() {
   const navigate = useNavigate();
-  const rightOfWayFt = useAtomValue(ROADWAY_RIGHT_OF_WAY_FT_ATOM);
+  const rightOfWayFt = useAtomValue(EXISTING_CROSS_SECTION_ATOM).street.width;
   const { selectedOption } = useAtomValue(MIN_SAFE_DIMENSION_ATOM);
 
   if (!rightOfWayFt) {

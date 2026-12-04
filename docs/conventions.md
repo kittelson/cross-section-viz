@@ -1,7 +1,7 @@
 # Naming conventions
 
 How to name files, functions, variables and types in this repo
-([0004](decisions/0004-naming-conventions.md)).
+([0003](decisions/0003-naming-conventions.md)).
 
 `npm run lint` warns on file names, `interface`, and exported constants
 that aren't UPPER_SNAKE_CASE (`scripts/lint/namingPlugin.js`). Everything

@@ -2,16 +2,17 @@ import { useAtom, useAtomValue } from 'jotai';
 import { Plus, Trash } from 'lucide-react';
 import { useCallback } from 'react';
 import {
-  createAlternativeConfig,
+  createAlternativeCrossSection,
   getNextAlternativeName,
-  type AlternativeConfigFormValues,
-} from '@/alternativeConfig';
+  type AlternativeCrossSectionFormValues,
+} from '@/alternativeCrossSection';
 import {
   ACTIVE_ALTERNATIVE_ID_ATOM,
   ALTERNATIVES_ATOM,
+  EXISTING_CROSS_SECTION_ATOM,
   PROJECT_DETAILS_ATOM,
 } from '@/atoms';
-import { AlternativeConfigForm } from '@/components/AlternativeConfigForm';
+import { AlternativeCrossSectionForm } from '@/components/AlternativeCrossSectionForm';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { StreetEditor } from '@/components/StreetEditor';
 import { SuggestedEditsGrid } from '@/components/SuggestedEditsGrid';
@@ -21,6 +22,7 @@ import { PATHS } from '@/paths';
 
 export function EditCrossSectionPage() {
   const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
+  const existingStreet = useAtomValue(EXISTING_CROSS_SECTION_ATOM).street;
   const [alternatives, setAlternatives] = useAtom(ALTERNATIVES_ATOM);
   const [activeAlternativeId, setActiveAlternativeId] = useAtom(
     ACTIVE_ALTERNATIVE_ID_ATOM,
@@ -31,7 +33,7 @@ export function EditCrossSectionPage() {
     ) ?? alternatives[0];
 
   const updateAlternative = useCallback(
-    (next: AlternativeConfigFormValues) => {
+    (next: AlternativeCrossSectionFormValues) => {
       setAlternatives((current) =>
         current.map((alternative) =>
           alternative.id === next.id ? next : alternative,
@@ -42,8 +44,13 @@ export function EditCrossSectionPage() {
   );
 
   function addAlternative() {
-    const next = createAlternativeConfig(
+    const { width } = existingStreet;
+    if (width == null) {
+      return;
+    }
+    const next = createAlternativeCrossSection(
       getNextAlternativeName(alternatives),
+      { ...existingStreet, width },
       projectDetails,
     );
     setAlternatives((current) => [...current, next]);
@@ -101,7 +108,7 @@ export function EditCrossSectionPage() {
             value={alternative.id}
             className="mt-1 space-y-3 rounded-lg border bg-muted/30 p-3"
           >
-            <AlternativeConfigForm
+            <AlternativeCrossSectionForm
               value={alternative}
               onChange={updateAlternative}
             />
