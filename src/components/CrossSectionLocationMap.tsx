@@ -97,12 +97,7 @@ export function CrossSectionLocationMap({
   const [searchError, setSearchError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (value) {
-      setCenter([value.lat, value.lng]);
-      return;
-    }
-
-    if (!navigator.geolocation) {
+    if (value || !navigator.geolocation) {
       return;
     }
 

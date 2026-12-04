@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const landUseContextValues = [
+export const LAND_USE_CONTEXT_VALUES = [
   'rural',
   'ruralTown',
   'suburban',
@@ -8,16 +8,16 @@ export const landUseContextValues = [
   'urbanCore',
 ] as const;
 
-export const roadwayFunctionValues = ['access', 'distributor'] as const;
+export const ROADWAY_FUNCTION_VALUES = ['access', 'distributor'] as const;
 
-export const intersectionTypeValues = [
+export const INTERSECTION_TYPE_VALUES = [
   'signalTwoLane',
   'signalFourLane',
   'signalSixLane',
   'signalEightLane',
 ] as const;
 
-export const landUseContextOptions = [
+export const LAND_USE_CONTEXT_OPTIONS = [
   { value: 'rural', label: 'Rural' },
   { value: 'ruralTown', label: 'Rural Town' },
   { value: 'suburban', label: 'Suburban' },
@@ -25,19 +25,19 @@ export const landUseContextOptions = [
   { value: 'urbanCore', label: 'Urban Core' },
 ] as const;
 
-export const roadwayFunctionOptions = [
+export const ROADWAY_FUNCTION_OPTIONS = [
   { value: 'access', label: 'Access' },
   { value: 'distributor', label: 'Distributor' },
 ] as const;
 
-export const intersectionTypeOptions = [
+export const INTERSECTION_TYPE_OPTIONS = [
   { value: 'signalTwoLane', label: 'Signal - Two Lane' },
   { value: 'signalFourLane', label: 'Signal - Four Lane' },
   { value: 'signalSixLane', label: 'Signal - Six Lane' },
   { value: 'signalEightLane', label: 'Signal - Eight Lane' },
 ] as const;
 
-export const projectGoalOptions = [
+export const PROJECT_GOAL_OPTIONS = [
   {
     name: 'safety',
     label: 'Safety',
@@ -70,7 +70,7 @@ export const projectGoalOptions = [
   },
 ] as const;
 
-export const projectDetailsSchema = z.object({
+export const PROJECT_DETAILS_SCHEMA = z.object({
   community: z.string(),
   roadwayName: z.string(),
   projectExtents: z.string(),
@@ -81,16 +81,16 @@ export const projectDetailsSchema = z.object({
   canMoveCurbLines: z.boolean(),
   isFreightCorridor: z.boolean(),
   isBusCorridor: z.boolean(),
-  existingLandUseContext: z.enum(landUseContextValues, {
+  existingLandUseContext: z.enum(LAND_USE_CONTEXT_VALUES, {
     error: 'Select the existing land use context.',
   }),
-  plannedLandUseContext: z.enum(landUseContextValues, {
+  plannedLandUseContext: z.enum(LAND_USE_CONTEXT_VALUES, {
     error: 'Select the planned land use context.',
   }),
-  roadwayFunction: z.enum(roadwayFunctionValues, {
+  roadwayFunction: z.enum(ROADWAY_FUNCTION_VALUES, {
     error: 'Select the desired function of the road.',
   }),
-  downstreamIntersectionType: z.enum(intersectionTypeValues, {
+  downstreamIntersectionType: z.enum(INTERSECTION_TYPE_VALUES, {
     error: 'Select the controlling downstream intersection type.',
   }),
   postedSpeedLimitMph: z
@@ -116,7 +116,7 @@ export const projectDetailsSchema = z.object({
   }),
 });
 
-export type ProjectDetails = z.infer<typeof projectDetailsSchema>;
+export type ProjectDetails = z.infer<typeof PROJECT_DETAILS_SCHEMA>;
 
 export type ProjectDetailsFormValues = Omit<
   ProjectDetails,
@@ -131,7 +131,7 @@ export type ProjectDetailsFormValues = Omit<
   downstreamIntersectionType: ProjectDetails['downstreamIntersectionType'] | '';
 };
 
-export const defaultProjectDetails: ProjectDetailsFormValues = {
+export const DEFAULT_PROJECT_DETAILS: ProjectDetailsFormValues = {
   community: '',
   roadwayName: '',
   projectExtents: '',

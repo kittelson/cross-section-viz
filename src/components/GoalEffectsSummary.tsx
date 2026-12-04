@@ -1,6 +1,6 @@
 import { EffectPill } from '@/components/EffectPill';
-import { goalIcons } from '@/lib/iconHelpers';
-import { projectGoalOptions } from '@/projectDetails';
+import { GOAL_ICONS } from '@/lib/iconHelpers';
+import { PROJECT_GOAL_OPTIONS } from '@/projectDetails';
 import type { ImpactEffect, ImpactGoalKey } from '@/suggestedEdits';
 
 export type GoalEffect = {
@@ -42,15 +42,16 @@ export function GoalEffectsSummary({
         {neutralGoals.length ? (
           neutralGoals.map((goal) => {
             const label =
-              projectGoalOptions.find((option) => option.name === goal)
+              PROJECT_GOAL_OPTIONS.find((option) => option.name === goal)
                 ?.label ?? goal;
+            const GoalIcon = GOAL_ICONS[goal];
             return (
               <span
                 key={`${goal}-neutral`}
                 title={`${label}: No significant effect`}
                 className="inline-flex h-8 min-w-28 items-center justify-center gap-1 rounded-md border border-border bg-muted px-2 text-xs font-medium text-muted-foreground"
               >
-                <span className="[&_svg]:size-3.5">{goalIcons[goal]}</span>
+                <GoalIcon className="size-3.5" />
                 <span className="truncate">No significant effect</span>
               </span>
             );

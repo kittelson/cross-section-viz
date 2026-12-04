@@ -1,11 +1,11 @@
 import { useAtomValue } from 'jotai';
-import { alternativesAtom } from '@/atoms';
+import { ALTERNATIVES_ATOM } from '@/atoms';
 import { UnderConstruction } from '@/components/UnderConstruction';
 import finalAlternative1 from '@/images/streetmixPlaceholders/finalAlternative1.png';
 import finalExisting from '@/images/streetmixPlaceholders/finalExisting.png';
 
 export function ComparisonTab() {
-  const alternatives = useAtomValue(alternativesAtom);
+  const alternatives = useAtomValue(ALTERNATIVES_ATOM);
 
   return (
     <div className="grid grid-cols-1 gap-8 sm:gap-6 xl:grid-cols-2">

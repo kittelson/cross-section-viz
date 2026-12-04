@@ -1,11 +1,11 @@
 import type { AlternativeConfigFormValues } from '@/alternativeConfig';
 import {
-  intersectionTypeValues,
+  INTERSECTION_TYPE_VALUES,
   type ProjectDetailsFormValues,
 } from '@/projectDetails';
 import { z } from 'zod';
 
-export const capacityScenarioSchema = z.object({
+export const CAPACITY_SCENARIO_SCHEMA = z.object({
   id: z.string(),
   label: z.string(),
   averageDailyTraffic: z
@@ -13,19 +13,19 @@ export const capacityScenarioSchema = z.object({
     .int({ error: 'Average daily traffic must be a whole number.' })
     .min(0)
     .max(1000000),
-  downstreamIntersectionType: z.enum(intersectionTypeValues, {
+  downstreamIntersectionType: z.enum(INTERSECTION_TYPE_VALUES, {
     error: 'Select the controlling downstream intersection type.',
   }),
   dFactor: z.number({ error: 'Enter a D factor.' }).min(0).max(1),
   gcRatio: z.number({ error: 'Enter a g/C ratio.' }).min(0).max(1),
 });
 
-export const capacityFormSchema = z.object({
-  scenarios: z.array(capacityScenarioSchema),
+export const CAPACITY_FORM_SCHEMA = z.object({
+  scenarios: z.array(CAPACITY_SCENARIO_SCHEMA),
 });
 
-export type CapacityScenario = z.infer<typeof capacityScenarioSchema>;
-export type CapacityFormValues = z.infer<typeof capacityFormSchema>;
+export type CapacityScenario = z.infer<typeof CAPACITY_SCENARIO_SCHEMA>;
+export type CapacityFormValues = z.infer<typeof CAPACITY_FORM_SCHEMA>;
 
 export type CapacityResults = {
   peakHourDcRatio: number;
@@ -35,9 +35,9 @@ export type CapacityResults = {
 };
 
 const defaultIntersectionType =
-  intersectionTypeValues[1] satisfies CapacityScenario['downstreamIntersectionType'];
+  INTERSECTION_TYPE_VALUES[1] satisfies CapacityScenario['downstreamIntersectionType'];
 
-export const defaultCapacityScenarios: CapacityScenario[] = [
+export const DEFAULT_CAPACITY_SCENARIOS: CapacityScenario[] = [
   {
     id: 'existing',
     label: 'Existing Cross Section',
@@ -48,7 +48,7 @@ export const defaultCapacityScenarios: CapacityScenario[] = [
   },
 ];
 
-export const capacityResultsById: Record<string, CapacityResults> = {
+export const CAPACITY_RESULTS_BY_ID: Record<string, CapacityResults> = {
   existing: {
     peakHourDcRatio: 0.16,
     sixteenHourEfficiency: 0,
@@ -65,7 +65,7 @@ const placeholderAlternativeResults: CapacityResults = {
 };
 
 export function getCapacityResults(id: string): CapacityResults {
-  return capacityResultsById[id] ?? placeholderAlternativeResults;
+  return CAPACITY_RESULTS_BY_ID[id] ?? placeholderAlternativeResults;
 }
 
 export function buildCapacityScenarios(

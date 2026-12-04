@@ -3,7 +3,7 @@ import { BlueLink } from '@/components/BlueLink';
 import { ImportAnalysisDialog } from '@/components/ImportAnalysisDialog';
 import { LearnMoreSection } from '@/components/LearnMoreSection';
 import { Button } from '@/components/ui/button';
-import { paths } from '@/paths';
+import { PATHS } from '@/paths';
 
 const primaryActionClassName = 'h-12 px-6 text-base';
 
@@ -29,7 +29,7 @@ export function HomePage() {
         </div>
         <div className="mt-10 flex flex-wrap gap-4">
           <Button asChild size="lg" className={primaryActionClassName}>
-            <Link to={paths.existingCrossSection}>New Analysis</Link>
+            <Link to={PATHS.existingCrossSection}>New Analysis</Link>
           </Button>
           <ImportAnalysisDialog
             triggerSize="lg"

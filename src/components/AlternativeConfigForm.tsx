@@ -2,9 +2,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useAtomValue } from 'jotai';
 import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { projectDetailsAtom } from '@/atoms';
+import { PROJECT_DETAILS_ATOM } from '@/atoms';
 import {
-  alternativeConfigSchema,
+  ALTERNATIVE_CONFIG_SCHEMA,
   type AlternativeConfigFormValues,
 } from '@/alternativeConfig';
 import { NumberField } from '@/components/ui/number-field';
@@ -18,19 +18,21 @@ export function AlternativeConfigForm({
   value: AlternativeConfigFormValues;
   onChange: (value: AlternativeConfigFormValues) => void;
 }) {
-  const projectDetails = useAtomValue(projectDetailsAtom);
+  const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
   const form = useForm<AlternativeConfigFormValues>({
-    resolver: zodResolver(alternativeConfigSchema),
+    resolver: zodResolver(ALTERNATIVE_CONFIG_SCHEMA),
     mode: 'onBlur',
     defaultValues: value,
   });
 
-  useEffect(() => {
-    const subscription = form.watch(() => {
-      onChange(form.getValues());
-    });
-    return () => subscription.unsubscribe();
-  }, [form, onChange]);
+  useEffect(
+    () =>
+      form.subscribe({
+        formState: { values: true },
+        callback: ({ values }) => onChange(values),
+      }),
+    [form, onChange],
+  );
 
   return (
     <form

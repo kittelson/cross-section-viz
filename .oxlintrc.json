@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
+  "plugins": ["react", "typescript", "oxc", "unicorn"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": [
@@ -8,7 +8,27 @@
       {
         "allowConstantExport": true
       }
-    ]
+    ],
+    "typescript/consistent-type-definitions": ["warn", "type"],
+    "unicorn/filename-case": [
+      "warn",
+      {
+        "cases": {
+          "camelCase": true,
+          "pascalCase": true
+        }
+      }
+    ],
+    "naming/upper-case-exported-constants": "warn"
   },
-  "ignorePatterns": ["src/streetmix/**"]
+  "overrides": [
+    {
+      "files": ["**/*.d.ts"],
+      "rules": {
+        "typescript/consistent-type-definitions": "off"
+      }
+    }
+  ],
+  "ignorePatterns": ["src/streetmix/**", "src/components/ui/**"],
+  "jsPlugins": ["./scripts/lint/namingPlugin.js"]
 }

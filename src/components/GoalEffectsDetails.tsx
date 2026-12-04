@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import type { GoalEffect } from '@/components/GoalEffectsSummary';
-import { goalIcons } from '@/lib/iconHelpers';
-import { ImpactGradeToLabel, isPositiveImpactGrade } from '@/suggestedEdits';
+import { GOAL_ICONS } from '@/lib/iconHelpers';
+import { IMPACT_GRADE_TO_LABEL, isPositiveImpactGrade } from '@/suggestedEdits';
 
 export function GoalEffectsDetails({
   goalEffects,
@@ -20,6 +20,7 @@ export function GoalEffectsDetails({
     <div className="space-y-2">
       {goalEffects.map(({ goal, label, effect }, index) => {
         const positive = isPositiveImpactGrade(effect.score);
+        const GoalIcon = GOAL_ICONS[goal];
         return (
           <div
             key={`${goal}-detail-${index}`}
@@ -34,11 +35,11 @@ export function GoalEffectsDetails({
                   positive ? 'text-emerald-600' : 'text-destructive',
                 )}
               >
-                {goalIcons[goal]}
+                <GoalIcon className="h-4 w-4" />
               </span>{' '}
               {label}
               {' · '}
-              {ImpactGradeToLabel[effect.score]}
+              {IMPACT_GRADE_TO_LABEL[effect.score]}
             </p>
             <p className="mt-1 text-pretty">
               {effect.description || 'No description provided.'}

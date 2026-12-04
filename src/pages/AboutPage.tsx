@@ -9,11 +9,11 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
-  nchrp1036Url,
-  reconstructionSpreadsheetUrl,
-  repavingSpreadsheetUrl,
-  sourceCodeUrl,
-  massdotUrl,
+  NCHRP_1036_URL,
+  RECONSTRUCTION_SPREADSHEET_URL,
+  REPAVING_SPREADSHEET_URL,
+  SOURCE_CODE_URL,
+  MASSDOT_URL,
 } from '@/lib/links';
 
 export function AboutPage() {
@@ -29,7 +29,7 @@ export function AboutPage() {
           <p>
             The MassDOT Cross Section Reallocation Tool is a web application
             that walks through the steps of the{' '}
-            <BlueLink href={nchrp1036Url} target="_blank" rel="noreferrer">
+            <BlueLink href={NCHRP_1036_URL} target="_blank" rel="noreferrer">
               NCHRP 1036 Roadway Cross Section Reallocation Guide
             </BlueLink>
             . The tool makes it easy to apply the NCHRP 1036 research to a given
@@ -41,7 +41,7 @@ export function AboutPage() {
             The web application is based on two spreadsheets developed
             previously: one on{' '}
             <BlueLink
-              href={reconstructionSpreadsheetUrl}
+              href={RECONSTRUCTION_SPREADSHEET_URL}
               target="_blank"
               rel="noreferrer"
             >
@@ -49,7 +49,7 @@ export function AboutPage() {
             </BlueLink>{' '}
             and another on{' '}
             <BlueLink
-              href={repavingSpreadsheetUrl}
+              href={REPAVING_SPREADSHEET_URL}
               target="_blank"
               rel="noreferrer"
             >
@@ -70,7 +70,7 @@ export function AboutPage() {
           </CardHeader>
           <CardFooter>
             <Button asChild>
-              <a href={sourceCodeUrl} target="_blank" rel="noreferrer">
+              <a href={SOURCE_CODE_URL} target="_blank" rel="noreferrer">
                 View source
               </a>
             </Button>
@@ -84,7 +84,7 @@ export function AboutPage() {
           <CardContent className="leading-relaxed text-muted-foreground">
             <p>
               This site was developed by Kittelson and Associates for{' '}
-              <BlueLink href={massdotUrl} target="_blank" rel="noreferrer">
+              <BlueLink href={MASSDOT_URL} target="_blank" rel="noreferrer">
                 MassDOT
               </BlueLink>{' '}
               in 2026. Contact the developer at{' '}

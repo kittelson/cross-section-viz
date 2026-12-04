@@ -12,6 +12,7 @@ supersedes the old one (see [Changing a decision](#changing-a-decision)).
 
 | #                                              | Decision                            | Status   |
 | ---------------------------------------------- | ----------------------------------- | -------- |
+| [0004](0004-naming-conventions.md)             | Follow written naming conventions   | Accepted |
 | [0005](0005-prefill-required-fields-in-dev.md) | Prefill required form fields in dev | Accepted |
 
 Numbers are assigned in order when a record is written, and an open pull

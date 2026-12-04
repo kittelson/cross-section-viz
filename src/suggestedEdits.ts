@@ -10,7 +10,7 @@ export type ImpactGrade =
   | 'high_positive_effect'
   | 'high_adverse_effect';
 
-export const ImpactGradeToScore: Record<ImpactGrade, number> = {
+export const IMPACT_GRADE_TO_SCORE: Record<ImpactGrade, number> = {
   low_positive_effect: 1,
   low_adverse_effect: -1,
   low_medium_positive_effect: 1.5,
@@ -23,7 +23,7 @@ export const ImpactGradeToScore: Record<ImpactGrade, number> = {
   high_adverse_effect: -3,
 };
 
-export const ImpactGradeToLabel: Record<ImpactGrade, string> = {
+export const IMPACT_GRADE_TO_LABEL: Record<ImpactGrade, string> = {
   low_positive_effect: 'Low Positive Effect',
   low_adverse_effect: 'Low Adverse Effect',
   low_medium_positive_effect: 'Low/Medium Positive Effect',
@@ -67,7 +67,7 @@ export type SuggestedEditRow = {
   modeShift: ImpactEffect[];
 };
 
-export const impactGoalKeys = [
+export const IMPACT_GOAL_KEYS = [
   'safety',
   'economic',
   'environmental',
@@ -75,14 +75,14 @@ export const impactGoalKeys = [
   'modeShift',
 ] as const;
 
-export type ImpactGoalKey = (typeof impactGoalKeys)[number];
+export type ImpactGoalKey = (typeof IMPACT_GOAL_KEYS)[number];
 
 export function isPositiveImpactGrade(score: ImpactGrade) {
-  return ImpactGradeToScore[score] > 0;
+  return IMPACT_GRADE_TO_SCORE[score] > 0;
 }
 
-export function impactGradeMagnitude(score: ImpactGrade) {
-  return Math.abs(ImpactGradeToScore[score]);
+export function getImpactGradeMagnitude(score: ImpactGrade) {
+  return Math.abs(IMPACT_GRADE_TO_SCORE[score]);
 }
 
 export function getSuggestedEditTotalScore(
@@ -93,7 +93,7 @@ export function getSuggestedEditTotalScore(
     return (
       total +
       row[goal].reduce(
-        (goalTotal, effect) => goalTotal + ImpactGradeToScore[effect.score],
+        (goalTotal, effect) => goalTotal + IMPACT_GRADE_TO_SCORE[effect.score],
         0,
       )
     );
@@ -114,7 +114,7 @@ export function getSuggestedEditMode(measure: string) {
   return 'vehicle' as const;
 }
 
-export const suggestedEditRows: SuggestedEditRow[] = [
+export const SUGGESTED_EDIT_ROWS: SuggestedEditRow[] = [
   {
     measure: 'Remove bus lanes',
     feasible: true,

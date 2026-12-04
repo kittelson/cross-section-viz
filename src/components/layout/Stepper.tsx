@@ -2,17 +2,17 @@ import { useAtom } from 'jotai';
 import { Check } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { furthestStepIndexAtom } from '@/atoms';
+import { FURTHEST_STEP_INDEX_ATOM } from '@/atoms';
 import { cn } from '@/lib/utils';
-import { paths } from '@/paths';
+import { PATHS } from '@/paths';
 
-export const steps = [
-  { to: paths.home, label: 'Home' },
-  { to: paths.existingCrossSection, label: 'Existing Cross Section' },
-  { to: paths.projectDetails, label: 'Project Details' },
-  { to: paths.minSafeDimension, label: 'Min Safe Dimension' },
-  { to: paths.editCrossSection, label: 'Edit Cross Section' },
-  { to: paths.output, label: 'Output' },
+const steps = [
+  { to: PATHS.home, label: 'Home' },
+  { to: PATHS.existingCrossSection, label: 'Existing Cross Section' },
+  { to: PATHS.projectDetails, label: 'Project Details' },
+  { to: PATHS.minSafeDimension, label: 'Min Safe Dimension' },
+  { to: PATHS.editCrossSection, label: 'Edit Cross Section' },
+  { to: PATHS.output, label: 'Output' },
 ] as const;
 
 function getStepIndex(pathname: string) {
@@ -22,7 +22,7 @@ function getStepIndex(pathname: string) {
 export function Stepper() {
   const { pathname } = useLocation();
   const currentIndex = getStepIndex(pathname);
-  const [furthestIndex, setFurthestIndex] = useAtom(furthestStepIndexAtom);
+  const [furthestIndex, setFurthestIndex] = useAtom(FURTHEST_STEP_INDEX_ATOM);
 
   const reachedIndex = Math.max(furthestIndex, currentIndex);
 

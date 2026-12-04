@@ -3,7 +3,7 @@ import finalAlternative1 from '@/images/streetmixPlaceholders/finalAlternative1.
 import minSafeDimension from '@/images/streetmixPlaceholders/minSafeDimension.png';
 import showDetails from '@/images/streetmixPlaceholders/showDetails.png';
 
-export const minSafeDimensionOptionValues = [
+export const MIN_SAFE_DIMENSION_OPTION_VALUES = [
   'reduceSpeedsAddSharrows',
   'reduceVolumes',
   'twoWayCycleTrack',
@@ -13,13 +13,13 @@ export const minSafeDimensionOptionValues = [
 ] as const;
 
 export type MinSafeDimensionOption =
-  (typeof minSafeDimensionOptionValues)[number];
+  (typeof MIN_SAFE_DIMENSION_OPTION_VALUES)[number];
 
 export type MinSafeDimensionState = {
   selectedOption: MinSafeDimensionOption | null;
 };
 
-export const minSafeDimensionIdeas = [
+export const MIN_SAFE_DIMENSION_IDEAS = [
   {
     value: 'reduceSpeedsAddSharrows',
     label: 'Reduce speeds',
@@ -56,6 +56,6 @@ export const minSafeDimensionIdeas = [
   image: string;
 }>;
 
-export const defaultMinSafeDimension: MinSafeDimensionState = {
+export const DEFAULT_MIN_SAFE_DIMENSION: MinSafeDimensionState = {
   selectedOption: null,
 };
