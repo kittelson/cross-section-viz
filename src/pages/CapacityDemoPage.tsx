@@ -103,6 +103,7 @@ function StepValidationAlert({
 export function CapacityDemoPage() {
   const [stepId, setStepId] = useState<CapacityDemoStepId>('existing-volume');
   const [stepValidationAttempted, setStepValidationAttempted] = useState(false);
+  const [furthestStepIndex, setFurthestStepIndex] = useState(0);
   const [validatedSteps, setValidatedSteps] = useState(
     () => new Set<CapacityDemoStepId>(),
   );
@@ -144,7 +145,20 @@ export function CapacityDemoPage() {
   const showCurrentStepErrors =
     stepValidationAttempted && stepErrorSummary.total > 0;
 
-  function goToStep(nextId: CapacityDemoStepId) {
+  function goToStep(
+    nextId: CapacityDemoStepId,
+    { unlock = false }: { unlock?: boolean } = {},
+  ) {
+    const nextIndex = capacityDemoSteps.findIndex((step) => step.id === nextId);
+    if (nextIndex < 0) {
+      return;
+    }
+    if (!unlock && nextIndex > furthestStepIndex) {
+      return;
+    }
+    if (unlock) {
+      setFurthestStepIndex((previous) => Math.max(previous, nextIndex));
+    }
     setStepValidationAttempted(validatedSteps.has(nextId));
     setStepId(nextId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -178,7 +192,7 @@ export function CapacityDemoPage() {
 
     const nextStep = capacityDemoSteps[stepIndex + 1];
     if (nextStep) {
-      goToStep(nextStep.id);
+      goToStep(nextStep.id, { unlock: true });
     }
   }
 
@@ -193,7 +207,7 @@ export function CapacityDemoPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl">
+    <div className="mx-auto max-w-7xl pb-24">
       <h1 className="text-2xl font-semibold tracking-tight">Capacity Demo</h1>
       <p className="mt-2 max-w-3xl text-muted-foreground">
         24-Hour Capacity Framework worksheets rebuilt with app styles. Optional
@@ -220,11 +234,13 @@ export function CapacityDemoPage() {
             {capacityDemoSteps.map((step, index) => {
               const hasError =
                 validatedSteps.has(step.id) && stepErrorCounts[step.id] > 0;
+              const isLocked = index > furthestStepIndex;
 
               return (
                 <TabsTrigger
                   key={step.id}
                   value={step.id}
+                  disabled={isLocked}
                   className={cn(
                     'gap-2 px-2.5 py-1.5',
                     hasError && 'text-destructive data-active:text-destructive',
@@ -250,6 +266,9 @@ export function CapacityDemoPage() {
                   {step.label}
                   {hasError ? (
                     <span className="sr-only"> (has validation errors)</span>
+                  ) : null}
+                  {isLocked ? (
+                    <span className="sr-only"> (locked until visited)</span>
                   ) : null}
                 </TabsTrigger>
               );
@@ -286,15 +305,8 @@ export function CapacityDemoPage() {
           </TabsContent>
         </Tabs>
 
-        <div className="mt-6 space-y-3 border-t pt-4">
-          {showCurrentStepErrors ? (
-            <StepValidationAlert
-              total={stepErrorSummary.total}
-              items={stepErrorSummary.items}
-            />
-          ) : null}
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80 md:left-64">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-3">
             <Button
               type="button"
               variant="outline"
@@ -304,9 +316,16 @@ export function CapacityDemoPage() {
               Back
             </Button>
             <div className="flex flex-wrap items-center gap-3">
-              <p className="text-sm text-muted-foreground">
-                Step {stepIndex + 1} of {capacityDemoSteps.length}
-              </p>
+              {showCurrentStepErrors ? (
+                <p className="text-sm text-destructive" role="status">
+                  Fix {stepErrorSummary.total} issue
+                  {stepErrorSummary.total === 1 ? '' : 's'} above to continue.
+                </p>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Step {stepIndex + 1} of {capacityDemoSteps.length}
+                </p>
+              )}
               {!isLastStep ? (
                 <Button type="button" onClick={() => void handleContinue()}>
                   Continue
