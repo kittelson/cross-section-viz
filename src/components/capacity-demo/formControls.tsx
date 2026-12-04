@@ -51,7 +51,7 @@ export function CalculatedValue({
   return (
     <span
       className={cn(
-        'inline-flex h-7 min-w-12 items-center px-1.5 text-xs tabular-nums text-foreground',
+        'inline-flex h-7 min-w-12 items-center px-1.5 text-xs text-foreground tabular-nums',
         className,
       )}
     >

@@ -98,9 +98,8 @@ export function MainInputTab({
     [direction],
   );
   const directionLabel =
-    primaryCorridorDirectionOptions.find(
-      (option) => option.value === direction,
-    )?.label ?? '—';
+    primaryCorridorDirectionOptions.find((option) => option.value === direction)
+      ?.label ?? '—';
   const existingSat = getSaturationFlowRate(existingControlType);
   const proposedSat = getSaturationFlowRate(proposedControlType);
 
@@ -372,205 +371,205 @@ export function MainInputTab({
               </tr>
             </thead>
             <tbody>
-              {(hourlyCapacity ?? capacityDemoHours.map((hour) => ({ hour }))).map(
-                (row, index) => {
-                  const timing = signalTiming?.[index];
-                  const gc = {
-                    existingPrimary: calculateGcRatio(
-                      timing?.existingPrimaryGreen,
-                      timing?.existingPrimaryCycle,
-                    ),
-                    proposedPrimary: calculateGcRatio(
-                      timing?.proposedPrimaryGreen,
-                      timing?.proposedPrimaryCycle,
-                    ),
-                    existingOpposite: calculateGcRatio(
-                      timing?.existingOppositeGreen,
-                      timing?.existingOppositeCycle,
-                    ),
-                    proposedOpposite: calculateGcRatio(
-                      timing?.proposedOppositeGreen,
-                      timing?.proposedOppositeCycle,
-                    ),
-                  };
-                  const primaryApproach = getApproachDirection(
-                    direction,
-                    'primary',
-                  );
-                  const oppositeApproach = getApproachDirection(
-                    direction,
-                    'opposite',
-                  );
-                  const existingTurning = existingVolume?.[index];
-                  const proposedTurning = proposedVolume?.[index];
-                  const auto = {
-                    existingPrimary: calculateApproachCapacity({
-                      controlType: existingControlType,
-                      saturationFlowRate: existingSat,
-                      thruLanes: existingThruLanesPrimary,
-                      gcRatio: gc.existingPrimary,
-                      enteredCapacity: null,
-                      conflictingVolume: primaryApproach
-                        ? calculateConflictingVolume(
-                            existingTurning,
-                            primaryApproach,
-                          )
-                        : null,
-                    }),
-                    proposedPrimary: calculateApproachCapacity({
-                      controlType: proposedControlType,
-                      saturationFlowRate: proposedSat,
-                      thruLanes: proposedThruLanesPrimary,
-                      gcRatio: gc.proposedPrimary,
-                      enteredCapacity: null,
-                      conflictingVolume: primaryApproach
-                        ? calculateConflictingVolume(
-                            proposedTurning,
-                            primaryApproach,
-                          )
-                        : null,
-                    }),
-                    existingOpposite: calculateApproachCapacity({
-                      controlType: existingControlType,
-                      saturationFlowRate: existingSat,
-                      thruLanes: existingThruLanesOpposite,
-                      gcRatio: gc.existingOpposite,
-                      enteredCapacity: null,
-                      conflictingVolume: oppositeApproach
-                        ? calculateConflictingVolume(
-                            existingTurning,
-                            oppositeApproach,
-                          )
-                        : null,
-                    }),
-                    proposedOpposite: calculateApproachCapacity({
-                      controlType: proposedControlType,
-                      saturationFlowRate: proposedSat,
-                      thruLanes: proposedThruLanesOpposite,
-                      gcRatio: gc.proposedOpposite,
-                      enteredCapacity: null,
-                      conflictingVolume: oppositeApproach
-                        ? calculateConflictingVolume(
-                            proposedTurning,
-                            oppositeApproach,
-                          )
-                        : null,
-                    }),
-                  };
+              {(
+                hourlyCapacity ?? capacityDemoHours.map((hour) => ({ hour }))
+              ).map((row, index) => {
+                const timing = signalTiming?.[index];
+                const gc = {
+                  existingPrimary: calculateGcRatio(
+                    timing?.existingPrimaryGreen,
+                    timing?.existingPrimaryCycle,
+                  ),
+                  proposedPrimary: calculateGcRatio(
+                    timing?.proposedPrimaryGreen,
+                    timing?.proposedPrimaryCycle,
+                  ),
+                  existingOpposite: calculateGcRatio(
+                    timing?.existingOppositeGreen,
+                    timing?.existingOppositeCycle,
+                  ),
+                  proposedOpposite: calculateGcRatio(
+                    timing?.proposedOppositeGreen,
+                    timing?.proposedOppositeCycle,
+                  ),
+                };
+                const primaryApproach = getApproachDirection(
+                  direction,
+                  'primary',
+                );
+                const oppositeApproach = getApproachDirection(
+                  direction,
+                  'opposite',
+                );
+                const existingTurning = existingVolume?.[index];
+                const proposedTurning = proposedVolume?.[index];
+                const auto = {
+                  existingPrimary: calculateApproachCapacity({
+                    controlType: existingControlType,
+                    saturationFlowRate: existingSat,
+                    thruLanes: existingThruLanesPrimary,
+                    gcRatio: gc.existingPrimary,
+                    enteredCapacity: null,
+                    conflictingVolume: primaryApproach
+                      ? calculateConflictingVolume(
+                          existingTurning,
+                          primaryApproach,
+                        )
+                      : null,
+                  }),
+                  proposedPrimary: calculateApproachCapacity({
+                    controlType: proposedControlType,
+                    saturationFlowRate: proposedSat,
+                    thruLanes: proposedThruLanesPrimary,
+                    gcRatio: gc.proposedPrimary,
+                    enteredCapacity: null,
+                    conflictingVolume: primaryApproach
+                      ? calculateConflictingVolume(
+                          proposedTurning,
+                          primaryApproach,
+                        )
+                      : null,
+                  }),
+                  existingOpposite: calculateApproachCapacity({
+                    controlType: existingControlType,
+                    saturationFlowRate: existingSat,
+                    thruLanes: existingThruLanesOpposite,
+                    gcRatio: gc.existingOpposite,
+                    enteredCapacity: null,
+                    conflictingVolume: oppositeApproach
+                      ? calculateConflictingVolume(
+                          existingTurning,
+                          oppositeApproach,
+                        )
+                      : null,
+                  }),
+                  proposedOpposite: calculateApproachCapacity({
+                    controlType: proposedControlType,
+                    saturationFlowRate: proposedSat,
+                    thruLanes: proposedThruLanesOpposite,
+                    gcRatio: gc.proposedOpposite,
+                    enteredCapacity: null,
+                    conflictingVolume: oppositeApproach
+                      ? calculateConflictingVolume(
+                          proposedTurning,
+                          oppositeApproach,
+                        )
+                      : null,
+                  }),
+                };
 
-                  return (
-                    <tr key={row.hour} className="border-b last:border-b-0">
-                      <td className="border-r px-2 py-1 font-medium tabular-nums">
-                        {formatCapacityDemoHour(row.hour)}
-                      </td>
-                      <td className="border-r px-1 py-0.5">
-                        <CalculatedValue value={gc.existingPrimary} />
-                      </td>
-                      <td className="border-r px-1 py-0.5">
-                        <Controller
-                          name={`hourlyCapacity.${index}.existingPrimaryCapacity`}
-                          control={control}
-                          render={({ field, fieldState }) => (
-                            <CompactNumberInput
-                              name={field.name}
-                              value={field.value}
-                              invalid={fieldState.invalid}
-                              aria-label={`${formatCapacityDemoHour(row.hour)} existing primary capacity`}
-                              min={0}
-                              max={10000}
-                              placeholder={
-                                auto.existingPrimary != null
-                                  ? String(auto.existingPrimary)
-                                  : undefined
-                              }
-                              onChange={field.onChange}
-                              onBlur={field.onBlur}
-                            />
-                          )}
-                        />
-                      </td>
-                      <td className="border-r px-1 py-0.5">
-                        <CalculatedValue value={gc.proposedPrimary} />
-                      </td>
-                      <td className="border-r px-1 py-0.5">
-                        <Controller
-                          name={`hourlyCapacity.${index}.proposedPrimaryCapacity`}
-                          control={control}
-                          render={({ field, fieldState }) => (
-                            <CompactNumberInput
-                              name={field.name}
-                              value={field.value}
-                              invalid={fieldState.invalid}
-                              aria-label={`${formatCapacityDemoHour(row.hour)} proposed primary capacity`}
-                              min={0}
-                              max={10000}
-                              placeholder={
-                                auto.proposedPrimary != null
-                                  ? String(auto.proposedPrimary)
-                                  : undefined
-                              }
-                              onChange={field.onChange}
-                              onBlur={field.onBlur}
-                            />
-                          )}
-                        />
-                      </td>
-                      <td className="border-r px-1 py-0.5">
-                        <CalculatedValue value={gc.existingOpposite} />
-                      </td>
-                      <td className="border-r px-1 py-0.5">
-                        <Controller
-                          name={`hourlyCapacity.${index}.existingOppositeCapacity`}
-                          control={control}
-                          render={({ field, fieldState }) => (
-                            <CompactNumberInput
-                              name={field.name}
-                              value={field.value}
-                              invalid={fieldState.invalid}
-                              aria-label={`${formatCapacityDemoHour(row.hour)} existing opposite capacity`}
-                              min={0}
-                              max={10000}
-                              placeholder={
-                                auto.existingOpposite != null
-                                  ? String(auto.existingOpposite)
-                                  : undefined
-                              }
-                              onChange={field.onChange}
-                              onBlur={field.onBlur}
-                            />
-                          )}
-                        />
-                      </td>
-                      <td className="border-r px-1 py-0.5">
-                        <CalculatedValue value={gc.proposedOpposite} />
-                      </td>
-                      <td className="px-1 py-0.5">
-                        <Controller
-                          name={`hourlyCapacity.${index}.proposedOppositeCapacity`}
-                          control={control}
-                          render={({ field, fieldState }) => (
-                            <CompactNumberInput
-                              name={field.name}
-                              value={field.value}
-                              invalid={fieldState.invalid}
-                              aria-label={`${formatCapacityDemoHour(row.hour)} proposed opposite capacity`}
-                              min={0}
-                              max={10000}
-                              placeholder={
-                                auto.proposedOpposite != null
-                                  ? String(auto.proposedOpposite)
-                                  : undefined
-                              }
-                              onChange={field.onChange}
-                              onBlur={field.onBlur}
-                            />
-                          )}
-                        />
-                      </td>
-                    </tr>
-                  );
-                },
-              )}
+                return (
+                  <tr key={row.hour} className="border-b last:border-b-0">
+                    <td className="border-r px-2 py-1 font-medium tabular-nums">
+                      {formatCapacityDemoHour(row.hour)}
+                    </td>
+                    <td className="border-r px-1 py-0.5">
+                      <CalculatedValue value={gc.existingPrimary} />
+                    </td>
+                    <td className="border-r px-1 py-0.5">
+                      <Controller
+                        name={`hourlyCapacity.${index}.existingPrimaryCapacity`}
+                        control={control}
+                        render={({ field, fieldState }) => (
+                          <CompactNumberInput
+                            name={field.name}
+                            value={field.value}
+                            invalid={fieldState.invalid}
+                            aria-label={`${formatCapacityDemoHour(row.hour)} existing primary capacity`}
+                            min={0}
+                            max={10000}
+                            placeholder={
+                              auto.existingPrimary != null
+                                ? String(auto.existingPrimary)
+                                : undefined
+                            }
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                          />
+                        )}
+                      />
+                    </td>
+                    <td className="border-r px-1 py-0.5">
+                      <CalculatedValue value={gc.proposedPrimary} />
+                    </td>
+                    <td className="border-r px-1 py-0.5">
+                      <Controller
+                        name={`hourlyCapacity.${index}.proposedPrimaryCapacity`}
+                        control={control}
+                        render={({ field, fieldState }) => (
+                          <CompactNumberInput
+                            name={field.name}
+                            value={field.value}
+                            invalid={fieldState.invalid}
+                            aria-label={`${formatCapacityDemoHour(row.hour)} proposed primary capacity`}
+                            min={0}
+                            max={10000}
+                            placeholder={
+                              auto.proposedPrimary != null
+                                ? String(auto.proposedPrimary)
+                                : undefined
+                            }
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                          />
+                        )}
+                      />
+                    </td>
+                    <td className="border-r px-1 py-0.5">
+                      <CalculatedValue value={gc.existingOpposite} />
+                    </td>
+                    <td className="border-r px-1 py-0.5">
+                      <Controller
+                        name={`hourlyCapacity.${index}.existingOppositeCapacity`}
+                        control={control}
+                        render={({ field, fieldState }) => (
+                          <CompactNumberInput
+                            name={field.name}
+                            value={field.value}
+                            invalid={fieldState.invalid}
+                            aria-label={`${formatCapacityDemoHour(row.hour)} existing opposite capacity`}
+                            min={0}
+                            max={10000}
+                            placeholder={
+                              auto.existingOpposite != null
+                                ? String(auto.existingOpposite)
+                                : undefined
+                            }
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                          />
+                        )}
+                      />
+                    </td>
+                    <td className="border-r px-1 py-0.5">
+                      <CalculatedValue value={gc.proposedOpposite} />
+                    </td>
+                    <td className="px-1 py-0.5">
+                      <Controller
+                        name={`hourlyCapacity.${index}.proposedOppositeCapacity`}
+                        control={control}
+                        render={({ field, fieldState }) => (
+                          <CompactNumberInput
+                            name={field.name}
+                            value={field.value}
+                            invalid={fieldState.invalid}
+                            aria-label={`${formatCapacityDemoHour(row.hour)} proposed opposite capacity`}
+                            min={0}
+                            max={10000}
+                            placeholder={
+                              auto.proposedOpposite != null
+                                ? String(auto.proposedOpposite)
+                                : undefined
+                            }
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                          />
+                        )}
+                      />
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -663,56 +662,53 @@ export function MainInputTab({
               </tr>
             </thead>
             <tbody>
-              {(hourlyVolume ?? capacityDemoHours.map((hour) => ({ hour }))).map(
-                (row, index) => (
-                  <tr key={row.hour} className="border-b last:border-b-0">
-                    <td className="border-r px-2 py-1 font-medium tabular-nums">
-                      {formatCapacityDemoHour(row.hour)}
-                    </td>
-                    {(
-                      [
-                        'existingPrimary',
-                        'existingOpposite',
-                        'proposedPrimary',
-                        'proposedOpposite',
-                      ] as const
-                    ).map((fieldName, cellIndex) => (
-                      <td
-                        key={fieldName}
-                        className={cn(
-                          'px-1 py-0.5',
-                          cellIndex < 3 && 'border-r',
-                        )}
-                      >
-                        <Controller
-                          name={`hourlyVolume.${index}.${fieldName}`}
-                          control={control}
-                          render={({ field, fieldState }) => (
-                            <>
-                              <CompactNumberInput
-                                name={field.name}
-                                value={field.value}
-                                invalid={fieldState.invalid}
-                                aria-label={`${formatCapacityDemoHour(row.hour)} ${fieldName}`}
-                                min={0}
-                                max={100000}
-                                onChange={field.onChange}
-                                onBlur={field.onBlur}
+              {(
+                hourlyVolume ?? capacityDemoHours.map((hour) => ({ hour }))
+              ).map((row, index) => (
+                <tr key={row.hour} className="border-b last:border-b-0">
+                  <td className="border-r px-2 py-1 font-medium tabular-nums">
+                    {formatCapacityDemoHour(row.hour)}
+                  </td>
+                  {(
+                    [
+                      'existingPrimary',
+                      'existingOpposite',
+                      'proposedPrimary',
+                      'proposedOpposite',
+                    ] as const
+                  ).map((fieldName, cellIndex) => (
+                    <td
+                      key={fieldName}
+                      className={cn('px-1 py-0.5', cellIndex < 3 && 'border-r')}
+                    >
+                      <Controller
+                        name={`hourlyVolume.${index}.${fieldName}`}
+                        control={control}
+                        render={({ field, fieldState }) => (
+                          <>
+                            <CompactNumberInput
+                              name={field.name}
+                              value={field.value}
+                              invalid={fieldState.invalid}
+                              aria-label={`${formatCapacityDemoHour(row.hour)} ${fieldName}`}
+                              min={0}
+                              max={100000}
+                              onChange={field.onChange}
+                              onBlur={field.onBlur}
+                            />
+                            {fieldState.invalid ? (
+                              <FieldError
+                                errors={[fieldState.error]}
+                                className="mt-0.5 text-[10px] leading-tight"
                               />
-                              {fieldState.invalid ? (
-                                <FieldError
-                                  errors={[fieldState.error]}
-                                  className="mt-0.5 text-[10px] leading-tight"
-                                />
-                              ) : null}
-                            </>
-                          )}
-                        />
-                      </td>
-                    ))}
-                  </tr>
-                ),
-              )}
+                            ) : null}
+                          </>
+                        )}
+                      />
+                    </td>
+                  ))}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

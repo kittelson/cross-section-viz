@@ -74,7 +74,12 @@ export function TurningMovementTable({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" variant="outline" size="sm" onClick={pasteFromClipboard}>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={pasteFromClipboard}
+        >
           Paste 24×12 grid
         </Button>
         <p className="text-xs text-muted-foreground">

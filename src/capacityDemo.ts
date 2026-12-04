@@ -91,11 +91,9 @@ export function getSaturationFlowRate(
 }
 
 export function isRoundaboutControlType(
-  controlType: (typeof capacityControlTypeValues)[number] | '' | null | undefined,
-): controlType is
-  | 'rab1entry1circ'
-  | 'rab1entry2circ'
-  | 'rab2entry2circ' {
+  controlType:
+    (typeof capacityControlTypeValues)[number] | '' | null | undefined,
+): controlType is 'rab1entry1circ' | 'rab1entry2circ' | 'rab2entry2circ' {
   return (
     controlType === 'rab1entry1circ' ||
     controlType === 'rab1entry2circ' ||
@@ -103,16 +101,12 @@ export function isRoundaboutControlType(
   );
 }
 
-export type CapacityApproachDirection =
-  (typeof capacityDemoDirections)[number];
+export type CapacityApproachDirection = (typeof capacityDemoDirections)[number];
 
 /** Primary = NB/EB, opposite = SB/WB — same mapping as Main Input E28/I28. */
 export function getApproachDirection(
   corridorDirection:
-    | (typeof primaryCorridorDirectionValues)[number]
-    | ''
-    | null
-    | undefined,
+    (typeof primaryCorridorDirectionValues)[number] | '' | null | undefined,
   side: 'primary' | 'opposite',
 ): CapacityApproachDirection | null {
   if (corridorDirection === 'northSouth') {
@@ -337,10 +331,7 @@ const signalTimingHourSchema = z.object({
 });
 
 const scenarioConfigSchema = z.object({
-  controlType: z.union([
-    z.enum(capacityControlTypeValues),
-    z.literal(''),
-  ]),
+  controlType: z.union([z.enum(capacityControlTypeValues), z.literal('')]),
   thruLanesPrimary: z
     .number({ error: 'Enter thru lanes.' })
     .int()
@@ -395,8 +386,7 @@ export type CapacityDemoFormValues = {
   intersection: string;
   analysisYear: number | null;
   primaryCorridorDirection:
-    | (typeof primaryCorridorDirectionValues)[number]
-    | '';
+    (typeof primaryCorridorDirectionValues)[number] | '';
   existingVolume: TurningHourForm[];
   proposedVolume: TurningHourForm[];
   signalTiming: Array<{
@@ -487,9 +477,9 @@ function isHourCell(raw: string) {
  * Parse a pasted 24×12 turning-movement grid (CSV/TSV/Excel clipboard).
  * Accepts an optional leading hour column and an optional header row.
  */
-export function parseTurningMovementPaste(text: string):
-  | { ok: true; rows: TurningHourForm[] }
-  | { ok: false; error: string } {
+export function parseTurningMovementPaste(
+  text: string,
+): { ok: true; rows: TurningHourForm[] } | { ok: false; error: string } {
   const lines = text
     .replace(/^\uFEFF/, '')
     .split(/\r?\n/)
@@ -525,7 +515,8 @@ export function parseTurningMovementPaste(text: string):
   if (rows.some((row) => row.length < 12)) {
     return {
       ok: false,
-      error: 'Each row needs 12 movement values (NB/SB/EB/WB × Left/Thru/Right).',
+      error:
+        'Each row needs 12 movement values (NB/SB/EB/WB × Left/Thru/Right).',
     };
   }
 
@@ -571,9 +562,9 @@ function toVolumeCount(raw: string) {
  * plus an optional leading hour column and an optional header row.
  * Empty cells become 0.
  */
-export function parseHourlyVolumePaste(text: string):
-  | { ok: true; rows: HourlyVolumeRow[] }
-  | { ok: false; error: string } {
+export function parseHourlyVolumePaste(
+  text: string,
+): { ok: true; rows: HourlyVolumeRow[] } | { ok: false; error: string } {
   const lines = text
     .replace(/^\uFEFF/, '')
     .split(/\r?\n/)
@@ -783,8 +774,7 @@ function summarizeApproach(
   // Calculation N40/O40: share of 05:00–20:00 hours where d/C > optimum v/C.
   const sixteenHourEfficiency = sixteenHourRows.some((row) => row.dc != null)
     ? sixteenHourRows.reduce(
-        (sum, row) =>
-          sum + (row.dc != null && row.dc > OPTIMUM_VC ? 1 : 0),
+        (sum, row) => sum + (row.dc != null && row.dc > OPTIMUM_VC ? 1 : 0),
         0,
       ) / SIXTEEN_HOUR_COUNT
     : null;
@@ -870,8 +860,7 @@ export function buildCapacityDemoOutput(values: CapacityDemoFormValues) {
 
       const capacity = calculateApproachCapacity({
         controlType,
-        saturationFlowRate:
-          scenario === 'existing' ? existingSat : proposedSat,
+        saturationFlowRate: scenario === 'existing' ? existingSat : proposedSat,
         thruLanes: lanes,
         gcRatio: gc,
         enteredCapacity,

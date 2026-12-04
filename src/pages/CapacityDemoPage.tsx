@@ -1,11 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CircleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import {
-  useForm,
-  type FieldPath,
-  type Resolver,
-} from 'react-hook-form';
+import { useForm, type FieldPath, type Resolver } from 'react-hook-form';
 import {
   capacityDemoSchema,
   createDefaultCapacityDemoValues,

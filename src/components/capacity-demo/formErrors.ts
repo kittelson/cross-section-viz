@@ -27,10 +27,7 @@ function isErrorMessage(value: unknown): value is { message?: string } {
 function tabForPath(path: string): CapacityDemoFormErrorSummary['tab'] {
   if (path.startsWith('existingVolume')) return 'Existing Volume';
   if (path.startsWith('proposedVolume')) return 'Proposed Volume';
-  if (
-    path.startsWith('signalTiming') ||
-    path === 'primaryCorridorDirection'
-  ) {
+  if (path.startsWith('signalTiming') || path === 'primaryCorridorDirection') {
     return 'Signal Timing';
   }
   if (
