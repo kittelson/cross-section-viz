@@ -3,28 +3,28 @@ import {
   createAlternativeCrossSection,
   type AlternativeCrossSectionFormValues,
 } from '@/alternativeCrossSection';
-import { defaultCapacityScenarios, type CapacityScenario } from '@/capacity';
+import { DEFAULT_CAPACITY_SCENARIOS, type CapacityScenario } from '@/capacity';
 import { createDefaultStreet } from '@/defaultStreet';
-import { devPrefill, isDevPrefillEnabled } from '@/devPrefill';
+import { DEV_PREFILL, isDevPrefillEnabled } from '@/devPrefill';
 import {
   createExistingCrossSection,
   type ExistingCrossSectionFormValues,
 } from '@/existingCrossSection';
 import {
-  defaultMinSafeDimension,
+  DEFAULT_MIN_SAFE_DIMENSION,
   type MinSafeDimensionState,
 } from '@/minSafeDimension';
 import {
-  defaultProjectDetails,
+  DEFAULT_PROJECT_DETAILS,
   type ProjectDetailsFormValues,
 } from '@/projectDetails';
 
 const prefill = isDevPrefillEnabled();
 
-export const projectDetailsAtom = atom<ProjectDetailsFormValues>({
-  ...defaultProjectDetails,
-  ...(prefill && devPrefill.projectDetails),
-  goals: { ...defaultProjectDetails.goals },
+export const PROJECT_DETAILS_ATOM = atom<ProjectDetailsFormValues>({
+  ...DEFAULT_PROJECT_DETAILS,
+  ...(prefill && DEV_PREFILL.projectDetails),
+  goals: { ...DEFAULT_PROJECT_DETAILS.goals },
 });
 
 export type CrossSectionLocation = {
@@ -34,18 +34,20 @@ export type CrossSectionLocation = {
 
 const defaultStreet = createDefaultStreet();
 
-export const existingCrossSectionAtom = atom<ExistingCrossSectionFormValues>({
-  ...createExistingCrossSection(defaultStreet),
-  location: prefill ? { ...devPrefill.crossSectionLocation } : null,
+export const EXISTING_CROSS_SECTION_ATOM = atom<ExistingCrossSectionFormValues>(
+  {
+    ...createExistingCrossSection(defaultStreet),
+    location: prefill ? { ...DEV_PREFILL.crossSectionLocation } : null,
+  },
+);
+
+export const MIN_SAFE_DIMENSION_ATOM = atom<MinSafeDimensionState>({
+  ...DEFAULT_MIN_SAFE_DIMENSION,
+  ...(prefill && DEV_PREFILL.minSafeDimension),
 });
 
-export const minSafeDimensionAtom = atom<MinSafeDimensionState>({
-  ...defaultMinSafeDimension,
-  ...(prefill && devPrefill.minSafeDimension),
-});
-
-export const capacityScenariosAtom = atom<CapacityScenario[]>(
-  defaultCapacityScenarios.map((scenario) => ({ ...scenario })),
+export const CAPACITY_SCENARIOS_ATOM = atom<CapacityScenario[]>(
+  DEFAULT_CAPACITY_SCENARIOS.map((scenario) => ({ ...scenario })),
 );
 
 const defaultAlternative = createAlternativeCrossSection(
@@ -53,10 +55,10 @@ const defaultAlternative = createAlternativeCrossSection(
   defaultStreet,
 );
 
-export const alternativesAtom = atom<AlternativeCrossSectionFormValues[]>([
+export const ALTERNATIVES_ATOM = atom<AlternativeCrossSectionFormValues[]>([
   defaultAlternative,
 ]);
 
-export const activeAlternativeIdAtom = atom<string>(defaultAlternative.id);
+export const ACTIVE_ALTERNATIVE_ID_ATOM = atom<string>(defaultAlternative.id);
 
-export const furthestStepIndexAtom = atom(0);
+export const FURTHEST_STEP_INDEX_ATOM = atom(0);

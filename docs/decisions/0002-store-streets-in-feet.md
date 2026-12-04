@@ -22,7 +22,7 @@ differently and neither matched Streetmix.
   to and from Streetmix's meters with Streetmix's own converters (1/8 ft and
   3-decimal meter rounding).
 - Streetmix's server, account, computed and display fields are not stored.
-  `toStreetmix` sets only `units` (imperial), because Streetmix's store
+  `convertToStreetmix` sets only `units` (imperial), because Streetmix's store
   starts in metric; other fields keep the store's values.
 - The existing street's width is the roadway right-of-way; there is no
   separate right-of-way field.
@@ -49,11 +49,11 @@ data to Streetmix's server format.
 
 ## Consequences
 
-- Loading into or saving from the editor must go through `toStreetmix` /
-  `fromStreetmix`. Wiring the editor to do so is follow-up work.
+- Loading into or saving from the editor must go through `convertToStreetmix` /
+  `convertFromStreetmix`. Wiring the editor to do so is follow-up work.
 - The default street (`src/defaultStreet.ts`) is a feet copy of Streetmix's
   default template, kept by hand.
-- When the predefined segment types are decided, `segmentSchema.type` becomes
+- When the predefined segment types are decided, `SEGMENT_SCHEMA.type` becomes
   an enum.
 
 ## Revisit when

@@ -1,15 +1,17 @@
 import { cn } from 'cn';
 import { useAtom } from 'jotai';
-import { minSafeDimensionAtom } from '@/atoms';
+import { MIN_SAFE_DIMENSION_ATOM } from '@/atoms';
 import { UnderConstruction } from '@/components/UnderConstruction';
 import { CheckboxField } from '@/components/ui/checkbox-field';
 import {
-  minSafeDimensionIdeas,
+  MIN_SAFE_DIMENSION_IDEAS,
   type MinSafeDimensionOption,
 } from '@/minSafeDimension';
 
 export function MinSafeDimensionIdeas() {
-  const [minSafeDimension, setMinSafeDimension] = useAtom(minSafeDimensionAtom);
+  const [minSafeDimension, setMinSafeDimension] = useAtom(
+    MIN_SAFE_DIMENSION_ATOM,
+  );
 
   function selectOption(option: MinSafeDimensionOption, checked: boolean) {
     setMinSafeDimension({
@@ -19,7 +21,7 @@ export function MinSafeDimensionIdeas() {
 
   return (
     <div className="mt-6 grid gap-3 sm:grid-cols-2">
-      {minSafeDimensionIdeas.map((idea) => {
+      {MIN_SAFE_DIMENSION_IDEAS.map((idea) => {
         const selected = minSafeDimension.selectedOption === idea.value;
 
         return (

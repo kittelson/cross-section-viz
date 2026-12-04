@@ -1,8 +1,8 @@
 import { cn } from 'cn';
-import { goalIcons } from '@/lib/iconHelpers';
+import { GOAL_ICONS } from '@/lib/iconHelpers';
 import {
-  impactGradeMagnitude,
-  ImpactGradeToLabel,
+  getImpactGradeMagnitude,
+  IMPACT_GRADE_TO_LABEL,
   type ImpactEffect,
   type ImpactGoalKey,
 } from '@/suggestedEdits';
@@ -26,11 +26,12 @@ export function EffectPill({
   effect: ImpactEffect;
   variant: 'positive' | 'adverse';
 }) {
-  const magnitude = impactGradeMagnitude(effect.score);
+  const magnitude = getImpactGradeMagnitude(effect.score);
+  const GoalIcon = GOAL_ICONS[goal];
 
   return (
     <span
-      title={`${label}: ${ImpactGradeToLabel[effect.score]}`}
+      title={`${label}: ${IMPACT_GRADE_TO_LABEL[effect.score]}`}
       className={cn(
         'inline-flex h-8 items-center justify-center gap-1 rounded-md px-2 text-xs font-medium',
         pillWidthClass[magnitude] ?? 'w-16',
@@ -40,7 +41,7 @@ export function EffectPill({
           'border-1 border-destructive bg-background text-destructive',
       )}
     >
-      <span className="[&_svg]:size-4">{goalIcons[goal]}</span>
+      <GoalIcon className="size-4" />
     </span>
   );
 }

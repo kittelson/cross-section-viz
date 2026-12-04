@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import { copyStreet } from '@/defaultStreet';
 import {
-  defaultProjectDetails,
+  DEFAULT_PROJECT_DETAILS,
   type ProjectDetailsFormValues,
 } from '@/projectDetails';
-import { streetSchema, type Street } from '@/schema/street';
+import { STREET_SCHEMA, type Street } from '@/schema/street';
 
-export const alternativeCrossSectionSchema = z.object({
+export const ALTERNATIVE_CROSS_SECTION_SCHEMA = z.object({
   id: z.uuid(),
   alternativeName: z.string().min(1, { error: 'Enter an alternative name.' }),
   targetSpeedMph: z
@@ -20,14 +20,14 @@ export const alternativeCrossSectionSchema = z.object({
     .int({ error: 'Average daily traffic must be a whole number.' })
     .min(0)
     .max(1000000),
-  street: streetSchema,
+  street: STREET_SCHEMA,
 });
 
 export type AlternativeCrossSectionFormValues = z.infer<
-  typeof alternativeCrossSectionSchema
+  typeof ALTERNATIVE_CROSS_SECTION_SCHEMA
 >;
 
-export function nextAlternativeName(
+export function getNextAlternativeName(
   alternatives: AlternativeCrossSectionFormValues[],
 ) {
   let nextNumber = alternatives.length + 1;
@@ -42,7 +42,7 @@ export function nextAlternativeName(
 export function createAlternativeCrossSection(
   alternativeName: string,
   existingStreet: Street,
-  projectDetails: ProjectDetailsFormValues = defaultProjectDetails,
+  projectDetails: ProjectDetailsFormValues = DEFAULT_PROJECT_DETAILS,
 ): AlternativeCrossSectionFormValues {
   return {
     id: crypto.randomUUID(),

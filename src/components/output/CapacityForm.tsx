@@ -3,13 +3,13 @@ import { useAtom, useAtomValue } from 'jotai';
 import { useEffect, useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import {
-  alternativesAtom,
-  capacityScenariosAtom,
-  projectDetailsAtom,
+  ALTERNATIVES_ATOM,
+  CAPACITY_SCENARIOS_ATOM,
+  PROJECT_DETAILS_ATOM,
 } from '@/atoms';
 import {
   buildCapacityScenarios,
-  capacityFormSchema,
+  CAPACITY_FORM_SCHEMA,
   getCapacityResults,
   type CapacityFormValues,
   type CapacityScenario,
@@ -25,7 +25,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { intersectionTypeOptions } from '@/projectDetails';
+import { INTERSECTION_TYPE_OPTIONS } from '@/projectDetails';
 
 function CapacityScenarioPanel({
   scenario,
@@ -70,7 +70,7 @@ function CapacityScenarioPanel({
             value={field.value}
             invalid={fieldState.invalid}
             error={fieldState.error}
-            options={intersectionTypeOptions}
+            options={INTERSECTION_TYPE_OPTIONS}
             onValueChange={field.onChange}
           />
         )}
@@ -163,9 +163,9 @@ function CapacityScenarioPanel({
 }
 
 export function CapacityForm() {
-  const alternatives = useAtomValue(alternativesAtom);
-  const projectDetails = useAtomValue(projectDetailsAtom);
-  const [scenarios, setScenarios] = useAtom(capacityScenariosAtom);
+  const alternatives = useAtomValue(ALTERNATIVES_ATOM);
+  const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
+  const [scenarios, setScenarios] = useAtom(CAPACITY_SCENARIOS_ATOM);
   const structureKey = useMemo(
     () =>
       ['existing', ...alternatives.map((alternative) => alternative.id)].join(
@@ -184,7 +184,7 @@ export function CapacityForm() {
   );
 
   const form = useForm<CapacityFormValues>({
-    resolver: zodResolver(capacityFormSchema),
+    resolver: zodResolver(CAPACITY_FORM_SCHEMA),
     mode: 'onBlur',
     defaultValues: {
       scenarios: buildCapacityScenarios(

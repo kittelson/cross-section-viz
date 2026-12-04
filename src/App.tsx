@@ -1,8 +1,8 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { basename, routes } from '@/routes';
+import { BASENAME, ROUTES } from '@/routes';
 
-const router = createBrowserRouter(routes, { basename });
+const router = createBrowserRouter(ROUTES, { basename: BASENAME });
 
 export default function App() {
   return (

@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { createDefaultStreet } from '@/defaultStreet';
-import { streetSchema, type Street } from '@/schema/street';
+import { STREET_SCHEMA, type Street } from '@/schema/street';
 
-export const existingCrossSectionSchema = z.object({
+export const EXISTING_CROSS_SECTION_SCHEMA = z.object({
   id: z.uuid(),
   location: z
     .object({
@@ -14,7 +14,7 @@ export const existingCrossSectionSchema = z.object({
       error: 'Select a cross section location on the map or from search.',
     }),
   // street.width is the roadway right-of-way
-  street: streetSchema.extend({
+  street: STREET_SCHEMA.extend({
     width: z
       .number({ error: 'Enter the right-of-way width.' })
       .min(1, { error: 'Right-of-way must be at least 1 ft.' }),
@@ -27,7 +27,9 @@ export type ExistingCrossSectionFormValues = {
   street: Omit<Street, 'width'> & { width: number | null };
 };
 
-export type ExistingCrossSection = z.infer<typeof existingCrossSectionSchema>;
+export type ExistingCrossSection = z.infer<
+  typeof EXISTING_CROSS_SECTION_SCHEMA
+>;
 
 export function createExistingCrossSection(
   street: Street = createDefaultStreet(),

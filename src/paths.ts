@@ -1,4 +1,4 @@
-export const paths = {
+export const PATHS = {
   home: '/',
   about: '/about',
   existingCrossSection: '/existing-cross-section',

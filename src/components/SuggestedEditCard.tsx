@@ -12,8 +12,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { measureModeIcons } from '@/lib/iconHelpers';
-import { projectGoalOptions } from '@/projectDetails';
+import { MEASURE_MODE_ICONS } from '@/lib/iconHelpers';
+import { PROJECT_GOAL_OPTIONS } from '@/projectDetails';
 import {
   getSuggestedEditMode,
   isPositiveImpactGrade,
@@ -27,7 +27,8 @@ function getGoalEffects(
 ): GoalEffect[] {
   return selectedGoals.flatMap((goal) => {
     const label =
-      projectGoalOptions.find((option) => option.name === goal)?.label ?? goal;
+      PROJECT_GOAL_OPTIONS.find((option) => option.name === goal)?.label ??
+      goal;
     return row[goal].map((effect) => ({ goal, label, effect }));
   });
 }
@@ -42,6 +43,7 @@ export function SuggestedEditCard({
   applied: boolean;
 }) {
   const mode = getSuggestedEditMode(row.measure);
+  const ModeIcon = MEASURE_MODE_ICONS[mode];
   const goalEffects = getGoalEffects(row, selectedGoals);
   const positiveEffects = goalEffects.filter(({ effect }) =>
     isPositiveImpactGrade(effect.score),
@@ -61,7 +63,7 @@ export function SuggestedEditCard({
         >
           <div className="flex items-start gap-3">
             <span className="mt-0.5 text-muted-foreground" aria-hidden>
-              {measureModeIcons[mode]}
+              <ModeIcon className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-3">
@@ -91,7 +93,7 @@ export function SuggestedEditCard({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 pr-8">
             <span className="text-muted-foreground" aria-hidden>
-              {measureModeIcons[mode]}
+              <ModeIcon className="h-5 w-5" />
             </span>
             {row.measure}
           </DialogTitle>

@@ -9,11 +9,11 @@ import type {
   StreetBoundary,
   StreetState,
 } from '@/streetmix/packages/types/src';
-import { streetSchema, type Boundary, type Street } from '@/schema/street';
+import { STREET_SCHEMA, type Boundary, type Street } from '@/schema/street';
 
 // Fields left out keep their value in Streetmix's store. Units are set because
 // the store starts in metric.
-export function toStreetmix(street: Street): Partial<StreetState> {
+export function convertToStreetmix(street: Street): Partial<StreetState> {
   return {
     schemaVersion: street.schemaVersion,
     width: ftToM(street.width),
@@ -32,8 +32,8 @@ export function toStreetmix(street: Street): Partial<StreetState> {
   };
 }
 
-export function fromStreetmix(street: StreetState): Street {
-  return streetSchema.parse({
+export function convertFromStreetmix(street: StreetState): Street {
+  return STREET_SCHEMA.parse({
     schemaVersion: street.schemaVersion,
     width: mToFt(street.width),
     segments: street.segments.map((segment) => ({

@@ -2,9 +2,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useAtomValue } from 'jotai';
 import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { projectDetailsAtom } from '@/atoms';
+import { PROJECT_DETAILS_ATOM } from '@/atoms';
 import {
-  alternativeCrossSectionSchema,
+  ALTERNATIVE_CROSS_SECTION_SCHEMA,
   type AlternativeCrossSectionFormValues,
 } from '@/alternativeCrossSection';
 import { NumberField } from '@/components/ui/number-field';
@@ -18,19 +18,21 @@ export function AlternativeCrossSectionForm({
   value: AlternativeCrossSectionFormValues;
   onChange: (value: AlternativeCrossSectionFormValues) => void;
 }) {
-  const projectDetails = useAtomValue(projectDetailsAtom);
+  const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
   const form = useForm<AlternativeCrossSectionFormValues>({
-    resolver: zodResolver(alternativeCrossSectionSchema),
+    resolver: zodResolver(ALTERNATIVE_CROSS_SECTION_SCHEMA),
     mode: 'onBlur',
     defaultValues: value,
   });
 
-  useEffect(() => {
-    const subscription = form.watch(() => {
-      onChange(form.getValues());
-    });
-    return () => subscription.unsubscribe();
-  }, [form, onChange]);
+  useEffect(
+    () =>
+      form.subscribe({
+        formState: { values: true },
+        callback: ({ values }) => onChange(values),
+      }),
+    [form, onChange],
+  );
 
   return (
     <form

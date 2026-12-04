@@ -1,16 +1,16 @@
 import { createDefaultStreet } from '@/defaultStreet';
-import { streetSchema, type Street } from '@/schema/street';
-import { fromStreetmix, toStreetmix } from '@/streetmixAdapter';
+import { STREET_SCHEMA, type Street } from '@/schema/street';
+import { convertFromStreetmix, convertToStreetmix } from '@/streetmixAdapter';
 import type { StreetState } from '@/streetmix/packages/types/src';
 
 function loadIntoStreetmix(street: Street): StreetState {
-  return toStreetmix(street) as StreetState;
+  return convertToStreetmix(street) as StreetState;
 }
 
 describe('createDefaultStreet', () => {
   it('is a valid street whose segments fill its width', () => {
     const street = createDefaultStreet();
-    expect(streetSchema.safeParse(street).success).toBe(true);
+    expect(STREET_SCHEMA.safeParse(street).success).toBe(true);
     const occupied = street.segments.reduce((sum, s) => sum + s.width, 0);
     expect(occupied).toBe(street.width);
   });
@@ -22,7 +22,7 @@ describe('createDefaultStreet', () => {
   });
 });
 
-describe('toStreetmix', () => {
+describe('convertToStreetmix', () => {
   it('converts feet to meters', () => {
     const street = createDefaultStreet();
     const streetmix = loadIntoStreetmix(street);
@@ -46,12 +46,12 @@ describe('toStreetmix', () => {
   });
 });
 
-describe('fromStreetmix', () => {
+describe('convertFromStreetmix', () => {
   it('round-trips a street in eighths of a foot', () => {
     const street = createDefaultStreet();
     street.segments[0].slope = { on: true, values: [0.5, 0.625] };
     street.segments[1].label = 'Trees';
-    expect(fromStreetmix(loadIntoStreetmix(street))).toEqual(street);
+    expect(convertFromStreetmix(loadIntoStreetmix(street))).toEqual(street);
   });
 
   it('drops Streetmix-only fields and clears slope values when off', () => {
@@ -62,7 +62,7 @@ describe('fromStreetmix', () => {
       remainingWidth: 0,
     };
     streetmix.segments[0].slope = { on: false, values: [0.1, 0.2] };
-    const street = fromStreetmix(streetmix);
+    const street = convertFromStreetmix(streetmix);
     expect(Object.keys(street).sort()).toEqual(
       ['boundary', 'schemaVersion', 'segments', 'width'].sort(),
     );

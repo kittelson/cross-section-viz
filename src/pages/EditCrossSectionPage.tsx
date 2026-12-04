@@ -3,14 +3,14 @@ import { Plus, Trash } from 'lucide-react';
 import { useCallback } from 'react';
 import {
   createAlternativeCrossSection,
-  nextAlternativeName,
+  getNextAlternativeName,
   type AlternativeCrossSectionFormValues,
 } from '@/alternativeCrossSection';
 import {
-  activeAlternativeIdAtom,
-  alternativesAtom,
-  existingCrossSectionAtom,
-  projectDetailsAtom,
+  ACTIVE_ALTERNATIVE_ID_ATOM,
+  ALTERNATIVES_ATOM,
+  EXISTING_CROSS_SECTION_ATOM,
+  PROJECT_DETAILS_ATOM,
 } from '@/atoms';
 import { AlternativeCrossSectionForm } from '@/components/AlternativeCrossSectionForm';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
@@ -18,14 +18,14 @@ import { StreetEditor } from '@/components/StreetEditor';
 import { SuggestedEditsGrid } from '@/components/SuggestedEditsGrid';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { paths } from '@/paths';
+import { PATHS } from '@/paths';
 
 export function EditCrossSectionPage() {
-  const projectDetails = useAtomValue(projectDetailsAtom);
-  const existingStreet = useAtomValue(existingCrossSectionAtom).street;
-  const [alternatives, setAlternatives] = useAtom(alternativesAtom);
+  const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
+  const existingStreet = useAtomValue(EXISTING_CROSS_SECTION_ATOM).street;
+  const [alternatives, setAlternatives] = useAtom(ALTERNATIVES_ATOM);
   const [activeAlternativeId, setActiveAlternativeId] = useAtom(
-    activeAlternativeIdAtom,
+    ACTIVE_ALTERNATIVE_ID_ATOM,
   );
   const activeAlternative =
     alternatives.find(
@@ -49,7 +49,7 @@ export function EditCrossSectionPage() {
       return;
     }
     const next = createAlternativeCrossSection(
-      nextAlternativeName(alternatives),
+      getNextAlternativeName(alternatives),
       { ...existingStreet, width },
       projectDetails,
     );
@@ -126,8 +126,8 @@ export function EditCrossSectionPage() {
       </Tabs>
       <SuggestedEditsGrid />
       <BottomNavButtons
-        backTo={paths.minSafeDimension}
-        continueTo={paths.output}
+        backTo={PATHS.minSafeDimension}
+        continueTo={PATHS.output}
       />
     </div>
   );

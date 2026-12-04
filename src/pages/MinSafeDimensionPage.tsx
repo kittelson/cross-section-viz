@@ -1,27 +1,27 @@
 import { useAtomValue } from 'jotai';
 import { useNavigate } from 'react-router-dom';
-import { existingCrossSectionAtom, minSafeDimensionAtom } from '@/atoms';
+import { EXISTING_CROSS_SECTION_ATOM, MIN_SAFE_DIMENSION_ATOM } from '@/atoms';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { MinSafeDimensionDoesNotFit } from '@/components/MinSafeDimensionDoesNotFit';
 import { MinSafeDimensionFits } from '@/components/MinSafeDimensionFits';
-import { minDimensionWidthFt } from '@/lib/utils';
-import { paths } from '@/paths';
+import { MIN_DIMENSION_WIDTH_FT } from '@/lib/utils';
+import { PATHS } from '@/paths';
 
 export function MinSafeDimensionPage() {
   const navigate = useNavigate();
-  const rightOfWayFt = useAtomValue(existingCrossSectionAtom).street.width;
-  const { selectedOption } = useAtomValue(minSafeDimensionAtom);
+  const rightOfWayFt = useAtomValue(EXISTING_CROSS_SECTION_ATOM).street.width;
+  const { selectedOption } = useAtomValue(MIN_SAFE_DIMENSION_ATOM);
 
   if (!rightOfWayFt) {
     alert('You must enter a right-of-way width to continue.');
-    navigate(paths.existingCrossSection);
+    navigate(PATHS.existingCrossSection);
     return null;
   }
 
-  const remainingRightOfWayFt = rightOfWayFt - minDimensionWidthFt;
+  const remainingRightOfWayFt = rightOfWayFt - MIN_DIMENSION_WIDTH_FT;
   const requiresIdeaSelection = remainingRightOfWayFt <= 0;
   const summaryProps = {
-    minDimensionWidthFt,
+    minDimensionWidthFt: MIN_DIMENSION_WIDTH_FT,
     rightOfWayFt,
     remainingRightOfWayFt,
   };
@@ -43,8 +43,8 @@ export function MinSafeDimensionPage() {
         <MinSafeDimensionDoesNotFit {...summaryProps} />
       )}
       <BottomNavButtons
-        backTo={paths.projectDetails}
-        continueTo={paths.editCrossSection}
+        backTo={PATHS.projectDetails}
+        continueTo={PATHS.editCrossSection}
         continueDisabled={requiresIdeaSelection && selectedOption == null}
       />
     </div>

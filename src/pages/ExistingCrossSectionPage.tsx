@@ -4,29 +4,29 @@ import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { StreetEditor } from '@/components/StreetEditor';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { existingCrossSectionAtom } from '@/atoms';
+import { EXISTING_CROSS_SECTION_ATOM } from '@/atoms';
 import { CrossSectionLocationMap } from '@/components/CrossSectionLocationMap';
 import { NumberField } from '@/components/ui/number-field';
 import {
-  existingCrossSectionSchema,
+  EXISTING_CROSS_SECTION_SCHEMA,
   type ExistingCrossSectionFormValues,
 } from '@/existingCrossSection';
-import { paths } from '@/paths';
+import { PATHS } from '@/paths';
 
 export function ExistingCrossSectionPage() {
   const navigate = useNavigate();
-  const [existing, setExisting] = useAtom(existingCrossSectionAtom);
+  const [existing, setExisting] = useAtom(EXISTING_CROSS_SECTION_ATOM);
 
   const form = useForm<ExistingCrossSectionFormValues>({
     resolver: zodResolver(
-      existingCrossSectionSchema,
+      EXISTING_CROSS_SECTION_SCHEMA,
     ) as Resolver<ExistingCrossSectionFormValues>,
     defaultValues: existing,
   });
 
-  function onSubmit(values: ExistingCrossSectionFormValues) {
+  function saveExistingCrossSection(values: ExistingCrossSectionFormValues) {
     setExisting(values);
-    navigate(paths.projectDetails);
+    navigate(PATHS.projectDetails);
   }
 
   return (
@@ -38,7 +38,11 @@ export function ExistingCrossSectionPage() {
         Use the widgets below to build your existing cross section.
       </p>
 
-      <form className="mt-6" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+      <form
+        className="mt-6"
+        onSubmit={form.handleSubmit(saveExistingCrossSection)}
+        noValidate
+      >
         <div className="max-w-40">
           <Controller
             name="street.width"
@@ -85,7 +89,7 @@ export function ExistingCrossSectionPage() {
             />
           )}
         />
-        <BottomNavButtons backTo={paths.home} continueSubmit />
+        <BottomNavButtons backTo={PATHS.home} continueSubmit />
       </form>
     </div>
   );
