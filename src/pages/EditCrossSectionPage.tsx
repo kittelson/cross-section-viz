@@ -1,5 +1,5 @@
 import { useAtom, useAtomValue } from 'jotai';
-import { Plus, Trash } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useCallback } from 'react';
 import {
   createAlternativeCrossSection,
@@ -10,20 +10,26 @@ import {
   ACTIVE_ALTERNATIVE_ID_ATOM,
   ALTERNATIVES_ATOM,
   EXISTING_CROSS_SECTION_ATOM,
+  MIN_SAFE_DIMENSION_ATOM,
   PROJECT_DETAILS_ATOM,
 } from '@/atoms';
 import { AlternativeCrossSectionForm } from '@/components/AlternativeCrossSectionForm';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
-import { StreetEditor } from '@/components/StreetEditor';
 import { SuggestedEditsGrid } from '@/components/SuggestedEditsGrid';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PATHS } from '@/paths';
+import {
+  isRowSmallerThanMinSafeDimension,
+  MIN_SAFE_DIMENSION_IDEAS,
+} from '@/minSafeDimension';
 
 export function EditCrossSectionPage() {
   const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
   const existingStreet = useAtomValue(EXISTING_CROSS_SECTION_ATOM).street;
   const [alternatives, setAlternatives] = useAtom(ALTERNATIVES_ATOM);
+  const rightOfWayFt = existingStreet.width;
+  const { selectedOption } = useAtomValue(MIN_SAFE_DIMENSION_ATOM);
   const [activeAlternativeId, setActiveAlternativeId] = useAtom(
     ACTIVE_ALTERNATIVE_ID_ATOM,
   );
@@ -31,6 +37,9 @@ export function EditCrossSectionPage() {
     alternatives.find(
       (alternative) => alternative.id === activeAlternativeId,
     ) ?? alternatives[0];
+  const selectedMinSafeIdea = MIN_SAFE_DIMENSION_IDEAS.find(
+    (idea) => idea.value === selectedOption,
+  );
 
   const updateAlternative = useCallback(
     (next: AlternativeCrossSectionFormValues) => {
@@ -74,6 +83,17 @@ export function EditCrossSectionPage() {
         <h1 className="text-2xl font-semibold tracking-tight">
           Edit Cross Section
         </h1>
+        {isRowSmallerThanMinSafeDimension(rightOfWayFt) &&
+        selectedMinSafeIdea ? (
+          <div className="text-right">
+            <p className="text-xs text-muted-foreground">
+              Min. safe dimension idea
+            </p>
+            <span className="mt-1 inline-flex items-center rounded-full border border-border bg-muted px-3 py-1 text-sm font-medium">
+              {selectedMinSafeIdea.label}
+            </span>
+          </div>
+        ) : null}
       </div>
       <p className="mt-3 text-muted-foreground">
         Add alternatives and customize their cross sections using the given
@@ -111,16 +131,8 @@ export function EditCrossSectionPage() {
             <AlternativeCrossSectionForm
               value={alternative}
               onChange={updateAlternative}
+              onDelete={() => deleteAlternative(alternative.id)}
             />
-            <Button
-              type="button"
-              variant="destructive"
-              aria-label="Delete alternative"
-              onClick={() => deleteAlternative(alternative.id)}
-            >
-              Delete <Trash className="ml-2 h-4 w-4" />
-            </Button>
-            <StreetEditor />
           </TabsContent>
         ))}
       </Tabs>

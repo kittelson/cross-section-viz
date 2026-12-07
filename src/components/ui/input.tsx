@@ -9,6 +9,7 @@ function Input({
   type,
   startAdornment,
   endAdornment,
+  onWheel,
   ...props
 }: React.ComponentProps<'input'> & {
   startAdornment?: React.ReactNode;
@@ -24,6 +25,13 @@ function Input({
           'h-auto flex-1 rounded-none border-0 bg-transparent px-2 shadow-none focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent',
         className,
       )}
+      onWheel={(event) => {
+        // Prevent focused number inputs from changing value on scroll.
+        if (type === 'number') {
+          event.currentTarget.blur();
+        }
+        onWheel?.(event);
+      }}
       {...props}
     />
   );

@@ -99,7 +99,8 @@ export function buildCapacityScenarios(
         label: alternative.alternativeName,
         averageDailyTraffic:
           previousScenario?.averageDailyTraffic ??
-          alternative.averageDailyTraffic,
+          alternative.averageDailyTraffic ??
+          0,
         downstreamIntersectionType:
           previousScenario?.downstreamIntersectionType ?? projectIntersection,
         dFactor: previousScenario?.dFactor ?? 0.5,
