@@ -52,7 +52,8 @@
     "inception-train": "“Inception” train",
     "magic-carpet": "Magic carpet",
     "wall": "Wall",
-    "slope": "Slope"
+    "slope": "Slope",
+    "placeholder": "Placeholder"
   },
   "descriptions": {
     "wayfinding-sign": {
