@@ -1,4 +1,4 @@
-# 0002. Store cross-section streets in feet, converted at the Streetmix boundary
+# 0002. Store cross-section streets in feet, converted when loaded into or saved from Streetmix
 
 - **Status:** Accepted
 - **Date:** 2026-12-03
