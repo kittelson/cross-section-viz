@@ -2,17 +2,18 @@ import { useAtom, useAtomValue } from 'jotai';
 import { Plus } from 'lucide-react';
 import { useCallback } from 'react';
 import {
-  createAlternativeConfig,
+  createAlternativeCrossSection,
   getNextAlternativeName,
-  type AlternativeConfigFormValues,
-} from '@/alternativeConfig';
+  type AlternativeCrossSectionFormValues,
+} from '@/alternativeCrossSection';
 import {
   ACTIVE_ALTERNATIVE_ID_ATOM,
   ALTERNATIVES_ATOM,
+  EXISTING_CROSS_SECTION_ATOM,
   MIN_SAFE_DIMENSION_ATOM,
-  ROADWAY_RIGHT_OF_WAY_FT_ATOM,
+  PROJECT_DETAILS_ATOM,
 } from '@/atoms';
-import { AlternativeConfigForm } from '@/components/AlternativeConfigForm';
+import { AlternativeCrossSectionForm } from '@/components/AlternativeCrossSectionForm';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { SuggestedEditsGrid } from '@/components/SuggestedEditsGrid';
 import { Button } from '@/components/ui/button';
@@ -24,8 +25,10 @@ import {
 } from '@/minSafeDimension';
 
 export function EditCrossSectionPage() {
+  const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
+  const existingStreet = useAtomValue(EXISTING_CROSS_SECTION_ATOM).street;
   const [alternatives, setAlternatives] = useAtom(ALTERNATIVES_ATOM);
-  const rightOfWayFt = useAtomValue(ROADWAY_RIGHT_OF_WAY_FT_ATOM);
+  const rightOfWayFt = existingStreet.width;
   const { selectedOption } = useAtomValue(MIN_SAFE_DIMENSION_ATOM);
   const [activeAlternativeId, setActiveAlternativeId] = useAtom(
     ACTIVE_ALTERNATIVE_ID_ATOM,
@@ -39,7 +42,7 @@ export function EditCrossSectionPage() {
   );
 
   const updateAlternative = useCallback(
-    (next: AlternativeConfigFormValues) => {
+    (next: AlternativeCrossSectionFormValues) => {
       setAlternatives((current) =>
         current.map((alternative) =>
           alternative.id === next.id ? next : alternative,
@@ -50,7 +53,15 @@ export function EditCrossSectionPage() {
   );
 
   function addAlternative() {
-    const next = createAlternativeConfig(getNextAlternativeName(alternatives));
+    const { width } = existingStreet;
+    if (width == null) {
+      return;
+    }
+    const next = createAlternativeCrossSection(
+      getNextAlternativeName(alternatives),
+      { ...existingStreet, width },
+      projectDetails,
+    );
     setAlternatives((current) => [...current, next]);
     setActiveAlternativeId(next.id);
   }
@@ -117,7 +128,7 @@ export function EditCrossSectionPage() {
             value={alternative.id}
             className="mt-1 space-y-3 rounded-lg border bg-muted/30 p-3"
           >
-            <AlternativeConfigForm
+            <AlternativeCrossSectionForm
               value={alternative}
               onChange={updateAlternative}
               onDelete={() => deleteAlternative(alternative.id)}

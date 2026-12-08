@@ -1,4 +1,8 @@
 import { z } from 'zod';
+import { ALTERNATIVE_CROSS_SECTION_SCHEMA } from '@/alternativeCrossSection';
+import { EXISTING_CROSS_SECTION_SCHEMA } from '@/existingCrossSection';
+
+export * from '@/schema/street';
 
 // ---- Overview (high → low) ----
 // Types are listed here as an outline; the schemas they come from are
@@ -15,7 +19,6 @@ export type ProjectOutputs = Pick<
 export type ProjectInputs = z.infer<typeof PROJECT_INPUTS_SCHEMA>;
 export type LandUseContext = z.infer<typeof LAND_USE_CONTEXT_SCHEMA>;
 export type RoadFunction = z.infer<typeof ROAD_FUNCTION_SCHEMA>;
-export type CrossSection = z.infer<typeof CROSS_SECTION_SCHEMA>;
 export type MeasureGoalMatrix = z.infer<typeof MEASURE_GOAL_MATRIX_SCHEMA>;
 export type MeasureGoalCell = z.infer<typeof MEASURE_GOAL_CELL_SCHEMA>;
 export type MeasureValue = z.infer<typeof MEASURE_VALUE_SCHEMA>;
@@ -91,28 +94,6 @@ export const PROJECT_INPUTS_SCHEMA = z.object({
   backgroundPlanning: BACKGROUND_PLANNING_SCHEMA,
 });
 
-// ---- Cross section ----
-
-// Minimal slice of Streetmix's StreetJson (packages/types in streetmix/streetmix).
-// Loose objects keep fields we don't model, so a street round-trips intact.
-export const STREETMIX_SEGMENT_SCHEMA = z.looseObject({
-  type: z.string(),
-  variantString: z.string(),
-  width: z.number(),
-});
-
-export const STREETMIX_STREET_SCHEMA = z.looseObject({
-  schemaVersion: z.number().int(),
-  width: z.number(),
-  segments: z.array(STREETMIX_SEGMENT_SCHEMA),
-});
-
-export const CROSS_SECTION_SCHEMA = z.object({
-  id: z.uuid(),
-  name: z.string().trim().min(1).max(100),
-  street: STREETMIX_STREET_SCHEMA,
-});
-
 // ---- Measure × goal matrix ----
 
 // Rows of the measure × goal matrix
@@ -182,17 +163,17 @@ export const CAPACITY_ANALYSIS_SCHEMA = z.object({
 
 // ---- Analysis ----
 
-// Units: lengths in feet, speeds in mph. Convert only at the Streetmix boundary.
-// A step is null until the user completes it.
+// Units: lengths in feet, speeds in mph. Streets are converted to Streetmix's
+// meters in src/streetmixAdapter.ts. A step is null until the user completes it.
 export const ANALYSIS_SCHEMA = z.object({
   id: z.uuid(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
   projectInputs: PROJECT_INPUTS_SCHEMA.nullable(),
-  existing: CROSS_SECTION_SCHEMA.nullable(),
+  existing: EXISTING_CROSS_SECTION_SCHEMA.nullable(),
   // Existing right of way minus a value TBD
   minimumSafeDimensionFt: z.number().nonnegative().nullable(),
-  alternatives: z.array(CROSS_SECTION_SCHEMA),
+  alternatives: z.array(ALTERNATIVE_CROSS_SECTION_SCHEMA),
   // Suggested edits (glyphs) and impact summary (values).
   // Keyed by cross-section id (existing or an alternative)
   measureGoalMatrix: z.record(z.uuid(), MEASURE_GOAL_MATRIX_SCHEMA),
