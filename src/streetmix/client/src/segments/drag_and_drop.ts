@@ -217,8 +217,8 @@ export function isSegmentWithinCanvas(
 
   let x: number, y: number
   if ('touches' in event && event.touches[0]) {
-    x = event.touches[0].pageX
-    y = event.touches[0].pageY
+    x = event.touches[0].clientX
+    y = event.touches[0].clientY
   } else if ('x' in event) {
     x = event.x
     y = event.y

@@ -31,14 +31,19 @@ function getDegree(
 
 function applySegmentStyle(
   el: HTMLDivElement | null,
+  layer: HTMLDivElement | null,
   type: DragType,
   item: DraggedItem,
   currentOffset: XYCoord | null,
   deg = 0
 ): void {
-  if (currentOffset === null || el === null) return
+  if (currentOffset === null || el === null || layer === null) return
 
-  let { x, y } = currentOffset
+  // The drag layer is positioned inside the editor, not the viewport, so
+  // convert react-dnd's viewport offset into layer coordinates.
+  const origin = layer.getBoundingClientRect()
+  let x = currentOffset.x - origin.left
+  let y = currentOffset.y - origin.top
   if (type === DragTypes.PALETTE) {
     x -= item.actualWidth * 4 // TODO: document magic number, probably TILE_SIZE * PALETTE_MULTIPLIER
     y += DRAG_OFFSET_Y_PALETTE
@@ -48,6 +53,7 @@ function applySegmentStyle(
 }
 
 export function SegmentDragLayer() {
+  const layerEl = useRef<HTMLDivElement>(null)
   const floatingEl = useRef<HTMLDivElement>(null)
   const collectedProps = useDragLayer((monitor) => ({
     item: monitor.getItem(),
@@ -63,6 +69,7 @@ export function SegmentDragLayer() {
       const deg = getDegree(currentOffset, prevOffset)
       applySegmentStyle(
         floatingEl.current,
+        layerEl.current,
         type as DragType,
         item,
         currentOffset,
@@ -72,7 +79,7 @@ export function SegmentDragLayer() {
   }, [isDragging, currentOffset, prevOffset, type, item])
 
   return (
-    <div className="segment-drag-layer">
+    <div className="segment-drag-layer" ref={layerEl}>
       {isDragging && item && 'id' in item && (
         <div className="floating segment" ref={floatingEl}>
           <SegmentCanvas randSeed={item.id} {...item} />
