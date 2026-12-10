@@ -18,7 +18,7 @@ import { getLocaleSliceName } from './labels.js'
 import { ResizeHandles } from './ResizeHandles.js'
 import { SegmentCanvas } from './SegmentCanvas.js'
 import { SegmentLabelContainer } from './SegmentLabelContainer.js'
-import { TILE_SIZE } from './constants.js'
+import { SCREEN_TILE_SIZE } from './constants.js'
 import {
   createSliceDragSpec,
   createSliceDropTargetSpec,
@@ -230,7 +230,7 @@ export function Segment(props: SliceProps) {
     street.capacitySource,
     warnings
   )?.average
-  const elementWidth = segment.width * TILE_SIZE
+  const elementWidth = segment.width * SCREEN_TILE_SIZE
 
   const segmentStyle = {
     width: elementWidth + 'px',

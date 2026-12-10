@@ -13,6 +13,7 @@ import { usePrevious } from '@/streetmix/client/src/util/usePrevious.js'
 import {
   MAX_CANVAS_HEIGHT,
   GROUND_BASELINE_HEIGHT,
+  RENDER_SCALE,
 } from '@/streetmix/client/src/segments/constants.js'
 import { getElevation } from '@/streetmix/client/src/segments/view.js'
 import { PopupContainer } from '../info_bubble/PopupContainer.js'
@@ -48,20 +49,22 @@ function createBoundaryCanvas(
   const itemHeight = getBoundaryImageHeight(variant, position, floors)
 
   // Determine canvas dimensions from physical dimensions
-  const width = elementWidth + overhangWidth
-  const height = Math.min(
+  const nativeWidth = elementWidth / RENDER_SCALE + overhangWidth
+  const nativeHeight = Math.min(
     MAX_CANVAS_HEIGHT,
     itemHeight + getElevation(elevation)
   )
+  const width = nativeWidth * RENDER_SCALE
+  const height = (nativeHeight + GROUND_BASELINE_HEIGHT) * RENDER_SCALE
 
   // Create canvas
   const canvasEl = document.createElement('canvas')
   const oldCanvasEl = el.querySelector('canvas')
 
   canvasEl.width = width * scale
-  canvasEl.height = (height + GROUND_BASELINE_HEIGHT) * scale
+  canvasEl.height = height * scale
   canvasEl.style.width = width + 'px'
-  canvasEl.style.height = height + GROUND_BASELINE_HEIGHT + 'px'
+  canvasEl.style.height = height + 'px'
 
   // Replace previous canvas if present, otherwise append a new one
   if (oldCanvasEl) {
@@ -80,10 +83,10 @@ function createBoundaryCanvas(
     variant,
     elevation,
     floors,
-    width,
-    height,
+    nativeWidth,
+    nativeHeight * RENDER_SCALE,
     0,
-    1.0,
+    RENDER_SCALE,
     scale,
     shadeIn
   )
@@ -256,7 +259,7 @@ export function Boundary({
     }
     // NOTE - this still renders "higher" because of the "ground plane" on sprites
     const elevationStyle: React.CSSProperties = {
-      height: `${GROUND_BASELINE_HEIGHT + getElevation(elevation)}px`,
+      height: `${(GROUND_BASELINE_HEIGHT + getElevation(elevation)) * RENDER_SCALE}px`,
     }
 
     if (color) {

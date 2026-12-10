@@ -889,6 +889,9 @@ export function calculateSlopeYAdjustment(
   // Get slope
   const m = calculateSlopePercentage(slope.values, actualWidth)
 
+  // `x` is already scaled by `multiplier`; scale the width to match
+  const drawnSegmentWidth = segmentWidth * multiplier
+
   // Find x3, the x position along the slope where we need the new y height
   // TODO: can we calc this without the numbers from pixel dimensions
   let midpoint: number
@@ -905,10 +908,10 @@ export function calculateSlopeYAdjustment(
         ? x + (svgWidth / TILE_SIZE_ACTUAL / 2) * TILE_SIZE * multiplier
         : // If x is less than 0, midpoint is 1/2 of segment width
           // This only works if the object is in the center.
-          segmentWidth / 2
+          drawnSegmentWidth / 2
   }
 
-  const midpointPercentage = midpoint / segmentWidth
+  const midpointPercentage = midpoint / drawnSegmentWidth
   const x3 = midpointPercentage * actualWidth
 
   // Initial values

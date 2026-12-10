@@ -30,7 +30,7 @@ import {
 } from './resizing.js'
 import { getVariantInfo, getVariantString } from './variant_utils.js'
 import {
-  TILE_SIZE,
+  SCREEN_TILE_SIZE,
   MIN_SEGMENT_WIDTH,
   DRAGGING_MOVE_HOLE_WIDTH,
   DRAGGING_TYPE_NONE,
@@ -186,7 +186,7 @@ function handleSegmentResizeMove(event: MouseEvent | TouchEvent): void {
 
   draggingResize.width =
     // @ts-expect-error TS18047 vendored streetmix, fix during cleanup
-    draggingResize.originalWidth + (deltaFromOriginal / TILE_SIZE) * 2
+    draggingResize.originalWidth + (deltaFromOriginal / SCREEN_TILE_SIZE) * 2
   // @ts-expect-error TS18047 vendored streetmix, fix during cleanup
   draggingResize.elX += deltaX
 
@@ -232,7 +232,7 @@ export function isSegmentWithinCanvas(
   let withinCanvasX = x >= left && x <= right
 
   if (!withinCanvasX && remainingWidth < 0) {
-    const margin = (remainingWidth * TILE_SIZE) / 2
+    const margin = (remainingWidth * SCREEN_TILE_SIZE) / 2
     const newLeft = left + margin - DRAGGING_MOVE_HOLE_WIDTH
     const newRight = right - margin + DRAGGING_MOVE_HOLE_WIDTH
 
@@ -564,7 +564,7 @@ function isOverLeftOrRightCanvas(
   const { remainingWidth } = store.getState().street
   const { left, right } = segment.getBoundingClientRect()
 
-  const emptySegmentWidth = (remainingWidth * TILE_SIZE) / 2
+  const emptySegmentWidth = (remainingWidth * SCREEN_TILE_SIZE) / 2
 
   return droppedPosition < left + emptySegmentWidth
     ? 'left'
@@ -736,7 +736,7 @@ export function createSliceDropTargetSpec(
 
       // `ref` is the slice being hovered over
       const { left } = ref.current.getBoundingClientRect()
-      const hoverMiddleX = Math.round(left + (slice.width * TILE_SIZE) / 2)
+      const hoverMiddleX = Math.round(left + (slice.width * SCREEN_TILE_SIZE) / 2)
       const x = monitor.getClientOffset()?.x
 
       if (!x) return

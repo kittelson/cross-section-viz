@@ -4,9 +4,10 @@ import { useDragLayer, type XYCoord } from 'react-dnd'
 import { usePrevious } from '@/streetmix/client/src/util/usePrevious.js'
 import { SegmentCanvas } from './SegmentCanvas.js'
 import { DragTypes, type DragType, type DraggedItem } from './drag_and_drop.js'
+import { RENDER_SCALE } from './constants.js'
 import './SegmentDragLayer.css'
 
-const DRAG_OFFSET_Y_PALETTE = -340 - 150 // TODO: Document magic numbers
+const DRAG_OFFSET_Y_PALETTE = (-340 - 150) * RENDER_SCALE // TODO: Document magic numbers
 const MAX_DRAG_DEGREE = 20
 
 function getDegree(
@@ -45,7 +46,7 @@ function applySegmentStyle(
   let x = currentOffset.x - origin.left
   let y = currentOffset.y - origin.top
   if (type === DragTypes.PALETTE) {
-    x -= item.actualWidth * 4 // TODO: document magic number, probably TILE_SIZE * PALETTE_MULTIPLIER
+    x -= item.actualWidth * 4 * RENDER_SCALE // TODO: document magic number, probably TILE_SIZE * PALETTE_MULTIPLIER
     y += DRAG_OFFSET_Y_PALETTE
   }
 

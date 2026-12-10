@@ -5,6 +5,14 @@ export const TILESET_POINT_PER_PIXEL = 2.0 * 1.27 // this is a 1-inch to 1cm con
 export const TILE_SIZE = 12 / 0.3048 // pixels, using imperial conversion rate to preserve render scale
 export const TILE_SIZE_ACTUAL = TILE_SIZE * TILESET_POINT_PER_PIXEL // pixels
 
+// The pixel constants in this file are Streetmix's native drawing units, which
+// drawing code scales with its `multiplier` argument. The editor draws the
+// street at RENDER_SCALE of native size so the scene fits the embedded editor;
+// on-screen layout uses the SCREEN_ values. Keep in sync with
+// `--render-scale` (set from this value in src/streetmix/StreetEditor.tsx).
+export const RENDER_SCALE = 0.6
+export const SCREEN_TILE_SIZE = TILE_SIZE * RENDER_SCALE // pixels
+
 export const MIN_SEGMENT_WIDTH = 0.25 // meters
 export const MAX_SEGMENT_WIDTH = 120 // meters
 
@@ -27,6 +35,7 @@ export const DRAGGING_TYPE_MOVE = 2
 export const DRAGGING_TYPE_RESIZE = 3
 
 export const BOUNDARY_WIDTH = 360
+export const SCREEN_BOUNDARY_WIDTH = BOUNDARY_WIDTH * RENDER_SCALE
 export const MAX_BUILDING_HEIGHT = 20 // floors
 export const BUILDING_LEFT_POSITION = 'left'
 export const BUILDING_RIGHT_POSITION = 'right'
@@ -34,6 +43,9 @@ export const BUILDING_RIGHT_POSITION = 'right'
 export const MAX_CANVAS_HEIGHT = 2048 // pixels
 export const CANVAS_HEIGHT = 600 // pixels
 export const GROUND_BASELINE_HEIGHT = 45 // pixels
+export const SCREEN_CANVAS_HEIGHT = CANVAS_HEIGHT * RENDER_SCALE
+export const SCREEN_GROUND_BASELINE_HEIGHT =
+  GROUND_BASELINE_HEIGHT * RENDER_SCALE
 
 export const ELEVATION_INCREMENT = 0.15 // meters
 export const ELEVATION_INCREMENT_IMPERIAL = 0.5 * 0.3048 // feet => m
