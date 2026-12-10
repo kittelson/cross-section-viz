@@ -7,7 +7,7 @@ import { segmentsChanged } from '../store/actions/street.js'
 import { changeSegmentWidth } from '../store/slices/street.js'
 import { setDraggingType } from '../store/slices/ui.js'
 import {
-  TILE_SIZE,
+  SCREEN_TILE_SIZE,
   MIN_SEGMENT_WIDTH,
   MAX_SEGMENT_WIDTH,
   MIN_ELEVATION,
@@ -20,7 +20,7 @@ import {
   SEGMENT_WIDTH_RESOLUTION_METRIC,
   SEGMENT_WIDTH_CLICK_INCREMENT_METRIC,
   SEGMENT_WIDTH_DRAGGING_RESOLUTION_METRIC,
-  BOUNDARY_WIDTH,
+  SCREEN_BOUNDARY_WIDTH,
 } from './constants.js'
 import { draggingResize } from './drag_and_drop.js'
 
@@ -68,7 +68,7 @@ export function handleSegmentResizeCancel(): void {
 /**
  * Updates street section canvas margins when occupiedWidth is greater than default street extent
  *
- * The default street extent is equal to the street width + (2 * BOUNDARY_WIDTH). When the occupiedWidth
+ * The default street extent is equal to the street width + (2 * SCREEN_BOUNDARY_WIDTH). When the occupiedWidth
  * is greater than the default street extent, the street-section-outer's scrollLeft no longer works properly.
  *
  * The solution to the above problem, is to update the street-section-canvas' margins and the building widths
@@ -92,12 +92,12 @@ export function updateStreetMargin(
     (document.querySelector('#street-section-outer') as HTMLElement)
 
   const prevMargin =
-    Number.parseInt(streetSectionCanvas.style.marginLeft, 10) || BOUNDARY_WIDTH
+    Number.parseInt(streetSectionCanvas.style.marginLeft, 10) || SCREEN_BOUNDARY_WIDTH
   const { remainingWidth } = store.getState().street
-  let streetMargin = Math.round((-remainingWidth * TILE_SIZE) / 2)
+  let streetMargin = Math.round((-remainingWidth * SCREEN_TILE_SIZE) / 2)
 
-  if (!streetMargin || streetMargin < BOUNDARY_WIDTH) {
-    streetMargin = BOUNDARY_WIDTH
+  if (!streetMargin || streetMargin < SCREEN_BOUNDARY_WIDTH) {
+    streetMargin = SCREEN_BOUNDARY_WIDTH
   }
 
   const deltaMargin = streetMargin - prevMargin

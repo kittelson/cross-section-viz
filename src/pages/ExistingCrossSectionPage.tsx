@@ -13,6 +13,8 @@ import {
 } from '@/existingCrossSection';
 import { PATHS } from '@/paths';
 
+const FORM_ID = 'existing-cross-section-form';
+
 export function ExistingCrossSectionPage() {
   const navigate = useNavigate();
   const [existing, setExisting] = useAtom(EXISTING_CROSS_SECTION_ATOM);
@@ -38,7 +40,10 @@ export function ExistingCrossSectionPage() {
         Use the widgets below to build your existing cross section.
       </p>
 
+      {/* Only the right-of-way field is inside the form: the editor's buttons
+          would otherwise submit it. */}
       <form
+        id={FORM_ID}
         className="mt-6"
         onSubmit={form.handleSubmit(saveExistingCrossSection)}
         noValidate
@@ -70,27 +75,27 @@ export function ExistingCrossSectionPage() {
             )}
           />
         </div>
-        <StreetEditor className="mt-6" />
-        <Controller
-          name="location"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <CrossSectionLocationMap
-              value={field.value}
-              onChange={(nextLocation) => {
-                field.onChange(nextLocation);
-                setExisting((current) => ({
-                  ...current,
-                  location: nextLocation,
-                }));
-              }}
-              invalid={fieldState.invalid}
-              error={fieldState.error}
-            />
-          )}
-        />
-        <BottomNavButtons backTo={PATHS.home} continueSubmit />
       </form>
+      <StreetEditor className="mt-6" />
+      <Controller
+        name="location"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <CrossSectionLocationMap
+            value={field.value}
+            onChange={(nextLocation) => {
+              field.onChange(nextLocation);
+              setExisting((current) => ({
+                ...current,
+                location: nextLocation,
+              }));
+            }}
+            invalid={fieldState.invalid}
+            error={fieldState.error}
+          />
+        )}
+      />
+      <BottomNavButtons backTo={PATHS.home} continueSubmit formId={FORM_ID} />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { getWidthInMetric } from '@/streetmix/packages/utils/src'
 
 import { useSelector } from '../store/hooks.js'
 import { getElRelativePos } from '../util/helpers.js'
-import { TILE_SIZE, MIN_SEGMENT_WIDTH } from './constants.js'
+import { SCREEN_TILE_SIZE, MIN_SEGMENT_WIDTH } from './constants.js'
 import { getSegmentEl } from './view.js'
 import './ResizeGuides.css'
 
@@ -134,7 +134,7 @@ function calculateStyles(
 function getStyle(width: number | undefined): React.CSSProperties | undefined {
   if (typeof width !== 'number') return undefined
 
-  const pixelWidth = width * TILE_SIZE
+  const pixelWidth = width * SCREEN_TILE_SIZE
 
   return {
     width: `${pixelWidth}px`,

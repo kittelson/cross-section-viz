@@ -1,5 +1,5 @@
 #street-section-outer {
-  --building-space: 360px;
+  --building-space: calc(360px * var(--render-scale));
 
   position: absolute;
   display: block;

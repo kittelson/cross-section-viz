@@ -10,11 +10,13 @@ export function BottomNavButtons({
   continueTo,
   continueSubmit = false,
   continueDisabled = false,
+  formId,
 }: {
   backTo?: string;
   continueTo?: string;
   continueSubmit?: boolean;
   continueDisabled?: boolean;
+  formId?: string;
 }) {
   return (
     <div className="mt-8 flex gap-2">
@@ -38,7 +40,12 @@ export function BottomNavButtons({
           </Button>
         )
       ) : continueSubmit ? (
-        <Button type="submit" disabled={continueDisabled} onClick={scrollToTop}>
+        <Button
+          type="submit"
+          form={formId}
+          disabled={continueDisabled}
+          onClick={scrollToTop}
+        >
           Continue
         </Button>
       ) : null}
