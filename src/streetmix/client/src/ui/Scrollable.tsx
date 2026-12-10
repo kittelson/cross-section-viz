@@ -92,6 +92,11 @@ export function Scrollable(props: ScrollableProps) {
     onScroll(event)
   }
 
+  function setButtonShown(button: HTMLButtonElement, shown: boolean) {
+    button.style.opacity = shown ? '1' : '0'
+    button.inert = !shown
+  }
+
   function checkButtonVisibilityState() {
     const el = scrollerEl.current
 
@@ -105,36 +110,20 @@ export function Scrollable(props: ScrollableProps) {
 
     // We set styles manually instead of setting `disabled` as before; it's
     // because a button in a disabled state doesn't seem to get onClick
-    // handlers attached.
+    // handlers attached. `inert` (not `hidden`) keeps the button in the flex
+    // row: the host's Tailwind preflight forces `[hidden]` to display: none.
     if (left) {
-      if (el.scrollLeft === 0) {
-        left.style.opacity = '0'
-        left.style.pointerEvents = 'none'
-        left.setAttribute('hidden', 'true')
-        left.setAttribute('tabindex', '-1')
-      } else {
-        left.style.opacity = '1'
-        left.style.pointerEvents = 'auto'
-        left.removeAttribute('hidden')
-        left.setAttribute('tabindex', '0')
-      }
+      setButtonShown(left, el.scrollLeft !== 0)
     }
 
     // scrollLeft will be a negative value if direction is `rtl`,
     // and a positive value if direction is `ltr`.
     // Math.abs() is used to guarantee a positive value for the comparison.
     if (right) {
-      if (Math.abs(el.scrollLeft) === el.scrollWidth - el.offsetWidth) {
-        right.style.opacity = '0'
-        right.style.pointerEvents = 'none'
-        right.setAttribute('hidden', 'true')
-        right.setAttribute('tabindex', '-1')
-      } else {
-        right.style.opacity = '1'
-        right.style.pointerEvents = 'auto'
-        right.removeAttribute('hidden')
-        right.setAttribute('tabindex', '0')
-      }
+      setButtonShown(
+        right,
+        Math.abs(el.scrollLeft) !== el.scrollWidth - el.offsetWidth
+      )
     }
   }
 
