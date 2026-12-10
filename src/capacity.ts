@@ -1,4 +1,4 @@
-import type { AlternativeConfigFormValues } from '@/alternativeConfig';
+import type { AlternativeCrossSectionFormValues } from '@/alternativeCrossSection';
 import {
   INTERSECTION_TYPE_VALUES,
   type ProjectDetailsFormValues,
@@ -69,7 +69,7 @@ export function getCapacityResults(id: string): CapacityResults {
 }
 
 export function buildCapacityScenarios(
-  alternatives: AlternativeConfigFormValues[],
+  alternatives: AlternativeCrossSectionFormValues[],
   projectDetails: ProjectDetailsFormValues,
   previous: CapacityScenario[] = [],
 ): CapacityScenario[] {

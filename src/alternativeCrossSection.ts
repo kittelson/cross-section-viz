@@ -1,7 +1,13 @@
 import { z } from 'zod';
+import { copyStreet } from '@/defaultStreet';
+import {
+  DEFAULT_PROJECT_DETAILS,
+  type ProjectDetailsFormValues,
+} from '@/projectDetails';
+import { STREET_SCHEMA, type Street } from '@/schema/street';
 
-export const ALTERNATIVE_CONFIG_SCHEMA = z.object({
-  id: z.string(),
+export const ALTERNATIVE_CROSS_SECTION_SCHEMA = z.object({
+  id: z.uuid(),
   alternativeName: z.string().min(1, { error: 'Enter an alternative name.' }),
   targetSpeedMph: z
     .number({ error: 'Enter a valid target speed.' })
@@ -16,14 +22,15 @@ export const ALTERNATIVE_CONFIG_SCHEMA = z.object({
     .max(1000000)
     .optional()
     .nullable(),
+  street: STREET_SCHEMA,
 });
 
-export type AlternativeConfigFormValues = z.infer<
-  typeof ALTERNATIVE_CONFIG_SCHEMA
+export type AlternativeCrossSectionFormValues = z.infer<
+  typeof ALTERNATIVE_CROSS_SECTION_SCHEMA
 >;
 
 export function getNextAlternativeName(
-  alternatives: AlternativeConfigFormValues[],
+  alternatives: AlternativeCrossSectionFormValues[],
 ) {
   let nextNumber = alternatives.length + 1;
   const names = new Set(alternatives.map((alt) => alt.alternativeName));
@@ -33,18 +40,18 @@ export function getNextAlternativeName(
   return `Alternative ${nextNumber}`;
 }
 
-export function createAlternativeConfig(
+// A new alternative starts from a copy of the existing street.
+export function createAlternativeCrossSection(
   alternativeName: string,
-): AlternativeConfigFormValues {
+  existingStreet: Street,
+  projectDetails: ProjectDetailsFormValues = DEFAULT_PROJECT_DETAILS,
+): AlternativeCrossSectionFormValues {
   return {
     id: crypto.randomUUID(),
     alternativeName,
     hasParallelBikeFacility: false,
-    averageDailyTraffic: undefined,
-    targetSpeedMph: undefined,
+    averageDailyTraffic: projectDetails.averageDailyTraffic || 6000,
+    targetSpeedMph: projectDetails.postedSpeedLimitMph,
+    street: copyStreet(existingStreet),
   };
 }
-
-export const DEFAULT_ALTERNATIVES: AlternativeConfigFormValues[] = [
-  createAlternativeConfig('Alternative 1'),
-];

@@ -24,7 +24,7 @@ Fix the root cause, not the symptom.
 Follow [docs/conventions.md](docs/conventions.md) for file, function,
 variable and type names: exported constants are UPPER_SNAKE_CASE, and
 functions start with a verb (`get…`, `build…`, `convert…`). `npm run lint`
-warns on file names, `interface` and constant case. ([0004](docs/decisions/0004-naming-conventions.md))
+warns on file names, `interface` and constant case. ([0003](docs/decisions/0003-naming-conventions.md))
 
 ## Decisions
 
@@ -48,4 +48,11 @@ supersedes the old one, and update the rules here.
   `.env.development` for personal preference.
 - A new required field with no default gets a value in `DEV_PREFILL` and a
   check in `src/devPrefill.test.ts`.
-  ([0005](docs/decisions/0005-prefill-required-fields-in-dev.md))
+  ([0001](docs/decisions/0001-prefill-required-fields-in-dev.md))
+
+## Streets
+
+- A cross section's `street` stores lengths in feet. Convert to and from
+  Streetmix's meters only through `convertToStreetmix` / `convertFromStreetmix`
+  (`src/streetmixAdapter.ts`).
+  ([0002](docs/decisions/0002-store-streets-in-feet.md))

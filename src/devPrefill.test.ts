@@ -1,5 +1,8 @@
 import { DEV_PREFILL, isDevPrefillEnabled } from '@/devPrefill';
-import { EXISTING_CROSS_SECTION_SCHEMA } from '@/existingCrossSection';
+import {
+  createExistingCrossSection,
+  EXISTING_CROSS_SECTION_SCHEMA,
+} from '@/existingCrossSection';
 import { MIN_SAFE_DIMENSION_OPTION_VALUES } from '@/minSafeDimension';
 import {
   DEFAULT_PROJECT_DETAILS,
@@ -23,7 +26,7 @@ describe('isDevPrefillEnabled', () => {
 });
 
 // Prefilled forms must pass the real validation, or prefill stops helping.
-describe('devPrefill values', () => {
+describe('DEV_PREFILL values', () => {
   it('complete a valid project details form', () => {
     const values = {
       ...DEFAULT_PROJECT_DETAILS,
@@ -34,7 +37,7 @@ describe('devPrefill values', () => {
 
   it('complete a valid existing cross-section form', () => {
     const values = {
-      rightOfWayFt: 82,
+      ...createExistingCrossSection(),
       location: DEV_PREFILL.crossSectionLocation,
     };
     expect(EXISTING_CROSS_SECTION_SCHEMA.safeParse(values).success).toBe(true);

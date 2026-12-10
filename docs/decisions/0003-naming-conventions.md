@@ -1,4 +1,4 @@
-# 0004. Follow written naming conventions, checked by lint where possible
+# 0003. Follow written naming conventions, checked by lint where possible
 
 - **Status:** Accepted
 - **Date:** 2026-12-03
