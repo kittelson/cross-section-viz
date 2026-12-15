@@ -1,4 +1,11 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import { Provider } from 'react-redux'
 
 import '@fontsource-variable/manrope'
@@ -27,21 +34,19 @@ export function StreetEditor({
   loadingIndicator,
 }: StreetEditorProps) {
   const [root, setRoot] = useState<HTMLDivElement | null>(null)
-  const [loaded, setLoaded] = useState(false)
   const [attached, setAttached] = useState(false)
+  const loaded = useSyncExternalStore(
+    store.subscribe,
+    () => store.getState().app.everythingLoaded,
+  )
   const ready = loaded && attached
 
   useEffect(() => {
-    let cancelled = false
-    void loadOnce().then(() => {
-      if (!cancelled) setLoaded(true)
-    })
-    return () => {
-      cancelled = true
-    }
+    void loadOnce()
   }, [])
 
-  useEffect(() => {
+  // Layout effect so a remount attaches before paint.
+  useLayoutEffect(() => {
     if (!root) return
     const detach = attach(root)
     store.dispatch(setAppFlags({ readOnly }))
