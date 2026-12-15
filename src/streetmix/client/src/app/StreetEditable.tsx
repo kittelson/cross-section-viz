@@ -1,4 +1,11 @@
-import { useEffect, useRef, createRef, cloneElement, useCallback } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  createRef,
+  cloneElement,
+  useCallback,
+} from 'react'
 import { useDrop } from 'react-dnd'
 import { CSSTransition, TransitionGroup } from 'react-transition-group'
 
@@ -111,7 +118,8 @@ export function StreetEditable(props: StreetEditableProps) {
     }
   }, [updateWithinCanvas])
 
-  useEffect(() => {
+  // Layout effect so the measured boundary width renders before paint.
+  useLayoutEffect(() => {
     if (prevProps === null) return
     if (
       resizeType !== undefined ||

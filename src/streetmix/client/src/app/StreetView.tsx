@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 
 import { useSelector } from '@/streetmix/client/src/store/hooks.js'
 import { usePrevious } from '@/streetmix/client/src/util/usePrevious.js'
@@ -172,6 +178,15 @@ export function StreetView() {
     window.requestAnimationFrame(() => updateScrollLeftRef.current())
   }, [handleStreetResize])
 
+  // On mount, lay out the street before the first paint.
+  // Later resizes go through the observer below.
+  useLayoutEffect(() => {
+    const resizeType = onResize() // position the street
+    updateScrollLeft() // center it
+    // Triggers StreetEditable to measure the building width.
+    if (resizeType !== undefined) setResizeType(resizeType)
+  }, [])
+
   // The street is laid out against its own container, which can resize
   // without the window resizing (e.g. page layout changes). The observer
   // also fires once on mount.
@@ -193,6 +208,8 @@ export function StreetView() {
     //    StreetView or being resized
     // 2) Street width changed causing remainingWidth to change, but not
     //    building width
+    // Nothing to compare against on the first render.
+    if (prevState === null) return
     if (
       prevState?.boundaryWidth !== boundaryWidth ||
       (prevState?.resizeType === STREETVIEW_RESIZED && resizeType !== undefined)
