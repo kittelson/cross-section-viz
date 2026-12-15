@@ -33,7 +33,7 @@
     opacity 150ms;
 }
 
-.palette-trashcan[hidden] {
+.palette-trashcan[inert] {
   opacity: 0;
   transform: translateY(150px);
 }

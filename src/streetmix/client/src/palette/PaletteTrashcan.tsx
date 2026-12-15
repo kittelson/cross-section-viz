@@ -17,7 +17,7 @@ export function PaletteTrashcan() {
   )
 
   return (
-    <div className="palette-trashcan" hidden={!visible}>
+    <div className="palette-trashcan" inert={!visible}>
       <FormattedMessage
         id="palette.remove"
         defaultMessage="Drag here to remove"

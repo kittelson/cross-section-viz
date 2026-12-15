@@ -3707,3 +3707,23 @@ guardrail:
           - id: guardrail
             variants:
               type: default
+# Added for cross-section-viz: a neutral surface for elements that have no
+# graphic yet ("coming soon"). The app labels each one with its element name.
+placeholder:
+  name: Placeholder
+  nameKey: placeholder
+  owner: NONE
+  zIndex: 1
+  defaultWidth:
+    metric: 1.5
+    imperial: 5
+  defaultElevation: 0
+  enableElevation: true
+  variants: []
+  details:
+    '':
+      components:
+        lanes:
+          - id: asphalt
+            variants:
+              color: gray

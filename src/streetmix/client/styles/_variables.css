@@ -3,9 +3,11 @@
  *  ------------------------------------------------------- */
 
 .streetmix-root {
-  /* Dimensions */
-  --tile-size: 12px;
-  --canvas-height: 600px;
+  /* Dimensions. Street scene sizes are multiplied by --render-scale, which
+     StreetEditor.tsx sets from RENDER_SCALE (segments/constants.ts). */
+  --render-scale: 1;
+  --tile-size: calc(12px * var(--render-scale));
+  --canvas-height: calc(600px * var(--render-scale));
 
   /* Baseline is variable depending on screen height, up to a maximum of 400px
      a minimum of 190px */
