@@ -7,9 +7,11 @@ import { initSkyboxChangedListener } from '../sky'
 import { initDragTypeSubscriber } from '../segments/drag_and_drop'
 import { updateSettingsFromCountryCode } from '../users/localization'
 import { initSettingsStoreObserver, loadSettings } from '../users/settings'
+import { SETTINGS_UNITS_IMPERIAL } from '../users/constants'
 import store, { observeStore } from '../store'
 import { segmentsChanged } from '../store/actions/street'
 import { everythingLoaded } from '../store/slices/app'
+import { setUserUnits } from '../store/slices/settings'
 import { addEventListeners } from './event_listeners'
 import { startListening } from './keypress'
 import { registerKeypresses } from './keyboard_commands'
@@ -49,6 +51,8 @@ async function load() {
 
   registerKeypresses()
   loadSettings()
+  // The host app works in feet only
+  store.dispatch(setUserUnits(SETTINGS_UNITS_IMPERIAL))
   await Promise.all([loadImages(), initLocale()])
   prepareStreet()
 

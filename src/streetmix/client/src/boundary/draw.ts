@@ -50,7 +50,7 @@ export function drawBoundary(
 
   // Adjust offset of sprite by a distance, if provided, in meters
   if (typeof item.offsetY !== 'undefined') {
-    offsetTop += item.offsetY * TILE_SIZE
+    offsetTop += item.offsetY * TILE_SIZE * multiplier
   }
 
   // Some building sprites tile itself, while others tile just half of it

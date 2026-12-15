@@ -54,7 +54,7 @@ export function AlternativeCrossSectionForm({
     : 'Posted speed';
 
   return (
-    <form className="space-y-4" noValidate>
+    <div className="space-y-4">
       <div className="flex justify-between">
         <div className="flex gap-12">
           <div className="flex w-100 flex-col gap-2">
@@ -174,6 +174,6 @@ export function AlternativeCrossSectionForm({
         </Button>
       </div>
       <StreetEditor />
-    </form>
+    </div>
   );
 }

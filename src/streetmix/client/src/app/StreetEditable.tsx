@@ -7,7 +7,7 @@ import { usePrevious } from '@/streetmix/client/src/util/usePrevious.js'
 import type { DraggingState } from '@/streetmix/client/src/types/index.js'
 import { Segment } from '../segments/Segment.js'
 import {
-  TILE_SIZE,
+  SCREEN_TILE_SIZE,
   DRAGGING_MOVE_HOLE_WIDTH,
   DRAGGING_TYPE_RESIZE,
 } from '../segments/constants.js'
@@ -150,7 +150,7 @@ export function StreetEditable(props: StreetEditableProps) {
 
     for (let i = 0; i < sliceIndex; i++) {
       const width =
-        draggingState.draggedSegment === i ? 0 : segments[i].width * TILE_SIZE
+        draggingState.draggedSegment === i ? 0 : segments[i].width * SCREEN_TILE_SIZE
       currPos += width
     }
 
@@ -161,7 +161,7 @@ export function StreetEditable(props: StreetEditableProps) {
       mainLeft += segments[draggingState.draggedSegment].width
     }
 
-    mainLeft = (mainLeft * TILE_SIZE) / 2
+    mainLeft = (mainLeft * SCREEN_TILE_SIZE) / 2
 
     // Only need to check if the draggedSegment isn't null here, because
     // slices being dragged from palette will have a value of `undefined`
@@ -225,7 +225,7 @@ export function StreetEditable(props: StreetEditableProps) {
   }
 
   const style = {
-    width: street.width * TILE_SIZE + 'px',
+    width: street.width * SCREEN_TILE_SIZE + 'px',
   }
 
   return (
