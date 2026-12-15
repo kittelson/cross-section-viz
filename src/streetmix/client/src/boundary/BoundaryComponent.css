@@ -1,5 +1,5 @@
 :root {
-  --earth-height: 45px;
+  --earth-height: calc(45px * var(--render-scale));
 }
 
 .street-section-boundary {

@@ -11,9 +11,11 @@ export function UnderConstruction({
   return (
     <div className={cn('relative', className)}>
       {children}
-      <p className="pointer-events-none absolute bottom-1/2 left-1/2 z-10 w-fit -translate-x-1/2 rotate-30 bg-white px-2 text-center text-muted-foreground">
-        Under Construction
-      </p>
+      <div className="pointer-events-none absolute top-0 right-0 z-10 size-36 overflow-hidden rounded-tr-lg">
+        <p className="absolute top-[46px] -right-[42px] w-[200px] rotate-45 border-y-2 border-black bg-orange-500 py-0.5 text-center text-xs font-bold tracking-wide text-black uppercase">
+          Under Construction
+        </p>
+      </div>
     </div>
   );
 }

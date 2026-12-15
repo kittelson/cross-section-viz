@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 
 import { useSelector } from '@/streetmix/client/src/store/hooks.js'
 import { usePrevious } from '@/streetmix/client/src/util/usePrevious.js'
@@ -9,9 +15,9 @@ import { EmptySegmentContainer } from '../segments/EmptySegmentContainer.js'
 import { animate } from '../util/helpers.js'
 import { MAX_CUSTOM_STREET_WIDTH } from '../streets/constants.js'
 import {
-  TILE_SIZE,
+  SCREEN_TILE_SIZE,
   DRAGGING_TYPE_RESIZE,
-  BOUNDARY_WIDTH,
+  SCREEN_BOUNDARY_WIDTH,
 } from '../segments/constants.js'
 import { updateStreetMargin } from '../segments/resizing.js'
 import { SkyBox } from '../sky/SkyBox/index.js'
@@ -84,7 +90,7 @@ export function StreetView() {
   })
   const [scrollPos, setScrollPos] = useState(0)
   const [resizeType, setResizeType] = useState<number>()
-  const [boundaryWidth, setBoundaryWidth] = useState(BOUNDARY_WIDTH)
+  const [boundaryWidth, setBoundaryWidth] = useState(SCREEN_BOUNDARY_WIDTH)
 
   const sectionEl = useRef<HTMLElement>(null)
   const sectionCanvasEl = useRef<HTMLCanvasElement>(null)
@@ -104,9 +110,9 @@ export function StreetView() {
     if (!sectionCanvasEl.current || !sectionEl.current) return
 
     const viewportWidth = sectionEl.current.clientWidth
-    const streetWidth = street.width * TILE_SIZE
+    const streetWidth = street.width * SCREEN_TILE_SIZE
     let streetSectionCanvasLeft =
-      (viewportWidth - streetWidth) / 2 - BOUNDARY_WIDTH
+      (viewportWidth - streetWidth) / 2 - SCREEN_BOUNDARY_WIDTH
 
     if (streetSectionCanvasLeft < 0) {
       streetSectionCanvasLeft = 0
@@ -146,7 +152,7 @@ export function StreetView() {
       if (deltaX !== undefined) {
         scrollLeft += deltaX
       } else {
-        const streetWidth = street.width * TILE_SIZE
+        const streetWidth = street.width * SCREEN_TILE_SIZE
         const currBuildingSpace = boundaryWidth
         scrollLeft =
           (streetWidth +
@@ -172,6 +178,15 @@ export function StreetView() {
     window.requestAnimationFrame(() => updateScrollLeftRef.current())
   }, [handleStreetResize])
 
+  // On mount, lay out the street before the first paint.
+  // Later resizes go through the observer below.
+  useLayoutEffect(() => {
+    const resizeType = onResize() // position the street
+    updateScrollLeft() // center it
+    // Triggers StreetEditable to measure the building width.
+    if (resizeType !== undefined) setResizeType(resizeType)
+  }, [])
+
   // The street is laid out against its own container, which can resize
   // without the window resizing (e.g. page layout changes). The observer
   // also fires once on mount.
@@ -193,6 +208,8 @@ export function StreetView() {
     //    StreetView or being resized
     // 2) Street width changed causing remainingWidth to change, but not
     //    building width
+    // Nothing to compare against on the first render.
+    if (prevState === null) return
     if (
       prevState?.boundaryWidth !== boundaryWidth ||
       (prevState?.resizeType === STREETVIEW_RESIZED && resizeType !== undefined)
@@ -288,7 +305,7 @@ export function StreetView() {
   }
 
   /**
-   * Boundary width is usually fixed to BOUNDARY_WIDTH, but can grow to fill
+   * Boundary width is usually fixed to SCREEN_BOUNDARY_WIDTH, but can grow to fill
    * the remaining space if the street section or the viewport is wider than
    * the street width + building space. This function is triggered by actions
    * that can cause either of those conditions to be true (a slice resize action,
@@ -309,8 +326,8 @@ export function StreetView() {
       getStreetScrollPosition()
 
     let width = left
-    if (width < BOUNDARY_WIDTH) {
-      width = BOUNDARY_WIDTH
+    if (width < SCREEN_BOUNDARY_WIDTH) {
+      width = SCREEN_BOUNDARY_WIDTH
     }
 
     setBoundaryWidth(width)

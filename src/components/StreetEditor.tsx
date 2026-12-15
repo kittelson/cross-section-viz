@@ -1,4 +1,5 @@
 import { lazy, Suspense, type ComponentProps } from 'react';
+import { StreetEditorLoading } from '@/components/StreetEditorLoading';
 import { UnderConstruction } from '@/components/UnderConstruction';
 import { cn } from '@/lib/utils';
 
@@ -16,12 +17,11 @@ export function StreetEditor({ className, ...props }: StreetEditorProps) {
     <UnderConstruction
       className={cn('h-[clamp(480px,55vh,640px)] w-full', className)}
     >
-      <Suspense
-        fallback={
-          <div className="h-full w-full animate-pulse rounded-lg border bg-muted" />
-        }
-      >
-        <LazyStreetEditor {...props} />
+      <Suspense fallback={<StreetEditorLoading />}>
+        <LazyStreetEditor
+          loadingIndicator={<StreetEditorLoading className="border-0" />}
+          {...props}
+        />
       </Suspense>
     </UnderConstruction>
   );

@@ -5,15 +5,16 @@ import { getSegmentVariantInfo } from '@/streetmix/packages/parts/src'
 import { useSelector } from '../store/hooks.js'
 import { drawSegmentContents, getVariantInfoDimensions } from './view.js'
 import {
-  CANVAS_HEIGHT,
-  GROUND_BASELINE_HEIGHT,
-  TILE_SIZE,
+  RENDER_SCALE,
+  SCREEN_CANVAS_HEIGHT,
+  SCREEN_GROUND_BASELINE_HEIGHT,
+  SCREEN_TILE_SIZE,
 } from './constants.js'
 import './SegmentCanvas.css'
 
 import type { SlopeProperties } from '@/streetmix/packages/types/src'
 
-const GROUND_BASELINE = CANVAS_HEIGHT - GROUND_BASELINE_HEIGHT
+const GROUND_BASELINE = SCREEN_CANVAS_HEIGHT - SCREEN_GROUND_BASELINE_HEIGHT
 
 interface SegmentCanvasProps {
   actualWidth: number
@@ -73,7 +74,7 @@ export const SegmentCanvas = memo(function SegmentCanvas({
       elevation,
       slope,
       randSeed,
-      1,
+      RENDER_SCALE,
       dpi
     )
   }
@@ -90,8 +91,8 @@ export const SegmentCanvas = memo(function SegmentCanvas({
   // Determine dimensions to draw DOM element
   // Widths use decimal.js to fix rounding errors that lead to gaps
   // This is slower than raw math so don't do it for height
-  const elementWidth = new Decimal(displayWidth).times(TILE_SIZE)
-  const elementHeight = CANVAS_HEIGHT
+  const elementWidth = new Decimal(displayWidth).times(SCREEN_TILE_SIZE)
+  const elementHeight = SCREEN_CANVAS_HEIGHT
 
   // Determine size of canvas
   const canvasWidth = elementWidth.times(dpi).round().toNumber()
@@ -101,7 +102,7 @@ export const SegmentCanvas = memo(function SegmentCanvas({
     height: elementHeight,
     // Left placement uses decimal.js to fix rounding errors that lead to gaps
     // This is slower than raw math so don't do it for height
-    left: new Decimal(dimensions.left).times(TILE_SIZE).round().toNumber(),
+    left: new Decimal(dimensions.left).times(SCREEN_TILE_SIZE).round().toNumber(),
   }
 
   return (

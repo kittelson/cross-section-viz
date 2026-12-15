@@ -1,4 +1,11 @@
-import { useEffect, useState } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import { Provider } from 'react-redux'
 
 import '@fontsource-variable/manrope'
@@ -9,33 +16,37 @@ import '@/streetmix/client/styles/styles.css'
 
 import store from '@/streetmix/client/src/store'
 import { setAppFlags } from '@/streetmix/client/src/store/slices/app'
+import { RENDER_SCALE } from '@/streetmix/client/src/segments/constants.js'
 import { attach, loadOnce } from '@/streetmix/client/src/app/initialization.js'
 import { EmbeddedApp } from '@/streetmix/client/src/app/EmbeddedApp.js'
 
 interface StreetEditorProps {
   readOnly?: boolean
+  loadingIndicator?: ReactNode
 }
 
 /**
  * Only one StreetEditor may be mounted at a time: Streetmix keeps a single
  * global store and editor root.
  */
-export function StreetEditor({ readOnly = false }: StreetEditorProps) {
+export function StreetEditor({
+  readOnly = false,
+  loadingIndicator,
+}: StreetEditorProps) {
   const [root, setRoot] = useState<HTMLDivElement | null>(null)
-  const [loaded, setLoaded] = useState(false)
   const [attached, setAttached] = useState(false)
+  const loaded = useSyncExternalStore(
+    store.subscribe,
+    () => store.getState().app.everythingLoaded,
+  )
+  const ready = loaded && attached
 
   useEffect(() => {
-    let cancelled = false
-    void loadOnce().then(() => {
-      if (!cancelled) setLoaded(true)
-    })
-    return () => {
-      cancelled = true
-    }
+    void loadOnce()
   }, [])
 
-  useEffect(() => {
+  // Layout effect so a remount attaches before paint.
+  useLayoutEffect(() => {
     if (!root) return
     const detach = attach(root)
     store.dispatch(setAppFlags({ readOnly }))
@@ -62,11 +73,13 @@ export function StreetEditor({ readOnly = false }: StreetEditorProps) {
       role="application"
       aria-label={readOnly ? 'Street cross section' : 'Street editor'}
       onPointerEnter={handlePointerEnter}
+      style={{ '--render-scale': RENDER_SCALE } as CSSProperties}
       className="streetmix-root relative isolate h-full w-full overflow-hidden rounded-lg border focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
       <Provider store={store}>
-        {loaded && attached && <EmbeddedApp />}
+        {ready && <EmbeddedApp />}
       </Provider>
+      {!ready && <div className="absolute inset-0">{loadingIndicator}</div>}
     </div>
   )
 }

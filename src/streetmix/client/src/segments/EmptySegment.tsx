@@ -1,7 +1,7 @@
 import { FormattedMessage } from 'react-intl'
 
 import { useSelector } from '../store/hooks.js'
-import { TILE_SIZE } from './constants.js'
+import { SCREEN_TILE_SIZE } from './constants.js'
 import { SegmentLabelContainer } from './SegmentLabelContainer.js'
 import './EmptySegment.css'
 
@@ -19,10 +19,10 @@ export function EmptySegment({ width, left }: EmptySegmentProps) {
 
   // Inline style specifies size and position
   // `width` and `left` are provided as real-world measurements. This is
-  // multiplied by TILE_SIZE to get the pixel dimension and offset.
+  // multiplied by SCREEN_TILE_SIZE to get the pixel dimension and offset.
   const style = {
-    width: width * TILE_SIZE + 'px',
-    left: left * TILE_SIZE + 'px',
+    width: width * SCREEN_TILE_SIZE + 'px',
+    left: left * SCREEN_TILE_SIZE + 'px',
   }
 
   return (
