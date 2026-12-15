@@ -15,6 +15,13 @@
   background: white;
   text-size-adjust: none;
 
+  /* Streetmix fills the page, so its position: fixed elements (the ground,
+     the popup area) are placed against the window. Embedded, they must be
+     placed against the editor instead. The perspective below would do that,
+     but Streetmix leaves it off in Safari, so layout containment does it in
+     every browser. */
+  contain: layout;
+
   body:not(.safari) & {
     perspective: 500px;
   }
