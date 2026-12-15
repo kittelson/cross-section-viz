@@ -6,12 +6,14 @@ export function StreetEditorLoading({ className }: { className?: string }) {
     <div
       role="status"
       className={cn(
-        'flex h-full w-full flex-col items-center justify-center gap-2 rounded-lg border bg-muted font-sans text-sm text-muted-foreground',
+        'relative flex h-full w-full items-center justify-center rounded-lg border bg-muted font-sans text-sm text-muted-foreground',
         className,
       )}
     >
       <LoaderCircle aria-hidden className="size-6 animate-spin" />
-      Loading street editor…
+      <span className="absolute inset-x-0 top-1/2 mt-6 text-center">
+        Loading street editor…
+      </span>
     </div>
   );
 }
