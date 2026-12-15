@@ -1,8 +1,17 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useAtom } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { PROJECT_DETAILS_ATOM } from '@/atoms';
+import {
+  createAlternativeCrossSection,
+  getNextAlternativeName,
+} from '@/alternativeCrossSection';
+import {
+  ACTIVE_ALTERNATIVE_ID_ATOM,
+  ALTERNATIVES_ATOM,
+  EXISTING_CROSS_SECTION_ATOM,
+  PROJECT_DETAILS_ATOM,
+} from '@/atoms';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { Button } from '@/components/ui/button';
 import { CheckboxField } from '@/components/ui/checkbox-field';
@@ -25,6 +34,9 @@ import { InfoTooltip } from '@/components/InfoTooltip';
 
 export function ProjectDetailsPage() {
   const [projectDetails, setProjectDetails] = useAtom(PROJECT_DETAILS_ATOM);
+  const existingStreet = useAtomValue(EXISTING_CROSS_SECTION_ATOM).street;
+  const [alternatives, setAlternatives] = useAtom(ALTERNATIVES_ATOM);
+  const setActiveAlternativeId = useSetAtom(ACTIVE_ALTERNATIVE_ID_ATOM);
   const navigate = useNavigate();
 
   const form = useForm<ProjectDetailsFormValues>({
@@ -36,7 +48,24 @@ export function ProjectDetailsPage() {
 
   function saveProjectDetails(values: ProjectDetailsFormValues) {
     setProjectDetails(values);
+    addFirstAlternative(values);
     navigate(PATHS.minSafeDimension);
+  }
+
+  // Alternative 1 copies the existing street and takes its goal speed and ADT
+  // from project details, so it is added once both are saved.
+  function addFirstAlternative(values: ProjectDetailsFormValues) {
+    const { width } = existingStreet;
+    if (alternatives.length > 0 || width == null) {
+      return;
+    }
+    const first = createAlternativeCrossSection(
+      getNextAlternativeName(alternatives),
+      { ...existingStreet, width },
+      values,
+    );
+    setAlternatives([first]);
+    setActiveAlternativeId(first.id);
   }
 
   return (

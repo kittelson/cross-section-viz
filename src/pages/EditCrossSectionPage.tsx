@@ -122,6 +122,12 @@ export function EditCrossSectionPage() {
             Add Alternative <Plus className="ml-2 h-4 w-4" />
           </Button>
         </div>
+        {alternatives.length === 0 && (
+          <p className="mt-1 rounded-lg border bg-muted/30 p-6 text-center text-muted-foreground">
+            No alternatives yet. Add an alternative to start from a copy of the
+            existing cross section.
+          </p>
+        )}
         {alternatives.map((alternative) => (
           <TabsContent
             key={alternative.id}
