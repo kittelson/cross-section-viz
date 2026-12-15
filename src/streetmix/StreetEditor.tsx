@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Provider } from 'react-redux'
 
 import '@fontsource-variable/manrope'
@@ -15,16 +15,21 @@ import { EmbeddedApp } from '@/streetmix/client/src/app/EmbeddedApp.js'
 
 interface StreetEditorProps {
   readOnly?: boolean
+  loadingIndicator?: ReactNode
 }
 
 /**
  * Only one StreetEditor may be mounted at a time: Streetmix keeps a single
  * global store and editor root.
  */
-export function StreetEditor({ readOnly = false }: StreetEditorProps) {
+export function StreetEditor({
+  readOnly = false,
+  loadingIndicator,
+}: StreetEditorProps) {
   const [root, setRoot] = useState<HTMLDivElement | null>(null)
   const [loaded, setLoaded] = useState(false)
   const [attached, setAttached] = useState(false)
+  const ready = loaded && attached
 
   useEffect(() => {
     let cancelled = false
@@ -67,8 +72,9 @@ export function StreetEditor({ readOnly = false }: StreetEditorProps) {
       className="streetmix-root relative isolate h-full w-full overflow-hidden rounded-lg border focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
       <Provider store={store}>
-        {loaded && attached && <EmbeddedApp />}
+        {ready && <EmbeddedApp />}
       </Provider>
+      {!ready && <div className="absolute inset-0">{loadingIndicator}</div>}
     </div>
   )
 }
