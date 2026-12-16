@@ -99,6 +99,10 @@ write function (`atom((get) => …)`, `atom(null, (get, set) => …)`). Work out
 values in a plain `get…` function, and change atoms in an event handler
 named for what it does (`addAlternative`, `saveProjectDetails`).
 
+`atomWithStorage` is allowed: it still holds a value. Every atom in
+`src/atoms.ts` uses it with `sessionStorage` under the `crossSectionViz.`
+key prefix.
+
 ## Abbreviations
 
 - Write acronyms as words: `aadt`, `MASSDOT_URL`, `massdotUrl` (not `massDOTURL`).

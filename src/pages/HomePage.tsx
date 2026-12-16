@@ -4,10 +4,13 @@ import { ImportAnalysisDialog } from '@/components/ImportAnalysisDialog';
 import { LearnMoreSection } from '@/components/LearnMoreSection';
 import { Button } from '@/components/ui/button';
 import { PATHS } from '@/paths';
+import { useRaiseFurthestStep } from '@/useRaiseFurthestStep';
 
 const primaryActionClassName = 'h-12 px-6 text-base';
 
 export function HomePage() {
+  const raiseFurthestStep = useRaiseFurthestStep();
+
   return (
     <div className="mx-auto max-w-3xl">
       <section className="flex min-h-[min(32rem,calc(100svh-12rem))] flex-col justify-center py-10 sm:py-16">
@@ -29,7 +32,12 @@ export function HomePage() {
         </div>
         <div className="mt-10 flex flex-wrap gap-4">
           <Button asChild size="lg" className={primaryActionClassName}>
-            <Link to={PATHS.existingCrossSection}>New Analysis</Link>
+            <Link
+              to={PATHS.existingCrossSection}
+              onClick={() => raiseFurthestStep(PATHS.existingCrossSection)}
+            >
+              New Analysis
+            </Link>
           </Button>
           <ImportAnalysisDialog
             triggerSize="lg"

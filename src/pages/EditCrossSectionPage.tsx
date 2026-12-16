@@ -20,12 +20,14 @@ import { SuggestedEditsGrid } from '@/components/SuggestedEditsGrid';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PATHS } from '@/paths';
+import { useRaiseFurthestStep } from '@/useRaiseFurthestStep';
 import {
   isRowSmallerThanMinSafeDimension,
   MIN_SAFE_DIMENSION_IDEAS,
 } from '@/minSafeDimension';
 
 export function EditCrossSectionPage() {
+  const raiseFurthestStep = useRaiseFurthestStep();
   const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
   const existingStreet = useAtomValue(EXISTING_CROSS_SECTION_ATOM).street;
   const [alternatives, setAlternatives] = useAtom(ALTERNATIVES_ATOM);
@@ -67,7 +69,9 @@ export function EditCrossSectionPage() {
         id: invalid.id,
         count: current.count + 1,
       }));
+      return;
     }
+    raiseFurthestStep(PATHS.output);
   }
 
   function addAlternative() {

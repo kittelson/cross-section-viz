@@ -7,12 +7,14 @@ import {
   ACTIVE_ALTERNATIVE_ID_ATOM,
   ALTERNATIVES_ATOM,
   EXISTING_CROSS_SECTION_ATOM,
+  FURTHEST_STEP_INDEX_ATOM,
   PROJECT_DETAILS_ATOM,
 } from '@/atoms';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { DEV_PREFILL } from '@/devPrefill';
 import { PATHS } from '@/paths';
 import { BASENAME, ROUTES } from '@/routes';
+import { STEPS } from '@/steps';
 
 function createFilledStore() {
   const store = createStore();
@@ -30,6 +32,7 @@ function createFilledStore() {
 }
 
 function renderProjectDetails(store: ReturnType<typeof createStore>) {
+  store.set(FURTHEST_STEP_INDEX_ATOM, STEPS.length - 1);
   const router = createMemoryRouter(ROUTES, {
     basename: BASENAME,
     initialEntries: [PATHS.projectDetails],
@@ -83,7 +86,7 @@ describe('ProjectDetailsPage', () => {
 
     await submitProjectDetails(store);
 
-    expect(store.get(ALTERNATIVES_ATOM)).toBe(existing);
+    expect(store.get(ALTERNATIVES_ATOM)).toEqual(existing);
   });
 
   it('commits a valid field to the atom on blur', async () => {

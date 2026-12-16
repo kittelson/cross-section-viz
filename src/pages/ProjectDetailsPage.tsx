@@ -27,6 +27,7 @@ import { TextField } from '@/components/ui/text-field';
 import { YesNoField } from '@/components/ui/yes-no-field';
 import { commitField, setValueAtPath } from '@/commitField';
 import { PATHS } from '@/paths';
+import { useRaiseFurthestStep } from '@/useRaiseFurthestStep';
 import {
   DEFAULT_PROJECT_DETAILS,
   INTERSECTION_TYPE_OPTIONS,
@@ -44,6 +45,7 @@ export function ProjectDetailsPage() {
   const [alternatives, setAlternatives] = useAtom(ALTERNATIVES_ATOM);
   const setActiveAlternativeId = useSetAtom(ACTIVE_ALTERNATIVE_ID_ATOM);
   const navigate = useNavigate();
+  const raiseFurthestStep = useRaiseFurthestStep();
 
   const form = useForm<ProjectDetailsFormValues>({
     resolver: zodResolver(
@@ -60,6 +62,7 @@ export function ProjectDetailsPage() {
 
   function continueToMinSafeDimension(values: ProjectDetailsFormValues) {
     addFirstAlternative(values);
+    raiseFurthestStep(PATHS.minSafeDimension);
     navigate(PATHS.minSafeDimension);
   }
 

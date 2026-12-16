@@ -1,9 +1,21 @@
 import { z } from 'zod';
 import { ALTERNATIVE_CROSS_SECTION_SCHEMA } from '@/alternativeCrossSection';
-import { CAPACITY_SCENARIO_SCHEMA } from '@/capacity';
-import { UNFINISHED_EXISTING_CROSS_SECTION_SCHEMA } from '@/existingCrossSection';
-import { MIN_SAFE_DIMENSION_OPTION_VALUES } from '@/minSafeDimension';
 import {
+  CAPACITY_SCENARIO_SCHEMA,
+  DEFAULT_CAPACITY_SCENARIOS,
+} from '@/capacity';
+import { createDefaultStreet } from '@/defaultStreet';
+import { DEV_PREFILL, isDevPrefillEnabled } from '@/devPrefill';
+import {
+  createExistingCrossSection,
+  UNFINISHED_EXISTING_CROSS_SECTION_SCHEMA,
+} from '@/existingCrossSection';
+import {
+  DEFAULT_MIN_SAFE_DIMENSION,
+  MIN_SAFE_DIMENSION_OPTION_VALUES,
+} from '@/minSafeDimension';
+import {
+  DEFAULT_PROJECT_DETAILS,
   INTERSECTION_TYPE_VALUES,
   LAND_USE_CONTEXT_VALUES,
   PROJECT_DETAILS_SCHEMA,
@@ -36,3 +48,59 @@ export const PROJECT_SCHEMA = z.object({
 });
 
 export type Project = z.infer<typeof PROJECT_SCHEMA>;
+
+export function buildProject(parts: Project): Project {
+  return {
+    projectDetails: parts.projectDetails,
+    existing: parts.existing,
+    minSafeDimension: parts.minSafeDimension,
+    alternatives: parts.alternatives,
+    capacityScenarios: parts.capacityScenarios,
+  };
+}
+
+// The project a new tab starts with. Dev prefill counts as default.
+export function createDefaultProject(): Project {
+  const prefill = isDevPrefillEnabled();
+  return buildProject({
+    projectDetails: {
+      ...DEFAULT_PROJECT_DETAILS,
+      ...(prefill && DEV_PREFILL.projectDetails),
+      goals: { ...DEFAULT_PROJECT_DETAILS.goals },
+    },
+    existing: {
+      ...createExistingCrossSection(createDefaultStreet()),
+      location: prefill ? { ...DEV_PREFILL.crossSectionLocation } : null,
+    },
+    minSafeDimension: {
+      ...DEFAULT_MIN_SAFE_DIMENSION,
+      ...(prefill && DEV_PREFILL.minSafeDimension),
+    },
+    alternatives: [],
+    capacityScenarios: DEFAULT_CAPACITY_SCENARIOS.map((scenario) => ({
+      ...scenario,
+    })),
+  });
+}
+
+// Ids are random and key order may change, so compare content only.
+function getComparableContent(project: Project): string {
+  return JSON.stringify(project, (key, value: unknown) => {
+    if (key === 'id') {
+      return undefined;
+    }
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      return Object.fromEntries(
+        Object.entries(value).sort(([a], [b]) => a.localeCompare(b)),
+      );
+    }
+    return value;
+  });
+}
+
+export function hasProjectData(project: Project): boolean {
+  return (
+    getComparableContent(project) !==
+    getComparableContent(createDefaultProject())
+  );
+}

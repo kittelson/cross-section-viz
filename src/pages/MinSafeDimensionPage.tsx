@@ -1,26 +1,20 @@
 import { useAtomValue } from 'jotai';
-import { useNavigate } from 'react-router-dom';
 import { EXISTING_CROSS_SECTION_ATOM, MIN_SAFE_DIMENSION_ATOM } from '@/atoms';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { MinSafeDimensionDoesNotFit } from '@/components/MinSafeDimensionDoesNotFit';
 import { MinSafeDimensionFits } from '@/components/MinSafeDimensionFits';
 import { MIN_DIMENSION_WIDTH_FT } from '@/lib/utils';
 import { PATHS } from '@/paths';
+import { useRaiseFurthestStep } from '@/useRaiseFurthestStep';
 import {
   getRemainingRightOfWayFt,
   isRowSmallerThanMinSafeDimension,
 } from '@/minSafeDimension';
 
 export function MinSafeDimensionPage() {
-  const navigate = useNavigate();
+  const raiseFurthestStep = useRaiseFurthestStep();
   const rightOfWayFt = useAtomValue(EXISTING_CROSS_SECTION_ATOM).street.width;
   const { selectedOption } = useAtomValue(MIN_SAFE_DIMENSION_ATOM);
-
-  if (!rightOfWayFt) {
-    alert('You must enter a right-of-way width to continue.');
-    navigate(PATHS.existingCrossSection);
-    return null;
-  }
 
   const remainingRightOfWayFt = getRemainingRightOfWayFt(rightOfWayFt);
   const summaryProps = {
@@ -48,6 +42,7 @@ export function MinSafeDimensionPage() {
       <BottomNavButtons
         backTo={PATHS.projectDetails}
         continueTo={PATHS.editCrossSection}
+        onContinueClick={() => raiseFurthestStep(PATHS.editCrossSection)}
         continueDisabled={
           isRowSmallerThanMinSafeDimension(rightOfWayFt) &&
           selectedOption == null
