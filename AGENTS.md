@@ -56,3 +56,11 @@ supersedes the old one, and update the rules here.
   Streetmix's meters only through `convertToStreetmix` / `convertFromStreetmix`
   (`src/streetmixAdapter.ts`).
   ([0002](docs/decisions/0002-store-streets-in-feet.md))
+
+## Street editor
+
+- The Streetmix editor keeps its own UI (hover popup, shortcuts, layout).
+  Fix bugs in it, but don't add accessibility features inside it: keyboard
+  and screen reader users get a separate form that edits the same cross
+  section.
+  ([0005](docs/decisions/0005-keep-streetmix-ui-separate-accessible-form.md))
