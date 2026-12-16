@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { createDefaultStreet } from '@/defaultStreet';
+import { RIGHT_OF_WAY_FT_SCHEMA } from '@/rightOfWay';
 import { STREET_SCHEMA, type Street } from '@/schema/street';
 
 const LOCATION_SCHEMA = z.object({ lat: z.number(), lng: z.number() });
@@ -18,9 +19,7 @@ export const EXISTING_CROSS_SECTION_SCHEMA = z.object({
   }),
   // street.width is the roadway right-of-way
   street: STREET_SCHEMA.extend({
-    width: z
-      .number({ error: 'Enter the right-of-way width.' })
-      .min(1, { error: 'Right-of-way must be at least 1 ft.' }),
+    width: RIGHT_OF_WAY_FT_SCHEMA,
   }),
 });
 

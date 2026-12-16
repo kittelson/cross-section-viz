@@ -1,11 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useAtom } from 'jotai';
+import { useAtom, useSetAtom } from 'jotai';
 import { commitField } from '@/commitField';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { StreetEditor } from '@/components/StreetEditor';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { EXISTING_CROSS_SECTION_ATOM } from '@/atoms';
+import { ALTERNATIVES_ATOM, EXISTING_CROSS_SECTION_ATOM } from '@/atoms';
 import { CrossSectionLocationMap } from '@/components/CrossSectionLocationMap';
 import { NumberField } from '@/components/ui/number-field';
 import {
@@ -13,6 +13,13 @@ import {
   type ExistingCrossSectionFormValues,
 } from '@/existingCrossSection';
 import { PATHS } from '@/paths';
+import {
+  getAlternativeWidthFt,
+  MAX_RIGHT_OF_WAY_FT,
+  MIN_RIGHT_OF_WAY_FT,
+  normalizeRightOfWayFt,
+  parseWidthFt,
+} from '@/rightOfWay';
 import type { Street } from '@/schema/street';
 
 const FORM_ID = 'existing-cross-section-form';
@@ -20,6 +27,7 @@ const FORM_ID = 'existing-cross-section-form';
 export function ExistingCrossSectionPage() {
   const navigate = useNavigate();
   const [existing, setExisting] = useAtom(EXISTING_CROSS_SECTION_ATOM);
+  const setAlternatives = useSetAtom(ALTERNATIVES_ATOM);
 
   const form = useForm<ExistingCrossSectionFormValues>({
     resolver: zodResolver(
@@ -35,10 +43,25 @@ export function ExistingCrossSectionPage() {
   function saveRightOfWay() {
     void commitField(form, 'street.width', (width) => {
       if (width != null) {
+        const rightOfWayFt = normalizeRightOfWayFt(width);
+        form.setValue('street.width', rightOfWayFt);
         setExisting((current) => ({
           ...current,
-          street: { ...current.street, width },
+          street: { ...current.street, width: rightOfWayFt },
         }));
+        setAlternatives((current) =>
+          current.map((alternative) => ({
+            ...alternative,
+            baseRightOfWayFt: rightOfWayFt,
+            street: {
+              ...alternative.street,
+              width: getAlternativeWidthFt(
+                rightOfWayFt,
+                alternative.additionalRightOfWayFt,
+              ),
+            },
+          })),
+        );
       }
     });
   }
@@ -78,9 +101,11 @@ export function ExistingCrossSectionPage() {
               <NumberField
                 name={field.name}
                 label="Right-of-way"
-                min={1}
+                min={MIN_RIGHT_OF_WAY_FT}
+                max={MAX_RIGHT_OF_WAY_FT}
                 inputMode="decimal"
-                step="any"
+                parse={parseWidthFt}
+                committedValue={existing.street.width}
                 endAdornment="ft"
                 value={field.value}
                 invalid={fieldState.invalid}
