@@ -112,7 +112,9 @@ connects the two:
   roadway name). Unfinished projects can be exported.
 - Import is offered only on Home. It replaces the open project; if it has
   data, the user confirms first. Import opens the first alternative, sets the
-  furthest step to the first incomplete page and goes there.
+  furthest step to the first incomplete page and goes there. A page is
+  incomplete when its Continue would fail; Edit Cross Section also needs at
+  least one alternative.
 - An import that fails `JSON.parse` or `PROJECT_SCHEMA` changes nothing and
   lists every invalid field with its path and message.
 
