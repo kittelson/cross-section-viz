@@ -44,7 +44,8 @@ connects the two:
 - Undo history is cleared with `resetUndoStack` every time a street is loaded
   into the editor (on mount and when `id` changes), so undo only reaches the
   cross section on screen. History lasts while that cross section stays open.
-- Width is not in undo history. A width change from outside is applied with
+- The street's width (the right-of-way) is not in undo history; segment
+  widths are. A change to the street's width from outside is applied with
   change recording off, followed by `setLastStreet`, and does not clear undo.
   Any other outside change to the street is a load. A street equal to the last
   one loaded or saved from the editor is ignored.

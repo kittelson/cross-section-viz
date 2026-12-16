@@ -59,8 +59,9 @@ supersedes the old one, and update the rules here.
 - The atom holds the street; Streetmix's Redux store only displays it. Load
   a street into the editor with change recording off, and read edits, undo and
   redo through `setStreetChangeListener`. Undo history is cleared whenever a
-  street loads into the editor. Width is not an undo step: it is applied with
-  change recording off.
+  street loads into the editor. The street's width (the right-of-way) is not
+  an undo step: it is applied with change recording off. Segment widths are
+  undo steps.
 - An alternative's `street.width` is always `baseRightOfWayFt +
 additionalRightOfWayFt`; the base mirrors the existing right-of-way. Valid
   widths are Streetmix's 10–400 ft.
