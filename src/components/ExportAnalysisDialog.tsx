@@ -1,4 +1,5 @@
 import { Download } from 'lucide-react';
+import { useStore } from 'jotai';
 import { ExportAnalysisButton } from '@/components/ExportAnalysisButton';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,12 +11,26 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { downloadTextFile } from '@/downloadFile';
+import { buildProjectFileText, getProjectFileName } from '@/projectFile';
+import { getStoredProject } from '@/projectStore';
 
 export function ExportAnalysisDialog({
   triggerClassName,
 }: {
   triggerClassName?: string;
 } = {}) {
+  const store = useStore();
+
+  function downloadProject() {
+    const project = getStoredProject(store);
+    downloadTextFile(
+      getProjectFileName(project.projectDetails.roadwayName),
+      buildProjectFileText(project),
+      'application/json',
+    );
+  }
+
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -25,7 +40,7 @@ export function ExportAnalysisDialog({
         <DialogHeader>
           <DialogTitle>Save Current Analysis</DialogTitle>
           <DialogDescription>
-            Save your progress as a <span className="font-mono">.cross</span>{' '}
+            Save your progress as a <span className="font-mono">.json</span>{' '}
             file, then{' '}
             <span className="font-medium text-foreground">share</span> or{' '}
             <span className="font-medium text-foreground">import</span> later.
@@ -33,7 +48,7 @@ export function ExportAnalysisDialog({
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button type="button" onClick={() => alert('Coming soon')}>
+          <Button type="button" onClick={downloadProject}>
             <Download />
             Download file
           </Button>
