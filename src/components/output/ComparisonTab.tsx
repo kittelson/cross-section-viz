@@ -1,10 +1,9 @@
 import { useAtomValue } from 'jotai';
-import { ALTERNATIVES_ATOM } from '@/atoms';
-import { UnderConstruction } from '@/components/UnderConstruction';
-import finalAlternative1 from '@/images/streetmixPlaceholders/finalAlternative1.png';
-import finalExisting from '@/images/streetmixPlaceholders/finalExisting.png';
+import { ALTERNATIVES_ATOM, EXISTING_CROSS_SECTION_ATOM } from '@/atoms';
+import { StreetImage } from '@/components/StreetImage';
 
 export function ComparisonTab() {
+  const existing = useAtomValue(EXISTING_CROSS_SECTION_ATOM);
   const alternatives = useAtomValue(ALTERNATIVES_ATOM);
 
   return (
@@ -13,22 +12,22 @@ export function ComparisonTab() {
         <figcaption className="text-center text-base font-medium">
           Existing
         </figcaption>
-        <UnderConstruction>
-          <img
-            src={finalExisting}
-            alt="Existing cross section"
+        {existing.street.width !== null && (
+          <StreetImage
+            street={{ ...existing.street, width: existing.street.width }}
+            label="Existing cross section"
             className="mt-3 w-full"
           />
-        </UnderConstruction>
+        )}
       </figure>
       {alternatives.map((alternative) => (
         <figure key={alternative.id} className="min-w-0">
           <figcaption className="text-center text-base font-medium">
             {alternative.alternativeName}
           </figcaption>
-          <img
-            src={finalAlternative1}
-            alt={`${alternative.alternativeName} cross section`}
+          <StreetImage
+            street={alternative.street}
+            label={`${alternative.alternativeName} cross section`}
             className="mt-3 w-full"
           />
         </figure>
