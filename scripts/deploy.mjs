@@ -10,8 +10,8 @@ const root = path.resolve(import.meta.dirname, '..');
 const distDir = path.join(root, 'dist');
 const isDryRun = process.argv.includes('--dry-run');
 
-const WINDOWS_TARGET = '\\\\web02\\web\\cross-section\\';
-const MAC_SHARE_URL = 'smb://web02/web';
+const WINDOWS_TARGET = '\\\\web02.kittelson.com\\web\\cross-section\\';
+const MAC_SHARE_URL = 'smb://web02.kittelson.com/web';
 const MAC_SHARE_MOUNT = '/Volumes/web';
 const MAC_TARGET = path.join(MAC_SHARE_MOUNT, 'cross-section');
 
