@@ -12,13 +12,11 @@ export function ComparisonTab() {
         <figcaption className="text-center text-base font-medium">
           Existing
         </figcaption>
-        {existing.street.width !== null && (
-          <StreetImage
-            street={{ ...existing.street, width: existing.street.width }}
-            label="Existing cross section"
-            className="mt-3 w-full"
-          />
-        )}
+        <StreetImage
+          street={existing.street}
+          label="Existing cross section"
+          className="mt-3 w-full"
+        />
       </figure>
       {alternatives.map((alternative) => (
         <figure key={alternative.id} className="min-w-0">
