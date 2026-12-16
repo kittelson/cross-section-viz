@@ -68,6 +68,14 @@ additionalRightOfWayFt`; the base mirrors the existing right-of-way. Valid
   Keep them when updating Streetmix.
   ([0006](docs/decisions/0006-street-editor-sync.md))
 
+## Street editor
+
+- The Streetmix editor keeps its own UI (hover popup, shortcuts, layout).
+  Fix bugs in it, but don't add accessibility features inside it: keyboard
+  and screen reader users get a separate form that edits the same cross
+  section.
+  ([0005](docs/decisions/0005-keep-streetmix-ui-separate-accessible-form.md))
+
 ## Project state
 
 - Atoms hold committed field values: a field writes to its atom on blur, Enter

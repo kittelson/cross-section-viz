@@ -1,8 +1,5 @@
 import { atom } from 'jotai';
-import {
-  createAlternativeCrossSection,
-  type AlternativeCrossSectionFormValues,
-} from '@/alternativeCrossSection';
+import type { AlternativeCrossSectionFormValues } from '@/alternativeCrossSection';
 import { DEFAULT_CAPACITY_SCENARIOS, type CapacityScenario } from '@/capacity';
 import { createDefaultStreet } from '@/defaultStreet';
 import { DEV_PREFILL, isDevPrefillEnabled } from '@/devPrefill';
@@ -32,11 +29,9 @@ export type CrossSectionLocation = {
   lng: number;
 } | null;
 
-const defaultStreet = createDefaultStreet();
-
 export const EXISTING_CROSS_SECTION_ATOM = atom<ExistingCrossSectionFormValues>(
   {
-    ...createExistingCrossSection(defaultStreet),
+    ...createExistingCrossSection(createDefaultStreet()),
     location: prefill ? { ...DEV_PREFILL.crossSectionLocation } : null,
   },
 );
@@ -50,15 +45,8 @@ export const CAPACITY_SCENARIOS_ATOM = atom<CapacityScenario[]>(
   DEFAULT_CAPACITY_SCENARIOS.map((scenario) => ({ ...scenario })),
 );
 
-const defaultAlternative = createAlternativeCrossSection(
-  'Alternative 1',
-  defaultStreet,
-);
+export const ALTERNATIVES_ATOM = atom<AlternativeCrossSectionFormValues[]>([]);
 
-export const ALTERNATIVES_ATOM = atom<AlternativeCrossSectionFormValues[]>([
-  defaultAlternative,
-]);
-
-export const ACTIVE_ALTERNATIVE_ID_ATOM = atom<string>(defaultAlternative.id);
+export const ACTIVE_ALTERNATIVE_ID_ATOM = atom<string | null>(null);
 
 export const FURTHEST_STEP_INDEX_ATOM = atom(0);
