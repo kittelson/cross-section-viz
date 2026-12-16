@@ -94,6 +94,11 @@ The words in a name follow these patterns, in either case:
 | ---------- | -------------------------------- | ------------------- |
 | jotai atom | `…Atom` / `…_ATOM` when exported | `ALTERNATIVES_ATOM` |
 
+An atom holds a value: `atom(initialValue)`. Don't give an atom a read or
+write function (`atom((get) => …)`, `atom(null, (get, set) => …)`). Work out
+values in a plain `get…` function, and change atoms in an event handler
+named for what it does (`addAlternative`, `saveProjectDetails`).
+
 ## Abbreviations
 
 - Write acronyms as words: `aadt`, `MASSDOT_URL`, `massdotUrl` (not `massDOTURL`).
