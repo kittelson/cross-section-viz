@@ -70,15 +70,6 @@ describe('ALTERNATIVE_CROSS_SECTION_SCHEMA right-of-way', () => {
     }
   });
 
-  it('rejects a width that is not base plus additional', () => {
-    const alternative = getAlternative(4);
-    const result = ALTERNATIVE_CROSS_SECTION_SCHEMA.safeParse({
-      ...alternative,
-      street: { ...alternative.street, width: alternative.street.width + 1 },
-    });
-    expect(result.success).toBe(false);
-  });
-
   it('reports a total outside the limits on the additional field', () => {
     const result = ALTERNATIVE_CROSS_SECTION_SCHEMA.safeParse(
       getAlternative(1000),

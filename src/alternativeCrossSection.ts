@@ -37,7 +37,7 @@ export const ALTERNATIVE_CROSS_SECTION_SCHEMA = z
     street: STREET_SCHEMA,
   })
   .check((context) => {
-    const { baseRightOfWayFt, additionalRightOfWayFt, street } = context.value;
+    const { baseRightOfWayFt, additionalRightOfWayFt } = context.value;
     const widthFt = getAlternativeWidthFt(
       baseRightOfWayFt,
       additionalRightOfWayFt,
@@ -48,15 +48,6 @@ export const ALTERNATIVE_CROSS_SECTION_SCHEMA = z
         input: additionalRightOfWayFt,
         path: ['additionalRightOfWayFt'],
         message: `Existing plus additional right-of-way must be ${MIN_RIGHT_OF_WAY_FT}-${MAX_RIGHT_OF_WAY_FT} ft.`,
-      });
-    }
-    if (street.width !== widthFt) {
-      context.issues.push({
-        code: 'custom',
-        input: street.width,
-        path: ['street', 'width'],
-        message:
-          'Street width must equal existing plus additional right-of-way.',
       });
     }
   });
