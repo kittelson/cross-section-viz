@@ -45,8 +45,10 @@ function mountMacShare() {
   run('osascript', ['-e', `mount volume "${MAC_SHARE_URL}"`]);
   if (!fs.existsSync(MAC_TARGET)) {
     fail(
-      `${MAC_TARGET} not found. Connect to ${MAC_SHARE_URL} in Finder (Cmd+K) ` +
-        `and check you are on the office network or VPN.`,
+      `${MAC_TARGET} not found. Check you are on the office network or VPN, ` +
+        `then mount the share and run deploy again:\n` +
+        `  osascript -e 'mount volume "${MAC_SHARE_URL}"'\n` +
+        `or in Finder: Go > Connect to Server (Cmd+K) > ${MAC_SHARE_URL}`,
     );
   }
 }
