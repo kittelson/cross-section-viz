@@ -58,8 +58,8 @@ supersedes the old one, and update the rules here.
   ([0002](docs/decisions/0002-store-streets-in-feet.md))
 - The atom holds the street; Streetmix's Redux store only displays it. Load
   a street into the editor with change recording off, and read edits, undo and
-  redo through `setStreetChangeListener`. Undo history is kept per cross
-  section `id`.
+  redo through `setStreetChangeListener`. Loading a different cross section
+  clears the undo history.
 - An alternative's `street.width` is always `baseRightOfWayFt +
 additionalRightOfWayFt`; the base mirrors the existing right-of-way. Valid
   widths are Streetmix's 10–400 ft.

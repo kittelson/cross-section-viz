@@ -40,10 +40,10 @@ connects the two:
   the vendored `streets/data_model.ts`. Both `recordStreetChanges` and
   `finishUndoOrRedo` call it, so edits, undo and redo all reach the atom.
   `onChange` receives `convertFromStreetmix(street)`, including the width.
-- Undo history is kept for each cross section `id`. When the editor switches
-  `id`, it saves `store.getState().history` under the old `id` and restores the
-  new one with `replaceUndoStack` (or `resetUndoStack` when there is none).
-  Width changes are undo steps.
+- Loading a different cross section into the editor clears the undo history
+  with `resetUndoStack`, so undo only reaches the cross section on screen.
+  History lasts while that cross section stays open. Width changes are undo
+  steps.
 - Output and other read-only views draw streets with a `<StreetImage street />`
   component built on Streetmix's `getStreetImage`, which draws any street to a
   canvas without the store. `StreetEditor` loses its `readOnly` prop.
@@ -95,10 +95,8 @@ connects the two:
 
 - Every atom is an `atomWithStorage` from `jotai/utils`, using `sessionStorage`
   and `getOnInit: true` so forms read stored values on their first render.
-- This includes the furthest step, the active alternative and the undo history
-  for each cross section (`UNDO_HISTORY_BY_ID_ATOM`). `StreetEditor` writes the
-  open cross section's history on every recorded change. Deleting a cross
-  section deletes its history.
+- This includes the furthest step and the active alternative. Undo history is
+  not stored.
 - Stored values are not checked when read.
 - The furthest step goes up only when Continue succeeds. A URL past the
   furthest step redirects to it.
@@ -111,8 +109,8 @@ connects the two:
   (`main-street-cross-section.json`, or `cross-section-analysis.json` without a
   roadway name). Unfinished projects can be exported.
 - Import replaces the open project. If it has data, the user confirms first.
-  Import clears the stored undo history, opens the first alternative, sets the
-  furthest step to the first incomplete page and goes there.
+  Import opens the first alternative, sets the furthest step to the first
+  incomplete page and goes there.
 - An import that fails `JSON.parse` or `PROJECT_SCHEMA` changes nothing and
   lists every invalid field with its path and message.
 
@@ -126,8 +124,8 @@ connects the two:
   the host's in agreement, with two small vendored changes.
 - Committing only valid field values removes the cause of lost edits and of
   `null` widths in atoms, so leaving a page needs no save step.
-- A per-cross-section undo history makes undo apply to the cross section on
-  screen, including its width.
+- Clearing undo history when a different cross section loads makes undo apply
+  only to the cross section on screen, including its width.
 
 ## Alternatives considered
 
@@ -160,9 +158,14 @@ longer has, and the Additional field would need a separate base and an
 Drafts put invalid values into storage, export and every reader of an atom.
 Saving on submit loses edits whenever the user leaves a page another way.
 
-### Clear undo history when switching cross sections
+### Keep undo history for each cross section `id`
 
-Simpler and always correct, but loses undo history on every tab switch.
+Save Streetmix's history under the outgoing `id` and restore the incoming one
+with `replaceUndoStack`. Kept in memory, history survives tab switches; in
+session storage, it also survives a refresh, but is written on every edit,
+holds up to 100 steps per cross section, and has to be deleted with its cross
+section and cleared on import. Clearing is enough for now, and either can be
+added later without changing the rest.
 
 ### Store the whole project under one storage key
 
@@ -192,9 +195,8 @@ clash. Importing part of a file silently mixes projects.
 - The leave prompt and `sessionStorage` mean a project lives in one tab until
   it is exported.
 - Follow-up pull requests, in order: right-of-way fields, committed field
-  values and `PROJECT_SCHEMA`, editor wiring, undo per cross section, session
-  storage (with the route guard and leave prompt), import and export, and
-  `StreetImage` on Output.
+  values and `PROJECT_SCHEMA`, editor wiring, session storage (with the route
+  guard and leave prompt), import and export, and `StreetImage` on Output.
 
 ## Revisit when
 
@@ -202,7 +204,7 @@ clash. Importing part of a file silently mixes projects.
   and check stored values when read.
 - Users need to compare alternatives built on different rights-of-way, or
   need an alternative to keep a right-of-way the site no longer has.
-- Undo history in storage grows large enough to matter, or users expect it
-  to be gone after a refresh.
+- Users expect undo to reach back across a switch between cross sections or a
+  refresh.
 - Streetmix is updated from upstream and its undo or change recording code
   changes.
