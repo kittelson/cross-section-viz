@@ -1,6 +1,11 @@
+import {
+  BOUNDARY_WIDTH,
+  TILE_SIZE,
+} from '@/streetmix/client/src/segments/constants.js'
 import { DEFAULT_SKYBOX } from '@/streetmix/client/src/sky/constants'
 import { SETTINGS_UNITS_IMPERIAL } from '@/streetmix/client/src/users/constants'
 import type { StreetState } from '@/streetmix/packages/types/src'
+import { convertImperialMeasurementToMetric as ftToM } from '@/streetmix/packages/utils/src'
 import { convertToStreetmix } from '@/streetmixAdapter'
 import type { Street } from '@/schema/street'
 
@@ -31,4 +36,9 @@ const BASE_STREET_STATE: StreetState = {
 /** A complete Streetmix street for drawing, without touching the store. */
 export function getStreetImageState(street: Street): StreetState {
   return { ...BASE_STREET_STATE, ...convertToStreetmix(street) }
+}
+
+/** The width in pixels of the image `getStreetImage` draws, buildings included. */
+export function getStreetImageWidth(widthFt: number): number {
+  return TILE_SIZE * ftToM(widthFt) + BOUNDARY_WIDTH * 2
 }
