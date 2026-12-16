@@ -19,6 +19,18 @@ export function setUpdateTimeToNow() {
   store.dispatch(setUpdateTime(updateTime))
 }
 
+let streetChangeListener: ((street: StreetState) => void) | null = null
+
+export function setStreetChangeListener(
+  listener: ((street: StreetState) => void) | null
+) {
+  streetChangeListener = listener
+}
+
+export function notifyStreetChangeListener() {
+  streetChangeListener?.(store.getState().street)
+}
+
 let ignoreStreetChanges = false
 
 export function setIgnoreStreetChanges(value: boolean) {
@@ -49,6 +61,8 @@ export function recordStreetChanges(force = false) {
     createNewUndoIfNecessary(_lastStreet, currentData)
 
     _lastStreet = currentData
+
+    notifyStreetChangeListener()
   }
 }
 
