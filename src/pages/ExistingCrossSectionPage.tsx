@@ -13,6 +13,7 @@ import {
   type ExistingCrossSectionFormValues,
 } from '@/existingCrossSection';
 import { PATHS } from '@/paths';
+import type { Street } from '@/schema/street';
 
 const FORM_ID = 'existing-cross-section-form';
 
@@ -40,6 +41,10 @@ export function ExistingCrossSectionPage() {
         }));
       }
     });
+  }
+
+  function saveStreet(street: Street) {
+    setExisting((current) => ({ ...current, street }));
   }
 
   function saveLocation() {
@@ -88,7 +93,12 @@ export function ExistingCrossSectionPage() {
           />
         </div>
       </form>
-      <StreetEditor className="mt-6" />
+      <StreetEditor
+        className="mt-6"
+        id={existing.id}
+        street={existing.street}
+        onChange={saveStreet}
+      />
       <Controller
         name="location"
         control={form.control}

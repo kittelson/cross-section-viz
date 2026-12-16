@@ -191,7 +191,11 @@ export function AlternativeCrossSectionForm({
           Delete <Trash className="ml-2 h-4 w-4" />
         </Button>
       </div>
-      <StreetEditor />
+      <StreetEditor
+        id={value.id}
+        street={value.street}
+        onChange={(street) => onCommit({ street })}
+      />
     </div>
   );
 }
