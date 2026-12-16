@@ -1,7 +1,13 @@
 import { LoaderCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export function StreetEditorLoading({ className }: { className?: string }) {
+export function StreetEditorLoading({
+  className,
+  label = 'Loading street editor…',
+}: {
+  className?: string;
+  label?: string;
+}) {
   return (
     <div
       role="status"
@@ -12,7 +18,7 @@ export function StreetEditorLoading({ className }: { className?: string }) {
     >
       <LoaderCircle aria-hidden className="size-6 animate-spin" />
       <span className="absolute inset-x-0 top-1/2 mt-6 text-center">
-        Loading street editor…
+        {label}
       </span>
     </div>
   );
