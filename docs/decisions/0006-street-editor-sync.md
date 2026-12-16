@@ -35,15 +35,19 @@ connects the two:
   `<StreetEditor id street onChange />`.
 - Loading a street into the editor dispatches `convertToStreetmix(street)` with
   change recording off (`setIgnoreStreetChanges(true)`, then `setLastStreet()`),
-  so a load is never an edit or an undo step.
+  so a load is never an edit or an undo step. It runs after Streetmix's own
+  initialization, so the default template never replaces it.
 - Edits come back through a typed `setStreetChangeListener(callback)` added to
   the vendored `streets/data_model.ts`. Both `recordStreetChanges` and
   `finishUndoOrRedo` call it, so edits, undo and redo all reach the atom.
   `onChange` receives `convertFromStreetmix(street)`, including the width.
-- Loading a different cross section into the editor clears the undo history
-  with `resetUndoStack`, so undo only reaches the cross section on screen.
-  History lasts while that cross section stays open. Width changes are undo
-  steps.
+- Undo history is cleared with `resetUndoStack` every time a street is loaded
+  into the editor (on mount and when `id` changes), so undo only reaches the
+  cross section on screen. History lasts while that cross section stays open.
+- Width is not in undo history. A width change from outside is applied with
+  change recording off, followed by `setLastStreet`, and does not clear undo.
+  Any other outside change to the street is a load. A street equal to the last
+  one loaded or saved from the editor is ignored.
 - Output and other read-only views draw streets with a `<StreetImage street />`
   component built on Streetmix's `getStreetImage`, which draws any street to a
   canvas without the store. `StreetEditor` loses its `readOnly` prop.
@@ -62,10 +66,6 @@ connects the two:
     on undo and redo.
   - `street.width` is always `baseRightOfWayFt + additionalRightOfWayFt`. Every
     write sets it from the other two.
-- `additionalRightOfWayFt` is added to Streetmix's undo snapshots (the vendored
-  `trimStreetData`). After undo or redo, the host takes the restored additional
-  value and sets the width again from the current base, so undoing an offset
-  gives back the offset the user typed even if the base changed since.
 - A valid width is 10–400 ft, Streetmix's custom street width limits, converted
   from its constants. A width outside them is a field error, not clamped. A
   valid width is rounded with `normalizeStreetWidth`.
@@ -75,7 +75,8 @@ connects the two:
   Additional field handles the sign itself, because `processWidthInput` drops
   minus signs) and commit on blur or Enter. Escape reverts to the value before
   editing. Nothing is applied while typing. A committed width reaches the
-  editor through `updateStreetWidthAction`, so it is one undo step.
+  editor through `updateStreetWidthAction`, without an undo step. To undo a
+  width change, edit the field again (Escape reverts before commit).
 
 ### Project state
 
@@ -108,9 +109,9 @@ connects the two:
 - Export downloads the project as `.json`, named after the roadway
   (`main-street-cross-section.json`, or `cross-section-analysis.json` without a
   roadway name). Unfinished projects can be exported.
-- Import replaces the open project. If it has data, the user confirms first.
-  Import opens the first alternative, sets the furthest step to the first
-  incomplete page and goes there.
+- Import is offered only on Home. It replaces the open project; if it has
+  data, the user confirms first. Import opens the first alternative, sets the
+  furthest step to the first incomplete page and goes there.
 - An import that fails `JSON.parse` or `PROJECT_SCHEMA` changes nothing and
   lists every invalid field with its path and message.
 
@@ -121,11 +122,11 @@ connects the two:
   are always current.
 - Using Streetmix's own change point, ignore flag, width parser, limits,
   rounding, undo actions and image renderer keeps the editor's behavior and
-  the host's in agreement, with two small vendored changes.
+  the host's in agreement, with one small vendored change.
 - Committing only valid field values removes the cause of lost edits and of
   `null` widths in atoms, so leaving a page needs no save step.
-- Clearing undo history when a different cross section loads makes undo apply
-  only to the cross section on screen, including its width.
+- Clearing undo history whenever a street loads into the editor makes undo
+  apply only to the cross section on screen.
 
 ## Alternatives considered
 
@@ -141,11 +142,10 @@ The event does not fire for undo and redo. A store subscription would avoid
 changing vendored code, but repeats Streetmix's change detection. The typed
 listener sits at the point Streetmix already uses for undo and saving.
 
-### Keep the additional right-of-way in a list parallel to the undo stack
+### Put the additional right-of-way in Streetmix's undo snapshots
 
-Avoids changing `trimStreetData`, but has to mirror Streetmix's redo branch
-cutting and its 100-step trim. Putting the value in the snapshot makes undo
-restore it directly.
+Needs a second vendored change (`trimStreetData`), and width history isn't
+needed: the field commits a width, and editing it again undoes it.
 
 ### Copy the width when an alternative is created and never follow Existing
 
@@ -183,8 +183,8 @@ clash. Importing part of a file silently mixes projects.
 
 ## Consequences
 
-- Two vendored Streetmix files change: `streets/data_model.ts`
-  (`setStreetChangeListener`) and the snapshot in `trimStreetData`. Note them
+- One vendored Streetmix change: `setStreetChangeListener` in
+  `streets/data_model.ts`, with its call in `streets/undo_stack.ts`. Note it
   when updating Streetmix from upstream.
 - The `width == null` check in `addFirstAlternative` goes away once fields
   commit only valid values.
@@ -194,9 +194,10 @@ clash. Importing part of a file silently mixes projects.
   ([bugs](../bugs.md)).
 - The leave prompt and `sessionStorage` mean a project lives in one tab until
   it is exported.
-- Follow-up pull requests, in order: right-of-way fields, committed field
-  values and `PROJECT_SCHEMA`, editor wiring, session storage (with the route
-  guard and leave prompt), import and export, and `StreetImage` on Output.
+- Follow-up pull requests, in order: committed field values and
+  `PROJECT_SCHEMA`, editor wiring, right-of-way fields, session storage (with
+  the route guard and leave prompt), import and export, and `StreetImage` on
+  Output.
 
 ## Revisit when
 
@@ -206,5 +207,7 @@ clash. Importing part of a file silently mixes projects.
   need an alternative to keep a right-of-way the site no longer has.
 - Users expect undo to reach back across a switch between cross sections or a
   refresh.
+- Segments can be edited outside the editor while it is open (for example the
+  accessible form from [0005](0005-keep-streetmix-ui-separate-accessible-form.md)).
 - Streetmix is updated from upstream and its undo or change recording code
   changes.

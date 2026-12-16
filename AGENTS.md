@@ -58,14 +58,16 @@ supersedes the old one, and update the rules here.
   ([0002](docs/decisions/0002-store-streets-in-feet.md))
 - The atom holds the street; Streetmix's Redux store only displays it. Load
   a street into the editor with change recording off, and read edits, undo and
-  redo through `setStreetChangeListener`. Loading a different cross section
-  clears the undo history.
+  redo through `setStreetChangeListener`. Undo history is cleared whenever a
+  street loads into the editor. Width is not an undo step: it is applied with
+  change recording off.
 - An alternative's `street.width` is always `baseRightOfWayFt +
 additionalRightOfWayFt`; the base mirrors the existing right-of-way. Valid
   widths are Streetmix's 10–400 ft.
-- Two vendored Streetmix files carry app changes: `streets/data_model.ts`
-  (`setStreetChangeListener`) and `trimStreetData` (`additionalRightOfWayFt`).
-  Keep them when updating Streetmix.
+- Vendored Streetmix carries one app change: `setStreetChangeListener` in
+  `streets/data_model.ts`, called from `recordStreetChanges` and from
+  `finishUndoOrRedo` in `streets/undo_stack.ts`. Keep it when updating
+  Streetmix.
   ([0006](docs/decisions/0006-street-editor-sync.md))
 
 ## Street editor
