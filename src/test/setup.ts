@@ -6,3 +6,7 @@ globalThis.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 };
+
+beforeEach(() => {
+  sessionStorage.clear();
+});

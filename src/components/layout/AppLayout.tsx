@@ -1,10 +1,14 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { ExportAnalysisDialog } from '@/components/ExportAnalysisDialog';
+import { StepGuard } from '@/components/layout/StepGuard';
 import { Stepper } from '@/components/layout/Stepper';
 import { cn } from '@/lib/utils';
 import { PATHS } from '@/paths';
+import { useLeavePrompt } from '@/useLeavePrompt';
 
 export function AppLayout() {
+  useLeavePrompt();
+
   return (
     <div className="flex min-h-svh flex-col bg-muted/40">
       <header className="bg-primary text-primary-foreground shadow-sm">
@@ -35,7 +39,7 @@ export function AppLayout() {
           <Stepper />
         </aside>
         <main className="flex-1 px-6 py-6">
-          <Outlet />
+          <StepGuard />
         </main>
       </div>
     </div>

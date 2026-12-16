@@ -21,11 +21,13 @@ import {
   parseWidthFt,
 } from '@/rightOfWay';
 import type { Street } from '@/schema/street';
+import { useRaiseFurthestStep } from '@/useRaiseFurthestStep';
 
 const FORM_ID = 'existing-cross-section-form';
 
 export function ExistingCrossSectionPage() {
   const navigate = useNavigate();
+  const raiseFurthestStep = useRaiseFurthestStep();
   const [existing, setExisting] = useAtom(EXISTING_CROSS_SECTION_ATOM);
   const setAlternatives = useSetAtom(ALTERNATIVES_ATOM);
 
@@ -37,6 +39,7 @@ export function ExistingCrossSectionPage() {
   });
 
   function continueToProjectDetails() {
+    raiseFurthestStep(PATHS.projectDetails);
     navigate(PATHS.projectDetails);
   }
 

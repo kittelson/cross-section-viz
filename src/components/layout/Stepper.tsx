@@ -1,41 +1,19 @@
-import { useAtom } from 'jotai';
+import { useAtomValue } from 'jotai';
 import { Check } from 'lucide-react';
-import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FURTHEST_STEP_INDEX_ATOM } from '@/atoms';
 import { cn } from '@/lib/utils';
-import { PATHS } from '@/paths';
-
-const steps = [
-  { to: PATHS.home, label: 'Home' },
-  { to: PATHS.existingCrossSection, label: 'Existing Cross Section' },
-  { to: PATHS.projectDetails, label: 'Project Details' },
-  { to: PATHS.minSafeDimension, label: 'Min Safe Dimension' },
-  { to: PATHS.editCrossSection, label: 'Edit Cross Section' },
-  { to: PATHS.output, label: 'Output' },
-] as const;
-
-function getStepIndex(pathname: string) {
-  return steps.findIndex((step) => step.to === pathname);
-}
+import { getStepIndex, STEPS } from '@/steps';
 
 export function Stepper() {
   const { pathname } = useLocation();
   const currentIndex = getStepIndex(pathname);
-  const [furthestIndex, setFurthestIndex] = useAtom(FURTHEST_STEP_INDEX_ATOM);
-
-  const reachedIndex = Math.max(furthestIndex, currentIndex);
-
-  useEffect(() => {
-    if (currentIndex > furthestIndex) {
-      setFurthestIndex(currentIndex);
-    }
-  }, [currentIndex, furthestIndex, setFurthestIndex]);
+  const reachedIndex = useAtomValue(FURTHEST_STEP_INDEX_ATOM);
 
   return (
     <nav aria-label="Workflow steps">
       <ol className="flex flex-col">
-        {steps.map((step, index) => {
+        {STEPS.map((step, index) => {
           const isCurrent = index === currentIndex;
           const isFuture = index > reachedIndex;
           const isCompleted = index <= reachedIndex;
@@ -62,7 +40,7 @@ export function Stepper() {
                     index + 1
                   )}
                 </span>
-                {index < steps.length - 1 && (
+                {index < STEPS.length - 1 && (
                   <span
                     aria-hidden
                     className={cn(

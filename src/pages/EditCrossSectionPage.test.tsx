@@ -3,12 +3,18 @@ import userEvent from '@testing-library/user-event';
 import { createStore, Provider } from 'jotai';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { createAlternativeCrossSection } from '@/alternativeCrossSection';
-import { ALTERNATIVES_ATOM, EXISTING_CROSS_SECTION_ATOM } from '@/atoms';
+import {
+  ALTERNATIVES_ATOM,
+  EXISTING_CROSS_SECTION_ATOM,
+  FURTHEST_STEP_INDEX_ATOM,
+} from '@/atoms';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { PATHS } from '@/paths';
 import { BASENAME, ROUTES } from '@/routes';
+import { STEPS } from '@/steps';
 
 function renderPage(path: string, store: ReturnType<typeof createStore>) {
+  store.set(FURTHEST_STEP_INDEX_ATOM, STEPS.length - 1);
   const router = createMemoryRouter(ROUTES, {
     basename: BASENAME,
     initialEntries: [path],

@@ -1,50 +1,58 @@
-import { atom } from 'jotai';
+import { atomWithStorage, createJSONStorage } from 'jotai/utils';
 import type { AlternativeCrossSectionFormValues } from '@/alternativeCrossSection';
-import { DEFAULT_CAPACITY_SCENARIOS, type CapacityScenario } from '@/capacity';
-import { createDefaultStreet } from '@/defaultStreet';
-import { DEV_PREFILL, isDevPrefillEnabled } from '@/devPrefill';
-import {
-  createExistingCrossSection,
-  type ExistingCrossSection,
-} from '@/existingCrossSection';
-import {
-  DEFAULT_MIN_SAFE_DIMENSION,
-  type MinSafeDimensionState,
-} from '@/minSafeDimension';
-import {
-  DEFAULT_PROJECT_DETAILS,
-  type ProjectDetailsFormValues,
-} from '@/projectDetails';
+import type { CapacityScenario } from '@/capacity';
+import type { ExistingCrossSection } from '@/existingCrossSection';
+import type { MinSafeDimensionState } from '@/minSafeDimension';
+import type { ProjectDetailsFormValues } from '@/projectDetails';
+import { createDefaultProject } from '@/project';
 
-const prefill = isDevPrefillEnabled();
+const STORAGE_KEY_PREFIX = 'crossSectionViz.';
 
-export const PROJECT_DETAILS_ATOM = atom<ProjectDetailsFormValues>({
-  ...DEFAULT_PROJECT_DETAILS,
-  ...(prefill && DEV_PREFILL.projectDetails),
-  goals: { ...DEFAULT_PROJECT_DETAILS.goals },
-});
+// Stored values are not checked when read.
+function createSessionAtom<Value>(key: string, initialValue: Value) {
+  return atomWithStorage<Value>(
+    STORAGE_KEY_PREFIX + key,
+    initialValue,
+    createJSONStorage<Value>(() => sessionStorage),
+    { getOnInit: true },
+  );
+}
+
+const defaultProject = createDefaultProject();
 
 export type CrossSectionLocation = {
   lat: number;
   lng: number;
 } | null;
 
-export const EXISTING_CROSS_SECTION_ATOM = atom<ExistingCrossSection>({
-  ...createExistingCrossSection(createDefaultStreet()),
-  location: prefill ? { ...DEV_PREFILL.crossSectionLocation } : null,
-});
-
-export const MIN_SAFE_DIMENSION_ATOM = atom<MinSafeDimensionState>({
-  ...DEFAULT_MIN_SAFE_DIMENSION,
-  ...(prefill && DEV_PREFILL.minSafeDimension),
-});
-
-export const CAPACITY_SCENARIOS_ATOM = atom<CapacityScenario[]>(
-  DEFAULT_CAPACITY_SCENARIOS.map((scenario) => ({ ...scenario })),
+export const PROJECT_DETAILS_ATOM = createSessionAtom<ProjectDetailsFormValues>(
+  'projectDetails',
+  defaultProject.projectDetails,
 );
 
-export const ALTERNATIVES_ATOM = atom<AlternativeCrossSectionFormValues[]>([]);
+export const EXISTING_CROSS_SECTION_ATOM =
+  createSessionAtom<ExistingCrossSection>('existing', defaultProject.existing);
 
-export const ACTIVE_ALTERNATIVE_ID_ATOM = atom<string | null>(null);
+export const MIN_SAFE_DIMENSION_ATOM = createSessionAtom<MinSafeDimensionState>(
+  'minSafeDimension',
+  defaultProject.minSafeDimension,
+);
 
-export const FURTHEST_STEP_INDEX_ATOM = atom(0);
+export const CAPACITY_SCENARIOS_ATOM = createSessionAtom<CapacityScenario[]>(
+  'capacityScenarios',
+  defaultProject.capacityScenarios,
+);
+
+export const ALTERNATIVES_ATOM = createSessionAtom<
+  AlternativeCrossSectionFormValues[]
+>('alternatives', defaultProject.alternatives);
+
+export const ACTIVE_ALTERNATIVE_ID_ATOM = createSessionAtom<string | null>(
+  'activeAlternativeId',
+  null,
+);
+
+export const FURTHEST_STEP_INDEX_ATOM = createSessionAtom(
+  'furthestStepIndex',
+  0,
+);

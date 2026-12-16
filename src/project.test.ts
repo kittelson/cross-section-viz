@@ -7,7 +7,13 @@ import {
   PROJECT_DETAILS_ATOM,
 } from '@/atoms';
 import { createAlternativeCrossSection } from '@/alternativeCrossSection';
-import { PROJECT_SCHEMA, type Project } from '@/project';
+import {
+  buildProject,
+  createDefaultProject,
+  hasProjectData,
+  PROJECT_SCHEMA,
+  type Project,
+} from '@/project';
 
 function getProject(store: ReturnType<typeof createStore>): Project {
   return {
@@ -44,5 +50,37 @@ describe('PROJECT_SCHEMA', () => {
       postedSpeedLimitMph: 1,
     };
     expect(PROJECT_SCHEMA.safeParse(project).success).toBe(false);
+  });
+});
+
+describe('hasProjectData', () => {
+  it('is false for the default project, whatever its ids', () => {
+    expect(hasProjectData(createDefaultProject())).toBe(false);
+  });
+
+  it('is true once any value differs', () => {
+    const project = createDefaultProject();
+    expect(
+      hasProjectData(
+        buildProject({
+          ...project,
+          existing: {
+            ...project.existing,
+            street: { ...project.existing.street, width: 60 },
+          },
+        }),
+      ),
+    ).toBe(true);
+  });
+
+  it('is true once an alternative exists', () => {
+    const project = createDefaultProject();
+    const alternative = createAlternativeCrossSection(
+      'Alternative 1',
+      project.existing.street,
+    );
+    expect(hasProjectData({ ...project, alternatives: [alternative] })).toBe(
+      true,
+    );
   });
 });
