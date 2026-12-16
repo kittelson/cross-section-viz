@@ -66,8 +66,9 @@ export function StreetEditor({
   const ready = loaded && attached
   const [streetLoaded, setStreetLoaded] = useState(false)
 
-  const syncedId = useRef<string | null>(null)
-  const syncedStreet = useRef<Street | null>(null)
+  // The id and street the editor holds: last loaded into or saved from it.
+  const editorId = useRef<string | null>(null)
+  const editorStreet = useRef<Street | null>(null)
   const onChangeRef = useRef(onChange)
   const queue = useRef<Promise<void>>(Promise.resolve())
 
@@ -79,10 +80,11 @@ export function StreetEditor({
     void loadOnce()
   }, [])
 
+  // Sends edits, undo and redo back in feet while mounted.
   useEffect(() => {
     setStreetChangeListener((changed) => {
       const next = convertFromStreetmix(changed)
-      syncedStreet.current = next
+      editorStreet.current = next
       onChangeRef.current(next)
     })
     return () => setStreetChangeListener(null)
@@ -93,36 +95,42 @@ export function StreetEditor({
   useEffect(() => {
     if (!ready) {
       setStreetLoaded(false)
-      syncedId.current = null
-      syncedStreet.current = null
+      editorId.current = null
+      editorStreet.current = null
       return
     }
 
-    const synced = syncedStreet.current
     const kind =
-      syncedId.current === id && synced
-        ? getStreetUpdateKind(street, synced)
+      editorId.current === id && editorStreet.current
+        ? getStreetUpdateKind(street, editorStreet.current)
         : 'reload'
     if (kind === 'echo') return
 
-    syncedId.current = id
-    syncedStreet.current = street
+    editorId.current = id
+    editorStreet.current = street
     const incoming = convertToStreetmix(street)
 
     queue.current = queue.current.then(async () => {
+      // Recording off: this change isn't an edit or an undo step.
       setIgnoreStreetChanges(true)
       try {
         if (kind === 'width') {
+          // Sets the street's width and rechecks which segments fit.
           await store.dispatch(updateStreetWidthAction(incoming.width!))
         } else {
+          // Replaces the street, then recalculates segment widths and fit.
           await store.dispatch(updateStreetDataAction(incoming))
           await store.dispatch(segmentsChanged())
         }
+        // Makes this street the baseline the next edit is compared against.
         setLastStreet()
       } finally {
+        // Recording back on, even if a dispatch throws.
         setIgnoreStreetChanges(false)
       }
+      // A new street makes old undo steps point at the wrong segments.
       if (kind === 'reload') store.dispatch(resetUndoStack())
+      // Shows the editor once the first street is in.
       setStreetLoaded(true)
     })
   }, [ready, id, street])
