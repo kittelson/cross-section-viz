@@ -56,6 +56,17 @@ supersedes the old one, and update the rules here.
   Streetmix's meters only through `convertToStreetmix` / `convertFromStreetmix`
   (`src/streetmixAdapter.ts`).
   ([0002](docs/decisions/0002-store-streets-in-feet.md))
+- The atom holds the street; Streetmix's Redux store only displays it. Load
+  a street into the editor with change recording off, and read edits, undo and
+  redo through `setStreetChangeListener`. Loading a different cross section
+  clears the undo history.
+- An alternative's `street.width` is always `baseRightOfWayFt +
+additionalRightOfWayFt`; the base mirrors the existing right-of-way. Valid
+  widths are Streetmix's 10–400 ft.
+- Two vendored Streetmix files carry app changes: `streets/data_model.ts`
+  (`setStreetChangeListener`) and `trimStreetData` (`additionalRightOfWayFt`).
+  Keep them when updating Streetmix.
+  ([0006](docs/decisions/0006-street-editor-sync.md))
 
 ## Street editor
 
@@ -64,3 +75,15 @@ supersedes the old one, and update the rules here.
   and screen reader users get a separate form that edits the same cross
   section.
   ([0005](docs/decisions/0005-keep-streetmix-ui-separate-accessible-form.md))
+
+## Project state
+
+- Atoms hold committed field values: a field writes to its atom on blur, Enter
+  or change, only if it is valid on its own. Continue checks that the page is
+  complete. There is no page-level save.
+- `PROJECT_SCHEMA` is the saved project, for session storage and import/export.
+  It allows an unfinished project.
+- Atoms are stored in `sessionStorage` with `atomWithStorage`
+  (`getOnInit: true`). There is no project file version until the first
+  deploy.
+  ([0006](docs/decisions/0006-street-editor-sync.md))
