@@ -1,6 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { Controller, useForm, type Resolver } from 'react-hook-form';
+import {
+  Controller,
+  useForm,
+  type FieldPath,
+  type Resolver,
+} from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import {
   createAlternativeCrossSection,
@@ -20,6 +25,7 @@ import { NumberField } from '@/components/ui/number-field';
 import { SelectField } from '@/components/ui/select-field';
 import { TextField } from '@/components/ui/text-field';
 import { YesNoField } from '@/components/ui/yes-no-field';
+import { commitField, setValueAtPath } from '@/commitField';
 import { PATHS } from '@/paths';
 import {
   DEFAULT_PROJECT_DETAILS,
@@ -46,22 +52,26 @@ export function ProjectDetailsPage() {
     defaultValues: projectDetails,
   });
 
-  function saveProjectDetails(values: ProjectDetailsFormValues) {
-    setProjectDetails(values);
+  function saveField(name: FieldPath<ProjectDetailsFormValues>) {
+    void commitField(form, name, (value) =>
+      setProjectDetails((current) => setValueAtPath(current, name, value)),
+    );
+  }
+
+  function continueToMinSafeDimension(values: ProjectDetailsFormValues) {
     addFirstAlternative(values);
     navigate(PATHS.minSafeDimension);
   }
 
   // Alternative 1 copies the existing street and takes its goal speed and ADT
-  // from project details, so it is added once both are saved.
+  // from project details, so it is added on Continue.
   function addFirstAlternative(values: ProjectDetailsFormValues) {
-    const { width } = existingStreet;
-    if (alternatives.length > 0 || width == null) {
+    if (alternatives.length > 0) {
       return;
     }
     const first = createAlternativeCrossSection(
       getNextAlternativeName(alternatives),
-      { ...existingStreet, width },
+      existingStreet,
       values,
     );
     setAlternatives([first]);
@@ -77,7 +87,7 @@ export function ProjectDetailsPage() {
 
       <form
         className="mt-8"
-        onSubmit={form.handleSubmit(saveProjectDetails)}
+        onSubmit={form.handleSubmit(continueToMinSafeDimension)}
         noValidate
       >
         <FieldGroup className="gap-10">
@@ -96,6 +106,7 @@ export function ProjectDetailsPage() {
                     invalid={fieldState.invalid}
                     error={fieldState.error}
                     onChange={field.onChange}
+                    onCommit={() => saveField('community')}
                   />
                 )}
               />
@@ -111,6 +122,7 @@ export function ProjectDetailsPage() {
                     invalid={fieldState.invalid}
                     error={fieldState.error}
                     onChange={field.onChange}
+                    onCommit={() => saveField('roadwayName')}
                   />
                 )}
               />
@@ -126,6 +138,7 @@ export function ProjectDetailsPage() {
                     invalid={fieldState.invalid}
                     error={fieldState.error}
                     onChange={field.onChange}
+                    onCommit={() => saveField('projectExtents')}
                   />
                 )}
               />
@@ -144,6 +157,7 @@ export function ProjectDetailsPage() {
                     invalid={fieldState.invalid}
                     error={fieldState.error}
                     onChange={field.onChange}
+                    onCommit={() => saveField('corridorLengthMiles')}
                   />
                 )}
               />
@@ -164,7 +178,10 @@ export function ProjectDetailsPage() {
                     value={field.value}
                     invalid={fieldState.invalid}
                     error={fieldState.error}
-                    onChange={field.onChange}
+                    onChange={(value) => {
+                      field.onChange(value);
+                      saveField('canMoveCurbLines');
+                    }}
                   />
                 )}
               />
@@ -179,7 +196,10 @@ export function ProjectDetailsPage() {
                     value={field.value}
                     invalid={fieldState.invalid}
                     error={fieldState.error}
-                    onChange={field.onChange}
+                    onChange={(value) => {
+                      field.onChange(value);
+                      saveField('isFreightCorridor');
+                    }}
                   />
                 )}
               />
@@ -194,7 +214,10 @@ export function ProjectDetailsPage() {
                     value={field.value}
                     invalid={fieldState.invalid}
                     error={fieldState.error}
-                    onChange={field.onChange}
+                    onChange={(value) => {
+                      field.onChange(value);
+                      saveField('isBusCorridor');
+                    }}
                   />
                 )}
               />
@@ -213,7 +236,10 @@ export function ProjectDetailsPage() {
                     invalid={fieldState.invalid}
                     error={fieldState.error}
                     options={LAND_USE_CONTEXT_OPTIONS}
-                    onValueChange={field.onChange}
+                    onValueChange={(value) => {
+                      field.onChange(value);
+                      saveField('existingLandUseContext');
+                    }}
                   />
                 )}
               />
@@ -230,7 +256,10 @@ export function ProjectDetailsPage() {
                     invalid={fieldState.invalid}
                     error={fieldState.error}
                     options={ROADWAY_FUNCTION_OPTIONS}
-                    onValueChange={field.onChange}
+                    onValueChange={(value) => {
+                      field.onChange(value);
+                      saveField('roadwayFunction');
+                    }}
                   />
                 )}
               />
@@ -247,7 +276,10 @@ export function ProjectDetailsPage() {
                     invalid={fieldState.invalid}
                     error={fieldState.error}
                     options={LAND_USE_CONTEXT_OPTIONS}
-                    onValueChange={field.onChange}
+                    onValueChange={(value) => {
+                      field.onChange(value);
+                      saveField('plannedLandUseContext');
+                    }}
                   />
                 )}
               />
@@ -263,7 +295,10 @@ export function ProjectDetailsPage() {
                     invalid={fieldState.invalid}
                     error={fieldState.error}
                     options={INTERSECTION_TYPE_OPTIONS}
-                    onValueChange={field.onChange}
+                    onValueChange={(value) => {
+                      field.onChange(value);
+                      saveField('downstreamIntersectionType');
+                    }}
                   />
                 )}
               />
@@ -287,6 +322,7 @@ export function ProjectDetailsPage() {
                       invalid={fieldState.invalid}
                       error={fieldState.error}
                       onChange={field.onChange}
+                      onCommit={() => saveField('postedSpeedLimitMph')}
                     />
                   )}
                 />
@@ -304,6 +340,7 @@ export function ProjectDetailsPage() {
                       invalid={fieldState.invalid}
                       error={fieldState.error}
                       onChange={field.onChange}
+                      onCommit={() => saveField('percentileSpeed85Mph')}
                     />
                   )}
                 />
@@ -320,6 +357,7 @@ export function ProjectDetailsPage() {
                       invalid={fieldState.invalid}
                       error={fieldState.error}
                       onChange={field.onChange}
+                      onCommit={() => saveField('averageDailyTraffic')}
                     />
                   )}
                 />
@@ -352,7 +390,10 @@ export function ProjectDetailsPage() {
                         invalid={fieldState.invalid}
                         error={fieldState.error}
                         className="rounded-lg border p-2 hover:bg-muted/50"
-                        onChange={field.onChange}
+                        onChange={(value) => {
+                          field.onChange(value);
+                          saveField(`goals.${goal.name}`);
+                        }}
                       />
                     )}
                   />

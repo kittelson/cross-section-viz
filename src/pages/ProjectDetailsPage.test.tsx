@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createStore, Provider } from 'jotai';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
@@ -29,7 +29,7 @@ function createFilledStore() {
   return store;
 }
 
-async function submitProjectDetails(store: ReturnType<typeof createStore>) {
+function renderProjectDetails(store: ReturnType<typeof createStore>) {
   const router = createMemoryRouter(ROUTES, {
     basename: BASENAME,
     initialEntries: [PATHS.projectDetails],
@@ -41,6 +41,11 @@ async function submitProjectDetails(store: ReturnType<typeof createStore>) {
       </TooltipProvider>
     </Provider>,
   );
+  return router;
+}
+
+async function submitProjectDetails(store: ReturnType<typeof createStore>) {
+  renderProjectDetails(store);
   await userEvent
     .setup()
     .click(screen.getByRole('button', { name: 'Continue' }));
@@ -79,5 +84,48 @@ describe('ProjectDetailsPage', () => {
     await submitProjectDetails(store);
 
     expect(store.get(ALTERNATIVES_ATOM)).toBe(existing);
+  });
+
+  it('commits a valid field to the atom on blur', async () => {
+    const store = createStore();
+    renderProjectDetails(store);
+    const user = userEvent.setup();
+
+    await user.type(screen.getByLabelText('Community'), 'Springfield');
+    expect(store.get(PROJECT_DETAILS_ATOM).community).toBe('');
+    await user.tab();
+
+    await waitFor(() =>
+      expect(store.get(PROJECT_DETAILS_ATOM).community).toBe('Springfield'),
+    );
+  });
+
+  it('keeps an invalid value out of the atom and shows the error', async () => {
+    const store = createStore();
+    renderProjectDetails(store);
+    const user = userEvent.setup();
+    const speed = screen.getByLabelText('What is the posted speed limit?');
+
+    await user.clear(speed);
+    await user.type(speed, '1');
+    await user.tab();
+
+    expect(await screen.findByText(/at least 5 mph/)).toBeInTheDocument();
+    expect(store.get(PROJECT_DETAILS_ATOM).postedSpeedLimitMph).toBe(25);
+  });
+
+  it('does not continue while the page is incomplete', async () => {
+    const store = createStore();
+    const router = renderProjectDetails(store);
+
+    await userEvent
+      .setup()
+      .click(screen.getByRole('button', { name: 'Continue' }));
+
+    expect(
+      await screen.findByText('Select the existing land use context.'),
+    ).toBeInTheDocument();
+    expect(router.state.location.pathname).toContain(PATHS.projectDetails);
+    expect(store.get(ALTERNATIVES_ATOM)).toHaveLength(0);
   });
 });

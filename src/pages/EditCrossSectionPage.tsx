@@ -1,7 +1,8 @@
 import { useAtom, useAtomValue } from 'jotai';
 import { Plus } from 'lucide-react';
-import { useCallback } from 'react';
+import { useCallback, useState, type MouseEvent } from 'react';
 import {
+  ALTERNATIVE_CROSS_SECTION_SCHEMA,
   createAlternativeCrossSection,
   getNextAlternativeName,
   type AlternativeCrossSectionFormValues,
@@ -41,25 +42,38 @@ export function EditCrossSectionPage() {
     (idea) => idea.value === selectedOption,
   );
 
-  const updateAlternative = useCallback(
-    (next: AlternativeCrossSectionFormValues) => {
-      setAlternatives((current) =>
-        current.map((alternative) =>
-          alternative.id === next.id ? next : alternative,
-        ),
-      );
-    },
-    [setAlternatives],
-  );
+  const [validateRequest, setValidateRequest] = useState({ id: '', count: 0 });
+
+  function saveAlternative(
+    id: string,
+    changes: Partial<AlternativeCrossSectionFormValues>,
+  ) {
+    setAlternatives((current) =>
+      current.map((alternative) =>
+        alternative.id === id ? { ...alternative, ...changes } : alternative,
+      ),
+    );
+  }
+
+  function continueToOutput(event: MouseEvent) {
+    const invalid = alternatives.find(
+      (alternative) =>
+        !ALTERNATIVE_CROSS_SECTION_SCHEMA.safeParse(alternative).success,
+    );
+    if (invalid) {
+      event.preventDefault();
+      setActiveAlternativeId(invalid.id);
+      setValidateRequest((current) => ({
+        id: invalid.id,
+        count: current.count + 1,
+      }));
+    }
+  }
 
   function addAlternative() {
-    const { width } = existingStreet;
-    if (width == null) {
-      return;
-    }
     const next = createAlternativeCrossSection(
       getNextAlternativeName(alternatives),
-      { ...existingStreet, width },
+      existingStreet,
       projectDetails,
     );
     setAlternatives((current) => [...current, next]);
@@ -136,7 +150,12 @@ export function EditCrossSectionPage() {
           >
             <AlternativeCrossSectionForm
               value={alternative}
-              onChange={updateAlternative}
+              validateCount={
+                validateRequest.id === alternative.id
+                  ? validateRequest.count
+                  : 0
+              }
+              onCommit={(changes) => saveAlternative(alternative.id, changes)}
               onDelete={() => deleteAlternative(alternative.id)}
             />
           </TabsContent>
@@ -146,6 +165,7 @@ export function EditCrossSectionPage() {
       <BottomNavButtons
         backTo={PATHS.minSafeDimension}
         continueTo={PATHS.output}
+        onContinueClick={continueToOutput}
       />
     </div>
   );

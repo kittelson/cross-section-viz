@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAtom } from 'jotai';
+import { commitField } from '@/commitField';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { StreetEditor } from '@/components/StreetEditor';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
@@ -26,9 +27,25 @@ export function ExistingCrossSectionPage() {
     defaultValues: existing,
   });
 
-  function saveExistingCrossSection(values: ExistingCrossSectionFormValues) {
-    setExisting(values);
+  function continueToProjectDetails() {
     navigate(PATHS.projectDetails);
+  }
+
+  function saveRightOfWay() {
+    void commitField(form, 'street.width', (width) => {
+      if (width != null) {
+        setExisting((current) => ({
+          ...current,
+          street: { ...current.street, width },
+        }));
+      }
+    });
+  }
+
+  function saveLocation() {
+    void commitField(form, 'location', (location) =>
+      setExisting((current) => ({ ...current, location })),
+    );
   }
 
   return (
@@ -45,7 +62,7 @@ export function ExistingCrossSectionPage() {
       <form
         id={FORM_ID}
         className="mt-6"
-        onSubmit={form.handleSubmit(saveExistingCrossSection)}
+        onSubmit={form.handleSubmit(continueToProjectDetails)}
         noValidate
       >
         <div className="max-w-40">
@@ -63,14 +80,9 @@ export function ExistingCrossSectionPage() {
                 value={field.value}
                 invalid={fieldState.invalid}
                 error={fieldState.error}
-                onChange={(nextValue) => {
-                  field.onChange(nextValue);
-                  setExisting((current) => ({
-                    ...current,
-                    street: { ...current.street, width: nextValue },
-                  }));
-                }}
+                onChange={field.onChange}
                 onBlur={field.onBlur}
+                onCommit={saveRightOfWay}
               />
             )}
           />
@@ -85,10 +97,7 @@ export function ExistingCrossSectionPage() {
             value={field.value}
             onChange={(nextLocation) => {
               field.onChange(nextLocation);
-              setExisting((current) => ({
-                ...current,
-                location: nextLocation,
-              }));
+              saveLocation();
             }}
             invalid={fieldState.invalid}
             error={fieldState.error}

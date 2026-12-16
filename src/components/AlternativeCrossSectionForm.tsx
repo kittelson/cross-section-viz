@@ -8,6 +8,7 @@ import {
   ALTERNATIVE_CROSS_SECTION_SCHEMA,
   type AlternativeCrossSectionFormValues,
 } from '@/alternativeCrossSection';
+import { commitField } from '@/commitField';
 import { Button } from '@/components/ui/button';
 import { NumberField } from '@/components/ui/number-field';
 import {
@@ -24,11 +25,13 @@ import { StreetEditor } from './StreetEditor';
 
 export function AlternativeCrossSectionForm({
   value,
-  onChange,
+  validateCount = 0,
+  onCommit,
   onDelete,
 }: {
   value: AlternativeCrossSectionFormValues;
-  onChange: (value: AlternativeCrossSectionFormValues) => void;
+  validateCount?: number;
+  onCommit: (changes: Partial<AlternativeCrossSectionFormValues>) => void;
   onDelete: () => void;
 }) {
   const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
@@ -38,14 +41,23 @@ export function AlternativeCrossSectionForm({
     defaultValues: value,
   });
 
-  useEffect(
-    () =>
-      form.subscribe({
-        formState: { values: true },
-        callback: ({ values }) => onChange(values),
-      }),
-    [form, onChange],
-  );
+  useEffect(() => {
+    if (validateCount > 0) {
+      void form.trigger();
+    }
+  }, [form, validateCount]);
+
+  function saveField(
+    name:
+      | 'alternativeName'
+      | 'hasParallelBikeFacility'
+      | 'targetSpeedMph'
+      | 'averageDailyTraffic',
+  ) {
+    void commitField(form, name, (fieldValue) =>
+      onCommit({ [name]: fieldValue }),
+    );
+  }
 
   const currentSpeedMph =
     projectDetails.percentileSpeed85Mph ?? projectDetails.postedSpeedLimitMph;
@@ -69,6 +81,7 @@ export function AlternativeCrossSectionForm({
                   invalid={fieldState.invalid}
                   error={fieldState.error}
                   onChange={field.onChange}
+                  onCommit={() => saveField('alternativeName')}
                 />
               )}
             />
@@ -84,7 +97,10 @@ export function AlternativeCrossSectionForm({
                   value={field.value}
                   invalid={fieldState.invalid}
                   error={fieldState.error}
-                  onChange={field.onChange}
+                  onChange={(nextValue) => {
+                    field.onChange(nextValue);
+                    saveField('hasParallelBikeFacility');
+                  }}
                 />
               )}
             />
@@ -127,6 +143,7 @@ export function AlternativeCrossSectionForm({
                           error={fieldState.error}
                           onChange={field.onChange}
                           onBlur={field.onBlur}
+                          onCommit={() => saveField('targetSpeedMph')}
                         />
                       )}
                     />
@@ -154,6 +171,7 @@ export function AlternativeCrossSectionForm({
                           error={fieldState.error}
                           onChange={field.onChange}
                           onBlur={field.onBlur}
+                          onCommit={() => saveField('averageDailyTraffic')}
                         />
                       )}
                     />

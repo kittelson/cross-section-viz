@@ -5,7 +5,7 @@ import { createDefaultStreet } from '@/defaultStreet';
 import { DEV_PREFILL, isDevPrefillEnabled } from '@/devPrefill';
 import {
   createExistingCrossSection,
-  type ExistingCrossSectionFormValues,
+  type ExistingCrossSection,
 } from '@/existingCrossSection';
 import {
   DEFAULT_MIN_SAFE_DIMENSION,
@@ -29,12 +29,10 @@ export type CrossSectionLocation = {
   lng: number;
 } | null;
 
-export const EXISTING_CROSS_SECTION_ATOM = atom<ExistingCrossSectionFormValues>(
-  {
-    ...createExistingCrossSection(createDefaultStreet()),
-    location: prefill ? { ...DEV_PREFILL.crossSectionLocation } : null,
-  },
-);
+export const EXISTING_CROSS_SECTION_ATOM = atom<ExistingCrossSection>({
+  ...createExistingCrossSection(createDefaultStreet()),
+  location: prefill ? { ...DEV_PREFILL.crossSectionLocation } : null,
+});
 
 export const MIN_SAFE_DIMENSION_ATOM = atom<MinSafeDimensionState>({
   ...DEFAULT_MIN_SAFE_DIMENSION,
