@@ -17,6 +17,8 @@ export function NumberField({
   onChange,
   onBlur,
   onCommit,
+  parse,
+  committedValue,
   min = 0,
   max,
   step,
@@ -35,6 +37,8 @@ export function NumberField({
   onChange: (value: number | null) => void;
   onBlur?: () => void;
   onCommit?: () => void;
+  parse?: (text: string) => number;
+  committedValue?: number | null;
   min?: number;
   max?: number;
   step?: number | string;
@@ -46,14 +50,18 @@ export function NumberField({
 }) {
   const [draft, setDraft] = useState(() => toDraft(value));
 
+  function readDraft(text: string) {
+    return parse ? parse(text) : Number(text);
+  }
+
   useEffect(() => {
     setDraft((current) => {
       if (value == null || Number.isNaN(value)) {
-        return current !== '' && Number.isFinite(Number(current))
+        return current !== '' && Number.isFinite(readDraft(current))
           ? ''
           : current;
       }
-      return Number(current) !== value ? String(value) : current;
+      return readDraft(current) !== value ? String(value) : current;
     });
   }, [value]);
 
@@ -64,7 +72,7 @@ export function NumberField({
       ) : null}
       <Input
         id={name}
-        type="number"
+        type={parse ? 'text' : 'number'}
         inputMode={inputMode}
         min={min}
         max={max}
@@ -81,7 +89,7 @@ export function NumberField({
             onChange(null);
             return;
           }
-          const parsed = Number(nextDraft);
+          const parsed = readDraft(nextDraft);
           if (Number.isFinite(parsed)) {
             onChange(parsed);
           }
@@ -94,6 +102,11 @@ export function NumberField({
           if (event.key === 'Enter' && onCommit) {
             event.preventDefault();
             onCommit();
+          }
+          if (event.key === 'Escape' && committedValue !== undefined) {
+            event.preventDefault();
+            setDraft(toDraft(committedValue));
+            onChange(committedValue);
           }
         }}
         aria-invalid={invalid}

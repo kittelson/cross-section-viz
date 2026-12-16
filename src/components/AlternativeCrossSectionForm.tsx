@@ -21,6 +21,12 @@ import {
 } from '@/components/ui/table';
 import { TextField } from '@/components/ui/text-field';
 import { YesNoField } from '@/components/ui/yes-no-field';
+import {
+  getAlternativeWidthFt,
+  isRightOfWayInRange,
+  normalizeRightOfWayFt,
+  parseWidthFt,
+} from '@/rightOfWay';
 import { StreetEditor } from './StreetEditor';
 
 export function AlternativeCrossSectionForm({
@@ -56,6 +62,40 @@ export function AlternativeCrossSectionForm({
   ) {
     void commitField(form, name, (fieldValue) =>
       onCommit({ [name]: fieldValue }),
+    );
+  }
+
+  function parseSignedWidthFt(text: string) {
+    const widthFt = parseWidthFt(text);
+    return text.trim().startsWith('-') ? -widthFt : widthFt;
+  }
+
+  function saveAdditionalRightOfWay() {
+    const { baseRightOfWayFt } = value;
+    let additionalFt = form.getValues('additionalRightOfWayFt') ?? 0;
+    const totalFt = getAlternativeWidthFt(baseRightOfWayFt, additionalFt);
+    if (isRightOfWayInRange(totalFt)) {
+      additionalFt = getAlternativeWidthFt(
+        normalizeRightOfWayFt(totalFt) - baseRightOfWayFt,
+        0,
+      );
+    }
+    form.setValue('additionalRightOfWayFt', additionalFt);
+    form.setValue(
+      'street.width',
+      getAlternativeWidthFt(baseRightOfWayFt, additionalFt),
+    );
+    void commitField(form, 'additionalRightOfWayFt', (additionalRightOfWayFt) =>
+      onCommit({
+        additionalRightOfWayFt,
+        street: {
+          ...value.street,
+          width: getAlternativeWidthFt(
+            baseRightOfWayFt,
+            additionalRightOfWayFt,
+          ),
+        },
+      }),
     );
   }
 
@@ -175,6 +215,46 @@ export function AlternativeCrossSectionForm({
                         />
                       )}
                     />
+                  </TableCell>
+                </TableRow>
+                <TableRow className="hover:bg-transparent">
+                  <TableCell className="whitespace-normal">
+                    Additional right-of-way
+                  </TableCell>
+                  <TableCell className="bg-muted/40 text-center align-middle">
+                    <span className="font-medium">
+                      {value.baseRightOfWayFt} ft
+                    </span>
+                    <span className="block text-xs text-muted-foreground">
+                      Existing
+                    </span>
+                  </TableCell>
+                  <TableCell className="bg-muted/20 align-middle">
+                    <Controller
+                      name="additionalRightOfWayFt"
+                      control={form.control}
+                      render={({ field, fieldState }) => (
+                        <NumberField
+                          name={field.name}
+                          aria-label="Additional right-of-way"
+                          endAdornment="ft"
+                          inputMode="decimal"
+                          parse={parseSignedWidthFt}
+                          committedValue={value.additionalRightOfWayFt}
+                          value={field.value}
+                          invalid={fieldState.invalid}
+                          error={fieldState.error}
+                          onChange={field.onChange}
+                          onBlur={field.onBlur}
+                          onCommit={saveAdditionalRightOfWay}
+                        />
+                      )}
+                    />
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                      {value.baseRightOfWayFt} ft +{' '}
+                      {value.additionalRightOfWayFt} ft = {value.street.width}{' '}
+                      ft total
+                    </span>
                   </TableCell>
                 </TableRow>
               </TableBody>
