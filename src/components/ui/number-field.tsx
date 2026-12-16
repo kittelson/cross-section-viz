@@ -16,6 +16,7 @@ export function NumberField({
   error,
   onChange,
   onBlur,
+  onCommit,
   min = 0,
   max,
   step,
@@ -33,6 +34,7 @@ export function NumberField({
   error?: { message?: string };
   onChange: (value: number | null) => void;
   onBlur?: () => void;
+  onCommit?: () => void;
   min?: number;
   max?: number;
   step?: number | string;
@@ -84,7 +86,16 @@ export function NumberField({
             onChange(parsed);
           }
         }}
-        onBlur={onBlur}
+        onBlur={() => {
+          onBlur?.();
+          onCommit?.();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && onCommit) {
+            event.preventDefault();
+            onCommit();
+          }
+        }}
         aria-invalid={invalid}
         aria-label={ariaLabel}
       />

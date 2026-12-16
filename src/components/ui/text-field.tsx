@@ -10,6 +10,7 @@ export function TextField({
   invalid = false,
   error,
   onChange,
+  onCommit,
   placeholder,
 }: {
   name: string;
@@ -19,6 +20,7 @@ export function TextField({
   invalid?: boolean;
   error?: { message?: string };
   onChange: (value: string) => void;
+  onCommit?: () => void;
   placeholder?: string;
 }) {
   return (
@@ -31,6 +33,13 @@ export function TextField({
         value={value}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
+        onBlur={onCommit}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && onCommit) {
+            event.preventDefault();
+            onCommit();
+          }
+        }}
         aria-invalid={invalid}
       />
       {invalid && <FieldError errors={[error]} />}

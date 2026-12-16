@@ -10,6 +10,7 @@ import {
 import {
   buildCapacityScenarios,
   CAPACITY_FORM_SCHEMA,
+  CAPACITY_SCENARIO_SCHEMA,
   getCapacityResults,
   type CapacityFormValues,
   type CapacityScenario,
@@ -228,7 +229,14 @@ export function CapacityForm() {
       return;
     }
 
-    setScenarios(form.getValues('scenarios'));
+    setScenarios((current) =>
+      form.getValues('scenarios').flatMap((scenario) => {
+        if (CAPACITY_SCENARIO_SCHEMA.safeParse(scenario).success) {
+          return [scenario];
+        }
+        return current.filter((saved) => saved.id === scenario.id);
+      }),
+    );
   }, [form, formScenarios, setScenarios]);
 
   const carouselItems = formScenarios ?? scenarios;

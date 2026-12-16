@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 
@@ -10,12 +11,14 @@ export function BottomNavButtons({
   continueTo,
   continueSubmit = false,
   continueDisabled = false,
+  onContinueClick,
   formId,
 }: {
   backTo?: string;
   continueTo?: string;
   continueSubmit?: boolean;
   continueDisabled?: boolean;
+  onContinueClick?: (event: MouseEvent) => void;
   formId?: string;
 }) {
   return (
@@ -34,7 +37,15 @@ export function BottomNavButtons({
           </Button>
         ) : (
           <Button asChild>
-            <Link to={continueTo} onClick={scrollToTop}>
+            <Link
+              to={continueTo}
+              onClick={(event) => {
+                onContinueClick?.(event);
+                if (!event.defaultPrevented) {
+                  scrollToTop();
+                }
+              }}
+            >
               Continue
             </Link>
           </Button>
