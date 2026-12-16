@@ -6,6 +6,7 @@ import store, { type RootState } from '../store'
 import { updateStreetDataAction } from '../store/actions/street.js'
 import { createNewUndo } from '../store/slices/history.js'
 import {
+  notifyStreetChangeListener,
   setIgnoreStreetChanges,
   setUpdateTimeToNow,
   updateEverything,
@@ -85,6 +86,8 @@ export async function finishUndoOrRedo(
   } finally {
     setIgnoreStreetChanges(false)
   }
+
+  notifyStreetChangeListener()
 }
 
 export function createNewUndoIfNecessary(
