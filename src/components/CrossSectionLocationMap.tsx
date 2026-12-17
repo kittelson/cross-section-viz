@@ -91,7 +91,7 @@ export function CrossSectionLocationMap({
   const [statusMessage, setStatusMessage] = useState(
     value
       ? `Selected location at latitude ${formatCoordinate(value.lat)}, longitude ${formatCoordinate(value.lng)}.`
-      : 'No cross section location selected yet.',
+      : 'No cross-section location selected yet.',
   );
   const [isSearching, setIsSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
@@ -173,10 +173,10 @@ export function CrossSectionLocationMap({
     <Field className="mt-8 max-w-3xl gap-4" data-invalid={invalid}>
       <div>
         <h2 className="text-lg font-semibold tracking-tight">
-          Cross section location
+          Cross-section location
         </h2>
         <p className="mt-1 text-muted-foreground">
-          Click the map to mark where this cross section is located. You can
+          Click the map to mark where this cross-section is located. You can
           also search for an address or place name, then choose a result.
         </p>
       </div>
@@ -268,7 +268,7 @@ export function CrossSectionLocationMap({
             aria-label="Clear selected location"
             onClick={() => {
               onChange(null);
-              setStatusMessage('No cross section location selected yet.');
+              setStatusMessage('No cross-section location selected yet.');
             }}
             title="Clear selected location"
           >

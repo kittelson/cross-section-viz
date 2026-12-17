@@ -52,7 +52,7 @@ supersedes the old one, and update the rules here.
 
 ## Streets
 
-- A cross section's `street` stores lengths in feet. Convert to and from
+- A cross-section's `street` stores lengths in feet. Convert to and from
   Streetmix's meters only through `convertToStreetmix` / `convertFromStreetmix`
   (`src/streetmixAdapter.ts`).
   ([0002](docs/decisions/0002-store-streets-in-feet.md))

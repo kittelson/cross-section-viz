@@ -1,4 +1,4 @@
-# 0006. Keep cross sections in jotai, sync the street editor to them, and store the project in session storage
+# 0006. Keep cross-sections in jotai, sync the street editor to them, and store the project in session storage
 
 - **Status:** Accepted
 - **Date:** 2026-12-15
@@ -16,7 +16,7 @@ connects the two:
 - Only one editor can be mounted at a time, because the store and editor root
   are global. Output shows PNG placeholders instead of streets.
 - Streetmix's undo history is one global list of changes, so after switching
-  cross sections, undo applies one cross section's change to another.
+  cross-sections, undo applies one cross-section's change to another.
 - Undo and redo restore the street with change recording switched off
   (`finishUndoOrRedo`), so Streetmix's `stmx:save_street` event does not fire
   for them.
@@ -43,7 +43,7 @@ connects the two:
   `onChange` receives `convertFromStreetmix(street)`, including the width.
 - Undo history is cleared with `resetUndoStack` every time a street is loaded
   into the editor (on mount and when `id` changes), so undo only reaches the
-  cross section on screen. History lasts while that cross section stays open.
+  cross-section on screen. History lasts while that cross-section stays open.
 - The street's width (the right-of-way) is not in undo history; segment
   widths are. A change to the street's width from outside is applied with
   change recording off, followed by `setLastStreet`, and does not clear undo.
@@ -55,7 +55,7 @@ connects the two:
 
 ### Right-of-way and width
 
-- The existing cross section's `street.width` is the right-of-way, as in
+- The existing cross-section's `street.width` is the right-of-way, as in
   [0002](0002-store-streets-in-feet.md).
 - An alternative stores `baseRightOfWayFt`, `additionalRightOfWayFt` and
   `street.width`:
@@ -113,7 +113,7 @@ connects the two:
 - Import is offered only on Home. It replaces the open project; if it has
   data, the user confirms first. Import opens the first alternative, sets the
   furthest step to the first incomplete page and goes there. A page is
-  incomplete when its Continue would fail; Edit Cross Section also needs at
+  incomplete when its Continue would fail; Edit Cross-Section also needs at
   least one alternative.
 - An import that fails `JSON.parse` or `PROJECT_SCHEMA` changes nothing and
   lists every invalid field with its path and message.
@@ -129,7 +129,7 @@ connects the two:
 - Committing only valid field values removes the cause of lost edits and of
   `null` widths in atoms, so leaving a page needs no save step.
 - Clearing undo history whenever a street loads into the editor makes undo
-  apply only to the cross section on screen.
+  apply only to the cross-section on screen.
 
 ## Alternatives considered
 
@@ -161,12 +161,12 @@ longer has, and the Additional field would need a separate base and an
 Drafts put invalid values into storage, export and every reader of an atom.
 Saving on submit loses edits whenever the user leaves a page another way.
 
-### Keep undo history for each cross section `id`
+### Keep undo history for each cross-section `id`
 
 Save Streetmix's history under the outgoing `id` and restore the incoming one
 with `replaceUndoStack`. Kept in memory, history survives tab switches; in
 session storage, it also survives a refresh, but is written on every edit,
-holds up to 100 steps per cross section, and has to be deleted with its cross
+holds up to 100 steps per cross-section, and has to be deleted with its cross
 section and cleared on import. Clearing is enough for now, and either can be
 added later without changing the rest.
 
@@ -208,7 +208,7 @@ clash. Importing part of a file silently mixes projects.
   and check stored values when read.
 - Users need to compare alternatives built on different rights-of-way, or
   need an alternative to keep a right-of-way the site no longer has.
-- Users expect undo to reach back across a switch between cross sections or a
+- Users expect undo to reach back across a switch between cross-sections or a
   refresh.
 - Segments can be edited outside the editor while it is open (for example the
   accessible form from [0005](0005-keep-streetmix-ui-separate-accessible-form.md)).

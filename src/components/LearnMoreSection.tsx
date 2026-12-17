@@ -15,7 +15,7 @@ export function LearnMoreSection() {
           want to allocate this precious resource.
         </p>
         <p>
-          The MassDOT Cross Section Reallocation Tool lets you design multiple
+          The MassDOT Cross-Section Reallocation Tool lets you design multiple
           roadway alternatives and visualize their impacts on traffic,
           livability, equity, economic/environmental health, and more.
         </p>
@@ -26,7 +26,7 @@ export function LearnMoreSection() {
             target="_blank"
             rel="noreferrer"
           >
-            NCHRP 1036 - Roadway Cross Section Reallocation: A Guide
+            NCHRP 1036 - Roadway Cross-Section Reallocation: A Guide
           </BlueLink>
           .
         </p>
@@ -40,7 +40,7 @@ export function LearnMoreSection() {
           </p>
           <img
             src={flowchart1036}
-            alt="Flowchart of the NCHRP 1036 decision-making process with six steps and two paths. Step 1: Define your limits and set your goals. Step 2: Consider the context through a safety lens. Step 3 asks: Is there enough space to build a safe road? If no—work within your constraints to ensure safety—go to step 4, Overcome the physical barriers to safe road design, then continue to step 5. If yes—what do you want to achieve beyond safety?—go directly to step 5. Step 5: Develop design options, including the question: What happens when you change your cross section? Step 6: Evaluate and choose the cross section that serves your community’s vision and needs."
+            alt="Flowchart of the NCHRP 1036 decision-making process with six steps and two paths. Step 1: Define your limits and set your goals. Step 2: Consider the context through a safety lens. Step 3 asks: Is there enough space to build a safe road? If no—work within your constraints to ensure safety—go to step 4, Overcome the physical barriers to safe road design, then continue to step 5. If yes—what do you want to achieve beyond safety?—go directly to step 5. Step 5: Develop design options, including the question: What happens when you change your cross-section? Step 6: Evaluate and choose the cross-section that serves your community’s vision and needs."
             className="mt-6 w-full"
           />
         </div>

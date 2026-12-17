@@ -18,7 +18,7 @@ export function ComparisonTab() {
         </figcaption>
         <StreetImage
           street={existing.street}
-          label="Existing cross section"
+          label="Existing cross-section"
           scaleToWidthFt={widestFt}
           className="mt-3 w-full"
         />
@@ -30,7 +30,7 @@ export function ComparisonTab() {
           </figcaption>
           <StreetImage
             street={alternative.street}
-            label={`${alternative.alternativeName} cross section`}
+            label={`${alternative.alternativeName} cross-section`}
             scaleToWidthFt={widestFt}
             className="mt-3 w-full"
           />

@@ -27,11 +27,11 @@ export function MinSafeDimensionFits({
       />
       <img
         src={minSafeDimension}
-        alt="Minimum safe dimension cross section"
+        alt="Minimum safe dimension cross-section"
         className="mt-6 w-full max-w-5xl"
       />
       <p className="mt-4 text-muted-foreground">
-        Next, let's edit our cross section to fill in the remaining space and
+        Next, let's edit our cross-section to fill in the remaining space and
         achieve our project goals.
       </p>
     </div>

@@ -24,7 +24,7 @@ describe('App', () => {
     renderAt(PATHS.home);
     expect(
       screen.getByRole('heading', {
-        name: 'MassDOT Cross Section Reallocation Tool',
+        name: 'MassDOT Cross-Section Reallocation Tool',
       }),
     ).toBeTruthy();
   });
@@ -34,7 +34,7 @@ describe('App', () => {
 
     expect(screen.getByRole('link', { name: 'About' })).toBeTruthy();
     expect(
-      screen.queryByRole('link', { name: 'Existing Cross Section' }),
+      screen.queryByRole('link', { name: 'Existing Cross-Section' }),
     ).toBeNull();
     expect(screen.queryByRole('link', { name: 'Project Details' })).toBeNull();
   });
@@ -50,7 +50,7 @@ describe('App', () => {
 
     await user.click(screen.getByRole('link', { name: 'Home' }));
     expect(
-      await screen.findByRole('link', { name: 'Existing Cross Section' }),
+      await screen.findByRole('link', { name: 'Existing Cross-Section' }),
     ).toBeTruthy();
   });
 

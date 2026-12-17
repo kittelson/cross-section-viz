@@ -5,11 +5,11 @@
 
 ## Context
 
-Each cross section (the existing one and every alternative) is drawn in the
+Each cross-section (the existing one and every alternative) is drawn in the
 vendored Streetmix editor. Streetmix stores its street in meters, whatever
 units it displays, and its saved street carries server, account and display
 fields the app never reads. The rest of the app works in feet. Two drafts,
-`src/schema/index.ts` and `src/alternativeConfig.ts`, described cross sections
+`src/schema/index.ts` and `src/alternativeConfig.ts`, described cross-sections
 differently and neither matched Streetmix.
 
 ## Decision

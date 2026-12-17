@@ -65,7 +65,7 @@ describe('ExistingCrossSectionPage', () => {
       .click(await screen.findByRole('button', { name: 'Continue' }));
 
     expect(
-      await screen.findByText(/Select a cross section location/),
+      await screen.findByText(/Select a cross-section location/),
     ).toBeInTheDocument();
     expect(router.state.location.pathname).toContain(
       PATHS.existingCrossSection,

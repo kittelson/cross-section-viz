@@ -27,13 +27,13 @@ export function AboutPage() {
         </CardHeader>
         <CardContent className="space-y-4 text-base leading-relaxed text-muted-foreground">
           <p>
-            The MassDOT Cross Section Reallocation Tool is a web application
+            The MassDOT Cross-Section Reallocation Tool is a web application
             that walks through the steps of the{' '}
             <BlueLink href={NCHRP_1036_URL} target="_blank" rel="noreferrer">
-              NCHRP 1036 Roadway Cross Section Reallocation Guide
+              NCHRP 1036 Roadway Cross-Section Reallocation Guide
             </BlueLink>
             . The tool makes it easy to apply the NCHRP 1036 research to a given
-            cross section and see how changes to the roadway would affect
+            cross-section and see how changes to the roadway would affect
             livability, economic and environmental health, equity, and other
             concerns.
           </p>
@@ -88,7 +88,7 @@ export function AboutPage() {
                 MassDOT
               </BlueLink>{' '}
               in 2026. Contact the developer at{' '}
-              <BlueLink href="mailto:swdev@kittelson.com?subject=MassDOT Cross Section Reallocation Tool">
+              <BlueLink href="mailto:swdev@kittelson.com?subject=MassDOT Cross-Section Reallocation Tool">
                 swdev@kittelson.com
               </BlueLink>
               .

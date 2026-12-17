@@ -5,7 +5,7 @@ import { STREET_SCHEMA, type Street } from '@/schema/street';
 
 const LOCATION_SCHEMA = z.object({ lat: z.number(), lng: z.number() });
 
-// The existing cross section as saved: the location may not be chosen yet.
+// The existing cross-section as saved: the location may not be chosen yet.
 export const UNFINISHED_EXISTING_CROSS_SECTION_SCHEMA = z.object({
   id: z.uuid(),
   location: LOCATION_SCHEMA.nullable(),
@@ -15,7 +15,7 @@ export const UNFINISHED_EXISTING_CROSS_SECTION_SCHEMA = z.object({
 export const EXISTING_CROSS_SECTION_SCHEMA = z.object({
   id: z.uuid(),
   location: LOCATION_SCHEMA.nullable().refine((value) => value != null, {
-    error: 'Select a cross section location on the map or from search.',
+    error: 'Select a cross-section location on the map or from search.',
   }),
   // street.width is the roadway right-of-way
   street: STREET_SCHEMA.extend({

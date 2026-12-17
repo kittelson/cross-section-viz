@@ -40,7 +40,7 @@ const defaultIntersectionType =
 export const DEFAULT_CAPACITY_SCENARIOS: CapacityScenario[] = [
   {
     id: 'existing',
-    label: 'Existing Cross Section',
+    label: 'Existing Cross-Section',
     averageDailyTraffic: 6000,
     downstreamIntersectionType: 'signalFourLane',
     dFactor: 0.5,
@@ -83,7 +83,7 @@ export function buildCapacityScenarios(
   return [
     {
       id: 'existing',
-      label: 'Existing Cross Section',
+      label: 'Existing Cross-Section',
       averageDailyTraffic:
         existingPrevious?.averageDailyTraffic ??
         projectDetails.averageDailyTraffic,

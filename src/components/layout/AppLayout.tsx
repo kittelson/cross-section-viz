@@ -15,7 +15,7 @@ export function AppLayout() {
         <div className="flex h-14 items-center justify-between px-6">
           <Link to={PATHS.home} className="flex items-center gap-2">
             <span className="text-lg font-semibold tracking-tight hover:underline">
-              MassDOT Cross Section Reallocation Tool
+              MassDOT Cross-Section Reallocation Tool
             </span>
           </Link>
           <div className="flex items-center gap-1">

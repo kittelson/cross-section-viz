@@ -46,7 +46,7 @@ describe('getFirstIncompleteStepIndex', () => {
     );
   });
 
-  it('is Existing Cross Section without a location', () => {
+  it('is Existing Cross-Section without a location', () => {
     const project = createCompleteProject();
     project.existing = { ...project.existing, location: null };
     expect(getFirstIncompleteStepIndex(project)).toBe(
@@ -77,7 +77,7 @@ describe('getFirstIncompleteStepIndex', () => {
     );
   });
 
-  it('is Edit Cross Section without alternatives', () => {
+  it('is Edit Cross-Section without alternatives', () => {
     const project = createCompleteProject();
     project.alternatives = [];
     expect(getFirstIncompleteStepIndex(project)).toBe(

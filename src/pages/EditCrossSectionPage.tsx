@@ -99,7 +99,7 @@ export function EditCrossSectionPage() {
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <h1 className="text-2xl font-semibold tracking-tight">
-          Edit Cross Section
+          Edit Cross-Section
         </h1>
         {isRowSmallerThanMinSafeDimension(rightOfWayFt) &&
         selectedMinSafeIdea ? (
@@ -114,8 +114,8 @@ export function EditCrossSectionPage() {
         ) : null}
       </div>
       <p className="mt-3 text-muted-foreground">
-        Add alternatives and customize their cross sections using the given
-        cross section elements. Enter AADT, target speed and other inputs to
+        Add alternatives and customize their cross-sections using the given
+        cross-section elements. Enter AADT, target speed and other inputs to
         reflect future conditions.
       </p>
       <Tabs
@@ -143,7 +143,7 @@ export function EditCrossSectionPage() {
         {alternatives.length === 0 && (
           <p className="mt-1 rounded-lg border bg-muted/30 p-6 text-center text-muted-foreground">
             No alternatives yet. Add an alternative to start from a copy of the
-            existing cross section.
+            existing cross-section.
           </p>
         )}
         {alternatives.map((alternative) => (
