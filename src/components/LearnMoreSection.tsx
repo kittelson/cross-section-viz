@@ -3,7 +3,7 @@ import flowchart1036 from '@/images/flowchart1036.jpg';
 
 export function LearnMoreSection() {
   return (
-    <section className="mt-16 border-t pt-12 text-base leading-relaxed text-muted-foreground sm:mt-24 sm:pt-16">
+    <section className="text-base leading-relaxed text-muted-foreground">
       <div className="flex flex-col gap-4">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground">
           Improve Outcomes on Your Street
