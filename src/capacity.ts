@@ -1,9 +1,20 @@
 import type { AlternativeCrossSectionFormValues } from '@/alternativeCrossSection';
-import {
-  INTERSECTION_TYPE_VALUES,
-  type ProjectDetailsFormValues,
-} from '@/projectDetails';
+import type { ProjectDetailsFormValues } from '@/projectDetails';
 import { z } from 'zod';
+
+export const INTERSECTION_TYPE_VALUES = [
+  'signalTwoLane',
+  'signalFourLane',
+  'signalSixLane',
+  'signalEightLane',
+] as const;
+
+export const INTERSECTION_TYPE_OPTIONS = [
+  { value: 'signalTwoLane', label: 'Signal - Two Lane' },
+  { value: 'signalFourLane', label: 'Signal - Four Lane' },
+  { value: 'signalSixLane', label: 'Signal - Six Lane' },
+  { value: 'signalEightLane', label: 'Signal - Eight Lane' },
+] as const;
 
 export const CAPACITY_SCENARIO_SCHEMA = z.object({
   id: z.string(),
@@ -77,8 +88,6 @@ export function buildCapacityScenarios(
     previous.map((scenario) => [scenario.id, scenario]),
   );
   const existingPrevious = previousById.get('existing');
-  const projectIntersection =
-    projectDetails.downstreamIntersectionType || defaultIntersectionType;
 
   return [
     {
@@ -88,7 +97,7 @@ export function buildCapacityScenarios(
         existingPrevious?.averageDailyTraffic ??
         projectDetails.averageDailyTraffic,
       downstreamIntersectionType:
-        existingPrevious?.downstreamIntersectionType ?? projectIntersection,
+        existingPrevious?.downstreamIntersectionType ?? defaultIntersectionType,
       dFactor: existingPrevious?.dFactor ?? 0.5,
       gcRatio: existingPrevious?.gcRatio ?? 0.1,
     },
@@ -102,7 +111,8 @@ export function buildCapacityScenarios(
           alternative.averageDailyTraffic ??
           0,
         downstreamIntersectionType:
-          previousScenario?.downstreamIntersectionType ?? projectIntersection,
+          previousScenario?.downstreamIntersectionType ??
+          defaultIntersectionType,
         dFactor: previousScenario?.dFactor ?? 0.5,
         gcRatio: previousScenario?.gcRatio ?? 0.1,
       };

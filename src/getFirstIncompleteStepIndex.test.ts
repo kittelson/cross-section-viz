@@ -10,7 +10,6 @@ const COMPLETE_PROJECT_DETAILS = {
   roadwayFunction: 'access',
   existingLandUseContext: 'urban',
   plannedLandUseContext: 'urban',
-  downstreamIntersectionType: 'signalTwoLane',
   roadwayName: 'Main Street',
 } as const;
 

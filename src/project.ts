@@ -16,7 +16,6 @@ import {
 } from '@/minSafeDimension';
 import {
   DEFAULT_PROJECT_DETAILS,
-  INTERSECTION_TYPE_VALUES,
   LAND_USE_CONTEXT_VALUES,
   PROJECT_DETAILS_SCHEMA,
   ROADWAY_FUNCTION_VALUES,
@@ -29,9 +28,6 @@ const UNFINISHED_PROJECT_DETAILS_SCHEMA = PROJECT_DETAILS_SCHEMA.extend({
   existingLandUseContext: z.enum(LAND_USE_CONTEXT_VALUES).or(EMPTY_SELECTION),
   plannedLandUseContext: z.enum(LAND_USE_CONTEXT_VALUES).or(EMPTY_SELECTION),
   roadwayFunction: z.enum(ROADWAY_FUNCTION_VALUES).or(EMPTY_SELECTION),
-  downstreamIntersectionType: z
-    .enum(INTERSECTION_TYPE_VALUES)
-    .or(EMPTY_SELECTION),
 });
 
 // The saved project. It checks each field's own rules and allows an

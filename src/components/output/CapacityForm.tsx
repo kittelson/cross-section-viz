@@ -12,6 +12,7 @@ import {
   CAPACITY_FORM_SCHEMA,
   CAPACITY_SCENARIO_SCHEMA,
   getCapacityResults,
+  INTERSECTION_TYPE_OPTIONS,
   type CapacityFormValues,
   type CapacityScenario,
 } from '@/capacity';
@@ -26,7 +27,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { INTERSECTION_TYPE_OPTIONS } from '@/projectDetails';
 
 function CapacityScenarioPanel({
   scenario,

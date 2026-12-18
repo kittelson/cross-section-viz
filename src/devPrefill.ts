@@ -18,7 +18,6 @@ export const DEV_PREFILL = {
     existingLandUseContext: 'suburban',
     plannedLandUseContext: 'urban',
     roadwayFunction: 'access',
-    downstreamIntersectionType: 'signalFourLane',
   },
   crossSectionLocation: { lat: 42.3601, lng: -71.0589 },
   minSafeDimension: { selectedOption: 'reduceSpeedsAddSharrows' },

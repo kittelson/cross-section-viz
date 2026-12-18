@@ -173,7 +173,7 @@ export function CrossSectionLocationMap({
     <Field className="mt-8 max-w-3xl gap-4" data-invalid={invalid}>
       <div>
         <h2 className="text-lg font-semibold tracking-tight">
-          Cross-section location
+          Cross-Section Location
         </h2>
         <p className="mt-1 text-muted-foreground">
           Click the map to mark where this cross-section is located. You can
