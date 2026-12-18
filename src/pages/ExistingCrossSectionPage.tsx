@@ -82,10 +82,10 @@ export function ExistingCrossSectionPage() {
   return (
     <div>
       <h1 className="text-2xl font-semibold tracking-tight">
-        Existing Cross Section
+        Existing Cross-Section
       </h1>
       <p className="mt-2 max-w-5xl text-muted-foreground">
-        Use the widgets below to build your existing cross section.
+        Use the widgets below to build your existing cross-section.
       </p>
 
       {/* Only the right-of-way field is inside the form: the editor's buttons

@@ -10,13 +10,6 @@ export const LAND_USE_CONTEXT_VALUES = [
 
 export const ROADWAY_FUNCTION_VALUES = ['access', 'distributor'] as const;
 
-export const INTERSECTION_TYPE_VALUES = [
-  'signalTwoLane',
-  'signalFourLane',
-  'signalSixLane',
-  'signalEightLane',
-] as const;
-
 export const LAND_USE_CONTEXT_OPTIONS = [
   { value: 'rural', label: 'Rural' },
   { value: 'ruralTown', label: 'Rural Town' },
@@ -28,13 +21,6 @@ export const LAND_USE_CONTEXT_OPTIONS = [
 export const ROADWAY_FUNCTION_OPTIONS = [
   { value: 'access', label: 'Access' },
   { value: 'distributor', label: 'Distributor' },
-] as const;
-
-export const INTERSECTION_TYPE_OPTIONS = [
-  { value: 'signalTwoLane', label: 'Signal - Two Lane' },
-  { value: 'signalFourLane', label: 'Signal - Four Lane' },
-  { value: 'signalSixLane', label: 'Signal - Six Lane' },
-  { value: 'signalEightLane', label: 'Signal - Eight Lane' },
 ] as const;
 
 export const PROJECT_GOAL_OPTIONS = [
@@ -90,9 +76,6 @@ export const PROJECT_DETAILS_SCHEMA = z.object({
   roadwayFunction: z.enum(ROADWAY_FUNCTION_VALUES, {
     error: 'Select the desired function of the road.',
   }),
-  downstreamIntersectionType: z.enum(INTERSECTION_TYPE_VALUES, {
-    error: 'Select the controlling downstream intersection type.',
-  }),
   postedSpeedLimitMph: z
     .number({ error: 'Enter a posted speed limit.' })
     .int({ error: 'Speed limit must be a whole number.' })
@@ -120,15 +103,11 @@ export type ProjectDetails = z.infer<typeof PROJECT_DETAILS_SCHEMA>;
 
 export type ProjectDetailsFormValues = Omit<
   ProjectDetails,
-  | 'existingLandUseContext'
-  | 'plannedLandUseContext'
-  | 'roadwayFunction'
-  | 'downstreamIntersectionType'
+  'existingLandUseContext' | 'plannedLandUseContext' | 'roadwayFunction'
 > & {
   existingLandUseContext: ProjectDetails['existingLandUseContext'] | '';
   plannedLandUseContext: ProjectDetails['plannedLandUseContext'] | '';
   roadwayFunction: ProjectDetails['roadwayFunction'] | '';
-  downstreamIntersectionType: ProjectDetails['downstreamIntersectionType'] | '';
 };
 
 export const DEFAULT_PROJECT_DETAILS: ProjectDetailsFormValues = {
@@ -142,7 +121,6 @@ export const DEFAULT_PROJECT_DETAILS: ProjectDetailsFormValues = {
   existingLandUseContext: '',
   plannedLandUseContext: '',
   roadwayFunction: '',
-  downstreamIntersectionType: '',
   postedSpeedLimitMph: 25,
   percentileSpeed85Mph: undefined,
   averageDailyTraffic: 6000,

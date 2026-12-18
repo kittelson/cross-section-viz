@@ -116,9 +116,9 @@ Use one word for one thing:
 
 | Word          | Means                                                              |
 | ------------- | ------------------------------------------------------------------ |
-| cross section | The road layout being analyzed: existing or an alternative.        |
-| existing      | The cross section as it is today.                                  |
-| alternative   | A proposed cross section.                                          |
-| street        | The Streetmix drawing of a cross section (width, segments, edges). |
+| cross-section | The road layout being analyzed: existing or an alternative.        |
+| existing      | The cross-section as it is today.                                  |
+| alternative   | A proposed cross-section.                                          |
+| street        | The Streetmix drawing of a cross-section (width, segments, edges). |
 | segment       | One slice of a street, from left to right.                         |
 | right-of-way  | The full width available, edge to edge.                            |

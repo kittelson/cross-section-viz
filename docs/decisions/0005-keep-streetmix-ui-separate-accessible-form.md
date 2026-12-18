@@ -30,7 +30,7 @@ change to the editor would have to keep that rework in step.
   popup, its shortcuts and its layout. We fix bugs in it, but don't add
   accessibility features inside it.
 - Keyboard and screen reader users get a separate accessible form that
-  edits the same cross section. It is our code, built with our UI
+  edits the same cross-section. It is our code, built with our UI
   components, and reads and writes the street through the same data as the
   editor.
 
@@ -61,7 +61,7 @@ but it does nothing for keyboard or screen reader users.
 
 ## Consequences
 
-- Two ways to edit a cross section must stay in step: a change to what a
+- Two ways to edit a cross-section must stay in step: a change to what a
   segment can be (variants, width limits, warnings) shows in both.
 - Follow-up: **build the accessible form,** reusing what fits from
   `feat/segment-inspector`.

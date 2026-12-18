@@ -15,7 +15,7 @@ export function HomePage() {
     <div className="mx-auto max-w-3xl">
       <section className="flex min-h-[min(32rem,calc(100svh-12rem))] flex-col justify-center py-10 sm:py-16">
         <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          MassDOT Cross Section Reallocation Tool
+          MassDOT Cross-Section Reallocation Tool
         </h1>
         <div className="mt-4 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
           <p>

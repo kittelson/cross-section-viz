@@ -14,7 +14,7 @@ type StreetImageProps = Omit<
 export function StreetImage({ className, ...props }: StreetImageProps) {
   const loading = (
     <StreetEditorLoading
-      label="Loading cross section…"
+      label="Loading cross-section…"
       className="aspect-[2/1] border-0"
     />
   );

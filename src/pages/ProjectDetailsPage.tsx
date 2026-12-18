@@ -30,7 +30,6 @@ import { PATHS } from '@/paths';
 import { useRaiseFurthestStep } from '@/useRaiseFurthestStep';
 import {
   DEFAULT_PROJECT_DETAILS,
-  INTERSECTION_TYPE_OPTIONS,
   LAND_USE_CONTEXT_OPTIONS,
   PROJECT_DETAILS_SCHEMA,
   PROJECT_GOAL_OPTIONS,
@@ -286,25 +285,6 @@ export function ProjectDetailsPage() {
                   />
                 )}
               />
-              <Controller
-                name="downstreamIntersectionType"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <SelectField
-                    name={field.name}
-                    label="What is the controlling downstream intersection type?"
-                    placeholder="Select an intersection type"
-                    value={field.value}
-                    invalid={fieldState.invalid}
-                    error={fieldState.error}
-                    options={INTERSECTION_TYPE_OPTIONS}
-                    onValueChange={(value) => {
-                      field.onChange(value);
-                      saveField('downstreamIntersectionType');
-                    }}
-                  />
-                )}
-              />
             </div>
           </FieldSet>
 
@@ -376,7 +356,7 @@ export function ProjectDetailsPage() {
                 </InfoTooltip>
               </div>
               <p className="text-sm text-muted-foreground">
-                Do project goals include any of the following outcomes?
+                Which of these project goals are most important?
               </p>
               <div className="grid gap-3">
                 {PROJECT_GOAL_OPTIONS.map((goal) => (
