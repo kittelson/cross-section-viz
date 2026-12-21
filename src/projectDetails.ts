@@ -64,9 +64,15 @@ export const PROJECT_DETAILS_SCHEMA = z.object({
     .number({ error: 'Enter the project corridor length.' })
     .min(0)
     .optional(),
-  canMoveCurbLines: z.boolean(),
-  isFreightCorridor: z.boolean(),
-  isBusCorridor: z.boolean(),
+  canMoveCurbLines: z.boolean({
+    error: 'Select whether curb lines can move.',
+  }),
+  isFreightCorridor: z.boolean({
+    error: 'Select whether this is a freight corridor.',
+  }),
+  isBusCorridor: z.boolean({
+    error: 'Select whether there is frequent bus activity.',
+  }),
   existingLandUseContext: z.enum(LAND_USE_CONTEXT_VALUES, {
     error: 'Select the existing land use context.',
   }),
@@ -103,11 +109,23 @@ export type ProjectDetails = z.infer<typeof PROJECT_DETAILS_SCHEMA>;
 
 export type ProjectDetailsFormValues = Omit<
   ProjectDetails,
-  'existingLandUseContext' | 'plannedLandUseContext' | 'roadwayFunction'
+  | 'existingLandUseContext'
+  | 'plannedLandUseContext'
+  | 'roadwayFunction'
+  | 'postedSpeedLimitMph'
+  | 'averageDailyTraffic'
+  | 'canMoveCurbLines'
+  | 'isFreightCorridor'
+  | 'isBusCorridor'
 > & {
   existingLandUseContext: ProjectDetails['existingLandUseContext'] | '';
   plannedLandUseContext: ProjectDetails['plannedLandUseContext'] | '';
   roadwayFunction: ProjectDetails['roadwayFunction'] | '';
+  postedSpeedLimitMph?: number | null;
+  averageDailyTraffic?: number | null;
+  canMoveCurbLines?: boolean | null;
+  isFreightCorridor?: boolean | null;
+  isBusCorridor?: boolean | null;
 };
 
 export const DEFAULT_PROJECT_DETAILS: ProjectDetailsFormValues = {
@@ -115,20 +133,20 @@ export const DEFAULT_PROJECT_DETAILS: ProjectDetailsFormValues = {
   roadwayName: '',
   projectExtents: '',
   corridorLengthMiles: undefined,
-  canMoveCurbLines: false,
-  isFreightCorridor: false,
-  isBusCorridor: false,
+  canMoveCurbLines: undefined,
+  isFreightCorridor: undefined,
+  isBusCorridor: undefined,
   existingLandUseContext: '',
   plannedLandUseContext: '',
   roadwayFunction: '',
-  postedSpeedLimitMph: 25,
+  postedSpeedLimitMph: undefined,
   percentileSpeed85Mph: undefined,
-  averageDailyTraffic: 6000,
+  averageDailyTraffic: undefined,
   goals: {
-    safety: true,
-    economic: true,
-    environmental: true,
-    accessToDestinations: true,
+    safety: false,
+    economic: false,
+    environmental: false,
+    accessToDestinations: false,
     modeShift: false,
   },
 };

@@ -35,6 +35,24 @@ describe('DEV_PREFILL values', () => {
     expect(PROJECT_DETAILS_SCHEMA.safeParse(values).success).toBe(true);
   });
 
+  it('keeps required project details empty without prefill', () => {
+    expect(DEFAULT_PROJECT_DETAILS.postedSpeedLimitMph).toBeUndefined();
+    expect(DEFAULT_PROJECT_DETAILS.averageDailyTraffic).toBeUndefined();
+    expect(DEFAULT_PROJECT_DETAILS.canMoveCurbLines).toBeUndefined();
+    expect(DEFAULT_PROJECT_DETAILS.isFreightCorridor).toBeUndefined();
+    expect(DEFAULT_PROJECT_DETAILS.isBusCorridor).toBeUndefined();
+    expect(DEFAULT_PROJECT_DETAILS.goals).toEqual({
+      safety: false,
+      economic: false,
+      environmental: false,
+      accessToDestinations: false,
+      modeShift: false,
+    });
+    expect(
+      PROJECT_DETAILS_SCHEMA.safeParse(DEFAULT_PROJECT_DETAILS).success,
+    ).toBe(false);
+  });
+
   it('complete a valid existing cross-section form', () => {
     const values = {
       ...createExistingCrossSection(),

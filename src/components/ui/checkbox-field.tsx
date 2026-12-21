@@ -54,7 +54,7 @@ export function CheckboxField({
             <Checkbox
               id={name}
               label={label}
-              checked={value}
+              checked={value === true}
               onCheckedChange={(checked) => onChange(checked === true)}
               aria-invalid={invalid}
               aria-describedby={descriptionId}

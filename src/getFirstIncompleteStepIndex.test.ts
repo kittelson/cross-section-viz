@@ -11,6 +11,11 @@ const COMPLETE_PROJECT_DETAILS = {
   existingLandUseContext: 'urban',
   plannedLandUseContext: 'urban',
   roadwayName: 'Main Street',
+  postedSpeedLimitMph: 25,
+  averageDailyTraffic: 6000,
+  canMoveCurbLines: false,
+  isFreightCorridor: false,
+  isBusCorridor: false,
 } as const;
 
 function createCompleteProject(): Project {

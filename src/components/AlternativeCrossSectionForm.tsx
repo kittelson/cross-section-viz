@@ -195,7 +195,7 @@ export function AlternativeCrossSectionForm({
                     Average daily traffic
                   </TableCell>
                   <TableCell className="bg-muted/40 text-center align-middle font-medium">
-                    {projectDetails.averageDailyTraffic.toLocaleString()}
+                    {projectDetails.averageDailyTraffic?.toLocaleString()}
                   </TableCell>
                   <TableCell className="bg-muted/20 align-middle">
                     <Controller

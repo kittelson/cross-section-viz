@@ -103,6 +103,88 @@ describe('ProjectDetailsPage', () => {
     );
   });
 
+  it('commits posted speed to the atom on blur', async () => {
+    const store = createStore();
+    renderProjectDetails(store);
+    const user = userEvent.setup();
+
+    await user.type(
+      screen.getByLabelText('What is the posted speed limit?'),
+      '40',
+    );
+    expect(store.get(PROJECT_DETAILS_ATOM).postedSpeedLimitMph).toBeUndefined();
+    await user.tab();
+
+    await waitFor(() =>
+      expect(store.get(PROJECT_DETAILS_ATOM).postedSpeedLimitMph).toBe(40),
+    );
+  });
+
+  it('starts posted speed and average daily traffic blank', () => {
+    const store = createStore();
+    renderProjectDetails(store);
+
+    expect(
+      (
+        screen.getByLabelText(
+          'What is the posted speed limit?',
+        ) as HTMLInputElement
+      ).value,
+    ).toBe('');
+    expect(
+      (
+        screen.getByLabelText(
+          'What is the average daily traffic?',
+        ) as HTMLInputElement
+      ).value,
+    ).toBe('');
+    expect(store.get(PROJECT_DETAILS_ATOM).postedSpeedLimitMph).toBeUndefined();
+    expect(store.get(PROJECT_DETAILS_ATOM).averageDailyTraffic).toBeUndefined();
+  });
+
+  it('starts yes/no questions and project goals unselected', () => {
+    const store = createStore();
+    renderProjectDetails(store);
+
+    for (const name of [
+      'Can you move curb lines?',
+      'Is this a freight corridor?',
+      'Is there frequent bus activity on this corridor?',
+    ]) {
+      const group = screen.getByRole('radiogroup', { name });
+      expect(
+        [...group.querySelectorAll('input[type="radio"]')].some(
+          (input) => (input as HTMLInputElement).checked,
+        ),
+      ).toBe(false);
+    }
+
+    for (const goal of [
+      'Safety',
+      'Economic',
+      'Environmental',
+      'Access to destinations',
+      'Mode Shift',
+    ]) {
+      expect(
+        screen
+          .getByRole('checkbox', { name: goal })
+          .getAttribute('aria-checked'),
+      ).toBe('false');
+    }
+
+    expect(store.get(PROJECT_DETAILS_ATOM).canMoveCurbLines).toBeUndefined();
+    expect(store.get(PROJECT_DETAILS_ATOM).isFreightCorridor).toBeUndefined();
+    expect(store.get(PROJECT_DETAILS_ATOM).isBusCorridor).toBeUndefined();
+    expect(store.get(PROJECT_DETAILS_ATOM).goals).toEqual({
+      safety: false,
+      economic: false,
+      environmental: false,
+      accessToDestinations: false,
+      modeShift: false,
+    });
+  });
+
   it('keeps an invalid value out of the atom and shows the error', async () => {
     const store = createStore();
     renderProjectDetails(store);
@@ -114,7 +196,7 @@ describe('ProjectDetailsPage', () => {
     await user.tab();
 
     expect(await screen.findByText(/at least 5 mph/)).toBeInTheDocument();
-    expect(store.get(PROJECT_DETAILS_ATOM).postedSpeedLimitMph).toBe(25);
+    expect(store.get(PROJECT_DETAILS_ATOM).postedSpeedLimitMph).toBeUndefined();
   });
 
   it('does not continue while the page is incomplete', async () => {

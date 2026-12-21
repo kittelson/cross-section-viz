@@ -27,7 +27,7 @@ export function RadioGroupField({
   name: string;
   label?: string;
   tooltip?: string;
-  value: string | number;
+  value?: string | number | null;
   invalid?: boolean;
   error?: { message?: string };
   options: readonly RadioGroupOption[];
@@ -47,7 +47,7 @@ export function RadioGroupField({
       <RadioGroup
         aria-labelledby={label ? labelId : undefined}
         aria-label={label ? undefined : ariaLabel}
-        value={String(value)}
+        value={value == null ? '' : String(value)}
         onValueChange={(nextValue) => {
           const selected = options.find(
             (option) => String(option.value) === nextValue,
