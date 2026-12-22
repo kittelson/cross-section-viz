@@ -101,9 +101,6 @@ export function AlternativeCrossSectionForm({
 
   const currentSpeedMph =
     projectDetails.percentileSpeed85Mph ?? projectDetails.postedSpeedLimitMph;
-  const currentSpeedCaption = projectDetails.percentileSpeed85Mph
-    ? '85th percentile speed'
-    : 'Posted speed';
 
   return (
     <div className="space-y-4">
@@ -154,17 +151,20 @@ export function AlternativeCrossSectionForm({
                     Current
                   </TableHead>
                   <TableHead className="w-[35%] bg-muted/30 text-center">
-                    Goal
+                    Target
                   </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 <TableRow className="hover:bg-transparent">
-                  <TableCell className="whitespace-normal">
-                    {currentSpeedCaption}
-                  </TableCell>
-                  <TableCell className="bg-muted/40 text-center align-middle">
+                  <TableCell className="whitespace-normal">Speed</TableCell>
+                  <TableCell className="flex flex-col items-center justify-center bg-muted/40 text-center align-middle">
                     <span className="font-medium">{currentSpeedMph}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {projectDetails.percentileSpeed85Mph
+                        ? '85th percentile'
+                        : 'Posted'}
+                    </span>
                   </TableCell>
                   <TableCell className="bg-muted/20 align-middle">
                     <Controller
