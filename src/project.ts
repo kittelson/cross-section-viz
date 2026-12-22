@@ -110,3 +110,11 @@ export function hasProjectData(project: Project): boolean {
     getComparableContent(createDefaultProject())
   );
 }
+
+// Started once the user has opened a step, imported, or entered data.
+export function hasActiveAnalysis(
+  project: Project,
+  furthestStepIndex: number,
+): boolean {
+  return furthestStepIndex > 0 || hasProjectData(project);
+}

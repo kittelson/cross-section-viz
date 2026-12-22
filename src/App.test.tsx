@@ -6,6 +6,12 @@ import { PATHS } from '@/paths';
 import { FURTHEST_STEP_INDEX_ATOM, PROJECT_DETAILS_ATOM } from '@/atoms';
 import { BASENAME, ROUTES } from '@/routes';
 
+vi.mock('@/streetmix/StreetImage', () => ({
+  StreetImage: ({ label }: { label: string }) => (
+    <div role="img" aria-label={label} />
+  ),
+}));
+
 function renderAt(path: string, store = createStore()) {
   const router = createMemoryRouter(ROUTES, {
     basename: BASENAME,
@@ -43,7 +49,7 @@ describe('App', () => {
     const user = userEvent.setup();
     renderAt(PATHS.home);
 
-    await user.click(screen.getByRole('link', { name: 'New Analysis' }));
+    await user.click(screen.getByRole('button', { name: 'New Analysis' }));
 
     expect(await screen.findByRole('link', { name: 'Home' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Project Details' })).toBeNull();
@@ -60,7 +66,7 @@ describe('App', () => {
     renderAt(PATHS.home, store);
     expect(store.get(FURTHEST_STEP_INDEX_ATOM)).toBe(0);
 
-    await user.click(screen.getByRole('link', { name: 'New Analysis' }));
+    await user.click(screen.getByRole('button', { name: 'New Analysis' }));
     expect(store.get(FURTHEST_STEP_INDEX_ATOM)).toBe(1);
 
     await user.click(screen.getByRole('link', { name: 'Home' }));

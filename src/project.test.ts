@@ -10,6 +10,7 @@ import { createAlternativeCrossSection } from '@/alternativeCrossSection';
 import {
   buildProject,
   createDefaultProject,
+  hasActiveAnalysis,
   hasProjectData,
   PROJECT_SCHEMA,
   type Project,
@@ -82,5 +83,28 @@ describe('hasProjectData', () => {
     expect(hasProjectData({ ...project, alternatives: [alternative] })).toBe(
       true,
     );
+  });
+});
+
+describe('hasActiveAnalysis', () => {
+  it('is false for a default project that has not started a step', () => {
+    expect(hasActiveAnalysis(createDefaultProject(), 0)).toBe(false);
+  });
+
+  it('is true once a step has been opened', () => {
+    expect(hasActiveAnalysis(createDefaultProject(), 1)).toBe(true);
+  });
+
+  it('is true once the project has data', () => {
+    const project = createDefaultProject();
+    expect(
+      hasActiveAnalysis(
+        {
+          ...project,
+          projectDetails: { ...project.projectDetails, roadwayName: 'Main' },
+        },
+        0,
+      ),
+    ).toBe(true);
   });
 });

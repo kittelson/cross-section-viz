@@ -41,7 +41,7 @@ export function ImportAnalysisDialog({
 
   function importProject(project: Project) {
     const stepIndex = getFirstIncompleteStepIndex(project);
-    replaceStoredProject(store, project, stepIndex);
+    replaceStoredProject(store, project, stepIndex, new Date().toISOString());
     changeOpen(false);
     navigate(STEPS[stepIndex].to);
   }
