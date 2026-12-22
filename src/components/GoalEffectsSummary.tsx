@@ -1,13 +1,22 @@
 import { EffectPill } from '@/components/EffectPill';
 import { GOAL_ICONS } from '@/lib/iconHelpers';
 import { PROJECT_GOAL_OPTIONS } from '@/projectDetails';
-import type { ImpactEffect, ImpactGoalKey } from '@/suggestedEdits';
+import {
+  IMPACT_GRADE_TO_LABEL,
+  type ImpactEffect,
+  type ImpactGoalKey,
+} from '@/suggestedEdits';
 
 export type GoalEffect = {
   goal: ImpactGoalKey;
   label: string;
   effect: ImpactEffect;
+  isSelected: boolean;
 };
+
+function getPillTitle(label: string, effect: ImpactEffect) {
+  return `${label}: ${IMPACT_GRADE_TO_LABEL[effect.score]}`;
+}
 
 export function GoalEffectsSummary({
   positiveEffects,
@@ -23,13 +32,13 @@ export function GoalEffectsSummary({
       <span className="text-xs text-muted-foreground">Positives</span>
       <div className="flex flex-wrap gap-1.5">
         {positiveEffects.length ? (
-          positiveEffects.map(({ goal, label, effect }, index) => (
+          positiveEffects.map(({ goal, label, effect, isSelected }, index) => (
             <EffectPill
               key={`${goal}-positive-${index}`}
               goal={goal}
-              label={label}
+              title={getPillTitle(label, effect)}
               effect={effect}
-              variant="positive"
+              variant={isSelected ? 'positive' : 'muted'}
             />
           ))
         ) : (
@@ -64,13 +73,13 @@ export function GoalEffectsSummary({
       <span className="text-xs text-muted-foreground">Negatives</span>
       <div className="flex flex-wrap gap-1.5">
         {adverseEffects.length ? (
-          adverseEffects.map(({ goal, label, effect }, index) => (
+          adverseEffects.map(({ goal, label, effect, isSelected }, index) => (
             <EffectPill
               key={`${goal}-adverse-${index}`}
               goal={goal}
-              label={label}
+              title={getPillTitle(label, effect)}
               effect={effect}
-              variant="adverse"
+              variant={isSelected ? 'adverse' : 'muted'}
             />
           ))
         ) : (

@@ -18,7 +18,7 @@ export function YesNoField({
   name: string;
   label?: string;
   tooltip?: string;
-  value: boolean;
+  value?: boolean | null;
   invalid?: boolean;
   error?: { message?: string };
   onChange: (value: boolean) => void;
@@ -29,7 +29,7 @@ export function YesNoField({
       name={name}
       label={label}
       tooltip={tooltip}
-      value={value ? 'yes' : 'no'}
+      value={value == null ? undefined : value ? 'yes' : 'no'}
       invalid={invalid}
       error={error}
       options={yesNoOptions}

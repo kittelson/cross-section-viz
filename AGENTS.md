@@ -62,9 +62,10 @@ supersedes the old one, and update the rules here.
   street loads into the editor. The street's width (the right-of-way) is not
   an undo step: it is applied with change recording off. Segment widths are
   undo steps.
-- An alternative's `street.width` is always `baseRightOfWayFt +
-additionalRightOfWayFt`; the base mirrors the existing right-of-way. Valid
-  widths are Streetmix's 10–400 ft.
+- An alternative's `street.width` is its right-of-way. Changing the existing
+  right-of-way does not change alternative widths. Valid widths are
+  Streetmix's 10–400 ft.
+  ([0007](docs/decisions/0007-store-alternative-right-of-way-as-street-width.md))
 - Vendored Streetmix carries one app change: `setStreetChangeListener` in
   `streets/data_model.ts`, called from `recordStreetChanges` and from
   `finishUndoOrRedo` in `streets/undo_stack.ts`. Keep it when updating

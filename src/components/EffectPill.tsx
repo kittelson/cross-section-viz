@@ -2,7 +2,6 @@ import { cn } from 'cn';
 import { GOAL_ICONS } from '@/lib/iconHelpers';
 import {
   getImpactGradeMagnitude,
-  IMPACT_GRADE_TO_LABEL,
   type ImpactEffect,
   type ImpactGoalKey,
 } from '@/suggestedEdits';
@@ -17,21 +16,21 @@ const pillWidthClass: Record<number, string> = {
 
 export function EffectPill({
   goal,
-  label,
+  title,
   effect,
   variant,
 }: {
   goal: ImpactGoalKey;
-  label: string;
+  title: string;
   effect: ImpactEffect;
-  variant: 'positive' | 'adverse';
+  variant: 'positive' | 'adverse' | 'muted';
 }) {
   const magnitude = getImpactGradeMagnitude(effect.score);
   const GoalIcon = GOAL_ICONS[goal];
 
   return (
     <span
-      title={`${label}: ${IMPACT_GRADE_TO_LABEL[effect.score]}`}
+      title={title}
       className={cn(
         'inline-flex h-8 items-center justify-center gap-1 rounded-md px-2 text-xs font-medium',
         pillWidthClass[magnitude] ?? 'w-16',
@@ -39,6 +38,8 @@ export function EffectPill({
           'border-1 border-emerald-600 bg-background text-emerald-600',
         variant === 'adverse' &&
           'border-1 border-destructive bg-background text-destructive',
+        variant === 'muted' &&
+          'border-1 border-border bg-muted text-muted-foreground',
       )}
     >
       <GoalIcon className="size-4" />

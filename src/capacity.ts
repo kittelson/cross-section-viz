@@ -95,7 +95,8 @@ export function buildCapacityScenarios(
       label: 'Existing Cross-Section',
       averageDailyTraffic:
         existingPrevious?.averageDailyTraffic ??
-        projectDetails.averageDailyTraffic,
+        projectDetails.averageDailyTraffic ??
+        0,
       downstreamIntersectionType:
         existingPrevious?.downstreamIntersectionType ?? defaultIntersectionType,
       dFactor: existingPrevious?.dFactor ?? 0.5,

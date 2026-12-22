@@ -1,6 +1,6 @@
 # 0006. Keep cross-sections in jotai, sync the street editor to them, and store the project in session storage
 
-- **Status:** Accepted
+- **Status:** Accepted (alternative right-of-way superseded by [0007](0007-store-alternative-right-of-way-as-street-width.md))
 - **Date:** 2026-12-15
 
 ## Context

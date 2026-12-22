@@ -39,14 +39,17 @@ function getStoreWithAlternative() {
   return store;
 }
 
-describe('Additional right-of-way', () => {
-  async function commitAdditional(
+describe('Alternative right-of-way', () => {
+  async function commitRightOfWay(
     store: ReturnType<typeof createStore>,
     text: string,
   ) {
     renderPage(PATHS.editCrossSection, store);
     const user = userEvent.setup();
-    const field = await screen.findByLabelText('Additional right-of-way');
+    const field = (await screen.findByLabelText(
+      'Right-of-way',
+    )) as HTMLInputElement;
+    expect(field.type).toBe('number');
     await user.clear(field);
     if (text) {
       await user.type(field, text);
@@ -55,66 +58,70 @@ describe('Additional right-of-way', () => {
     return { user, field };
   }
 
-  it.each([
-    ['4', 4],
-    ['-4', -4],
-    ['', 0],
-  ])('commits %j as %d and sets the width', async (text, additional) => {
+  it('commits the entered feet as the alternative width', async () => {
     const store = getStoreWithAlternative();
-    const base = store.get(ALTERNATIVES_ATOM)[0].baseRightOfWayFt;
-    await commitAdditional(store, text);
+    await commitRightOfWay(store, '84');
 
     await waitFor(() => {
-      const [alternative] = store.get(ALTERNATIVES_ATOM);
-      expect(alternative.additionalRightOfWayFt).toBe(additional);
-      expect(alternative.street.width).toBe(base + additional);
+      expect(store.get(ALTERNATIVES_ATOM)[0].street.width).toBe(84);
     });
   });
 
-  it('shows an error and saves nothing when the total is out of range', async () => {
+  it('shows the existing right-of-way under the input', async () => {
     const store = getStoreWithAlternative();
-    await commitAdditional(store, '1000');
+    renderPage(PATHS.editCrossSection, store);
 
-    expect(await screen.findByText(/must be 10-400 ft/)).toBeInTheDocument();
-    expect(store.get(ALTERNATIVES_ATOM)[0].additionalRightOfWayFt).toBe(0);
+    await screen.findByText('Existing: 80ft');
+  });
+
+  it('shows an error and saves nothing when the width is out of range', async () => {
+    const store = getStoreWithAlternative();
+    const before = store.get(ALTERNATIVES_ATOM)[0].street.width;
+    await commitRightOfWay(store, '401');
+
+    await screen.findByText(/at most 400 ft/);
+    expect(store.get(ALTERNATIVES_ATOM)[0].street.width).toBe(before);
   });
 
   it('reverts to the committed value on Escape', async () => {
     const store = getStoreWithAlternative();
     renderPage(PATHS.editCrossSection, store);
     const user = userEvent.setup();
-    const field = await screen.findByLabelText('Additional right-of-way');
+    const field = (await screen.findByLabelText(
+      'Right-of-way',
+    )) as HTMLInputElement;
 
+    await user.clear(field);
     await user.type(field, '12{Escape}');
 
-    expect(field).toHaveValue('0');
-    expect(store.get(ALTERNATIVES_ATOM)[0].additionalRightOfWayFt).toBe(0);
+    expect(field.value).toBe('80');
+    expect(store.get(ALTERNATIVES_ATOM)[0].street.width).toBe(80);
   });
 });
 
 describe('Existing right-of-way commit', () => {
-  it('updates every alternative base and width, keeping its additional', async () => {
+  it('leaves every alternative width unchanged', async () => {
     const store = getStoreWithAlternative();
     store.set(ALTERNATIVES_ATOM, (current) => [
       {
         ...current[0],
-        additionalRightOfWayFt: 4,
-        street: { ...current[0].street, width: current[0].street.width + 4 },
+        street: { ...current[0].street, width: 84 },
       },
     ]);
     renderPage(PATHS.existingCrossSection, store);
     const user = userEvent.setup();
-    const field = await screen.findByLabelText('Right-of-way');
+    const field = (await screen.findByLabelText(
+      'Right-of-way',
+    )) as HTMLInputElement;
+    expect(field.type).toBe('number');
 
     await user.clear(field);
     await user.type(field, '100');
     await user.tab();
 
     await waitFor(() => {
-      const [alternative] = store.get(ALTERNATIVES_ATOM);
-      expect(alternative.baseRightOfWayFt).toBe(100);
-      expect(alternative.additionalRightOfWayFt).toBe(4);
-      expect(alternative.street.width).toBe(104);
+      expect(store.get(EXISTING_CROSS_SECTION_ATOM).street.width).toBe(100);
+      expect(store.get(ALTERNATIVES_ATOM)[0].street.width).toBe(84);
     });
   });
 
@@ -129,7 +136,7 @@ describe('Existing right-of-way commit', () => {
     await user.type(field, '401');
     await user.tab();
 
-    expect(await screen.findByText(/at most 400 ft/)).toBeInTheDocument();
+    await screen.findByText(/at most 400 ft/);
     expect(store.get(EXISTING_CROSS_SECTION_ATOM).street.width).toBe(before);
   });
 });

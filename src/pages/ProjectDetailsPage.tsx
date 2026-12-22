@@ -27,9 +27,9 @@ import { TextField } from '@/components/ui/text-field';
 import { YesNoField } from '@/components/ui/yes-no-field';
 import { commitField, setValueAtPath } from '@/commitField';
 import { PATHS } from '@/paths';
+import { createDefaultProject } from '@/project';
 import { useRaiseFurthestStep } from '@/useRaiseFurthestStep';
 import {
-  DEFAULT_PROJECT_DETAILS,
   LAND_USE_CONTEXT_OPTIONS,
   PROJECT_DETAILS_SCHEMA,
   PROJECT_GOAL_OPTIONS,
@@ -391,10 +391,11 @@ export function ProjectDetailsPage() {
             type="button"
             variant="outline"
             onClick={() => {
-              form.reset(DEFAULT_PROJECT_DETAILS);
+              const defaults = createDefaultProject().projectDetails;
+              form.reset(defaults);
               setProjectDetails({
-                ...DEFAULT_PROJECT_DETAILS,
-                goals: { ...DEFAULT_PROJECT_DETAILS.goals },
+                ...defaults,
+                goals: { ...defaults.goals },
               });
             }}
           >

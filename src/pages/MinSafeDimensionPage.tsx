@@ -30,9 +30,10 @@ export function MinSafeDimensionPage() {
       </h1>
       <p className="mt-2 max-w-5xl text-muted-foreground">
         This cross-section provides the minimum safe travel width for
-        pedestrians, cyclists, and motorists. It does not include turn lanes or
-        parking lanes, just the minimum space needed for all modes to travel
-        safely. Now let&apos;s decide how to use the remaining right-of-way.
+        pedestrians, cyclists, motorists, transit, and freight. It does not
+        include turn lanes or parking lanes, just the minimum space needed for
+        all modes to travel safely. Now let&apos;s decide how to use the
+        remaining right-of-way.
       </p>
       {remainingRightOfWayFt > 0 ? (
         <MinSafeDimensionFits {...summaryProps} />

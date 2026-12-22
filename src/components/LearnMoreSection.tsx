@@ -35,8 +35,8 @@ export function LearnMoreSection() {
             Tool Methodology
           </h3>
           <p className="mt-2">
-            This web tool walks you through the decision making process outlined
-            in NCHRP 1036.
+            This web tool walks you through the decision making process for{' '}
+            <b>urban</b> and <b>suburban</b> roads outlined in NCHRP 1036.
           </p>
           <img
             src={flowchart1036}

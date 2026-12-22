@@ -28,6 +28,13 @@ const UNFINISHED_PROJECT_DETAILS_SCHEMA = PROJECT_DETAILS_SCHEMA.extend({
   existingLandUseContext: z.enum(LAND_USE_CONTEXT_VALUES).or(EMPTY_SELECTION),
   plannedLandUseContext: z.enum(LAND_USE_CONTEXT_VALUES).or(EMPTY_SELECTION),
   roadwayFunction: z.enum(ROADWAY_FUNCTION_VALUES).or(EMPTY_SELECTION),
+  postedSpeedLimitMph:
+    PROJECT_DETAILS_SCHEMA.shape.postedSpeedLimitMph.nullish(),
+  averageDailyTraffic:
+    PROJECT_DETAILS_SCHEMA.shape.averageDailyTraffic.nullish(),
+  canMoveCurbLines: PROJECT_DETAILS_SCHEMA.shape.canMoveCurbLines.nullish(),
+  isFreightCorridor: PROJECT_DETAILS_SCHEMA.shape.isFreightCorridor.nullish(),
+  isBusCorridor: PROJECT_DETAILS_SCHEMA.shape.isBusCorridor.nullish(),
 });
 
 // The saved project. It checks each field's own rules and allows an
@@ -62,7 +69,10 @@ export function createDefaultProject(): Project {
     projectDetails: {
       ...DEFAULT_PROJECT_DETAILS,
       ...(prefill && DEV_PREFILL.projectDetails),
-      goals: { ...DEFAULT_PROJECT_DETAILS.goals },
+      goals: {
+        ...DEFAULT_PROJECT_DETAILS.goals,
+        ...(prefill && DEV_PREFILL.projectDetails.goals),
+      },
     },
     existing: {
       ...createExistingCrossSection(createDefaultStreet()),
@@ -99,4 +109,12 @@ export function hasProjectData(project: Project): boolean {
     getComparableContent(project) !==
     getComparableContent(createDefaultProject())
   );
+}
+
+// Started once the user has opened a step, imported, or entered data.
+export function hasActiveAnalysis(
+  project: Project,
+  furthestStepIndex: number,
+): boolean {
+  return furthestStepIndex > 0 || hasProjectData(project);
 }

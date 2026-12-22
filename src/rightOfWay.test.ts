@@ -3,11 +3,9 @@ import { ALTERNATIVE_CROSS_SECTION_SCHEMA } from '@/alternativeCrossSection';
 import { createDefaultStreet } from '@/defaultStreet';
 import { EXISTING_CROSS_SECTION_SCHEMA } from '@/existingCrossSection';
 import {
-  getAlternativeWidthFt,
   MAX_RIGHT_OF_WAY_FT,
   MIN_RIGHT_OF_WAY_FT,
   normalizeRightOfWayFt,
-  parseWidthFt,
 } from '@/rightOfWay';
 
 function getExisting(widthFt: number) {
@@ -18,19 +16,14 @@ function getExisting(widthFt: number) {
   };
 }
 
-function getAlternative(additionalRightOfWayFt: number) {
-  const street = createDefaultStreet();
-  const alternative = createAlternativeCrossSection('Alternative 1', street);
+function getAlternative(widthFt: number) {
+  const alternative = createAlternativeCrossSection(
+    'Alternative 1',
+    createDefaultStreet(),
+  );
   return {
     ...alternative,
-    additionalRightOfWayFt,
-    street: {
-      ...alternative.street,
-      width: getAlternativeWidthFt(
-        alternative.baseRightOfWayFt,
-        additionalRightOfWayFt,
-      ),
-    },
+    street: { ...alternative.street, width: widthFt },
   };
 }
 
@@ -53,32 +46,29 @@ describe('right-of-way limits', () => {
     expect(normalizeRightOfWayFt(66.1)).toBe(66);
     expect(normalizeRightOfWayFt(66.2)).toBe(66.25);
   });
-
-  it('read feet and inches text', () => {
-    expect(parseWidthFt('12.5')).toBe(12.5);
-    expect(parseWidthFt('12\' 6"')).toBe(12.5);
-  });
 });
 
 describe('ALTERNATIVE_CROSS_SECTION_SCHEMA right-of-way', () => {
-  it('accepts a positive, negative or zero additional right-of-way', () => {
-    for (const additional of [10, -10, 0]) {
+  it('accepts a width within the limits', () => {
+    for (const width of [10, 80, 400]) {
       expect(
-        ALTERNATIVE_CROSS_SECTION_SCHEMA.safeParse(getAlternative(additional))
+        ALTERNATIVE_CROSS_SECTION_SCHEMA.safeParse(getAlternative(width))
           .success,
       ).toBe(true);
     }
   });
 
-  it('reports a total outside the limits on the additional field', () => {
-    const result = ALTERNATIVE_CROSS_SECTION_SCHEMA.safeParse(
-      getAlternative(1000),
-    );
-    expect(result.success).toBe(false);
-    expect(
-      result.error?.issues.some(
-        (issue) => issue.path[0] === 'additionalRightOfWayFt',
-      ),
-    ).toBe(true);
+  it('reports a width outside the limits', () => {
+    for (const width of [9, 401]) {
+      const result = ALTERNATIVE_CROSS_SECTION_SCHEMA.safeParse(
+        getAlternative(width),
+      );
+      expect(result.success).toBe(false);
+      expect(
+        result.error?.issues.some(
+          (issue) => issue.path[0] === 'street' && issue.path[1] === 'width',
+        ),
+      ).toBe(true);
+    }
   });
 });

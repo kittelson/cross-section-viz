@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { PATHS } from '@/paths';
 import { AboutPage } from '@/pages/AboutPage';
+import { AppErrorPage } from '@/pages/AppErrorPage';
 import { CapacityDemoPage } from '@/pages/CapacityDemoPage';
 import { EditCrossSectionPage } from '@/pages/EditCrossSectionPage';
 import { ExistingCrossSectionPage } from '@/pages/ExistingCrossSectionPage';
@@ -17,6 +18,7 @@ export const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 export const ROUTES: RouteObject[] = [
   {
     Component: AppLayout,
+    ErrorBoundary: AppErrorPage,
     children: [
       { path: PATHS.home, Component: HomePage },
       { path: PATHS.about, Component: AboutPage },

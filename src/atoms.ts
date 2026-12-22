@@ -56,3 +56,8 @@ export const FURTHEST_STEP_INDEX_ATOM = createSessionAtom(
   'furthestStepIndex',
   0,
 );
+
+export const CREATED_AT_ATOM = createSessionAtom<string | null>(
+  'createdAt',
+  null,
+);

@@ -2,8 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useAtomValue } from 'jotai';
 import { Trash } from 'lucide-react';
 import { useEffect } from 'react';
-import { Controller, useForm } from 'react-hook-form';
-import { PROJECT_DETAILS_ATOM } from '@/atoms';
+import { Controller, useForm, type Resolver } from 'react-hook-form';
+import { EXISTING_CROSS_SECTION_ATOM, PROJECT_DETAILS_ATOM } from '@/atoms';
 import {
   ALTERNATIVE_CROSS_SECTION_SCHEMA,
   type AlternativeCrossSectionFormValues,
@@ -22,12 +22,20 @@ import {
 import { TextField } from '@/components/ui/text-field';
 import { YesNoField } from '@/components/ui/yes-no-field';
 import {
-  getAlternativeWidthFt,
-  isRightOfWayInRange,
+  MAX_RIGHT_OF_WAY_FT,
+  MIN_RIGHT_OF_WAY_FT,
   normalizeRightOfWayFt,
-  parseWidthFt,
 } from '@/rightOfWay';
+import type { Street } from '@/schema/street';
 import { StreetEditor } from './StreetEditor';
+
+// The form may hold a cleared width; the atom never does.
+type AlternativeFormValues = Omit<
+  AlternativeCrossSectionFormValues,
+  'street'
+> & {
+  street: Omit<Street, 'width'> & { width: number | null };
+};
 
 export function AlternativeCrossSectionForm({
   value,
@@ -41,8 +49,12 @@ export function AlternativeCrossSectionForm({
   onDelete: () => void;
 }) {
   const projectDetails = useAtomValue(PROJECT_DETAILS_ATOM);
-  const form = useForm<AlternativeCrossSectionFormValues>({
-    resolver: zodResolver(ALTERNATIVE_CROSS_SECTION_SCHEMA),
+  const existingRightOfWayFt = useAtomValue(EXISTING_CROSS_SECTION_ATOM).street
+    .width;
+  const form = useForm<AlternativeFormValues>({
+    resolver: zodResolver(
+      ALTERNATIVE_CROSS_SECTION_SCHEMA,
+    ) as Resolver<AlternativeFormValues>,
     mode: 'onBlur',
     defaultValues: value,
   });
@@ -65,45 +77,20 @@ export function AlternativeCrossSectionForm({
     );
   }
 
-  function parseSignedWidthFt(text: string) {
-    const widthFt = parseWidthFt(text);
-    return text.trim().startsWith('-') ? -widthFt : widthFt;
-  }
-
-  function saveAdditionalRightOfWay() {
-    const { baseRightOfWayFt } = value;
-    let additionalFt = form.getValues('additionalRightOfWayFt') ?? 0;
-    const totalFt = getAlternativeWidthFt(baseRightOfWayFt, additionalFt);
-    if (isRightOfWayInRange(totalFt)) {
-      additionalFt = getAlternativeWidthFt(
-        normalizeRightOfWayFt(totalFt) - baseRightOfWayFt,
-        0,
-      );
-    }
-    form.setValue('additionalRightOfWayFt', additionalFt);
-    form.setValue(
-      'street.width',
-      getAlternativeWidthFt(baseRightOfWayFt, additionalFt),
-    );
-    void commitField(form, 'additionalRightOfWayFt', (additionalRightOfWayFt) =>
-      onCommit({
-        additionalRightOfWayFt,
-        street: {
-          ...value.street,
-          width: getAlternativeWidthFt(
-            baseRightOfWayFt,
-            additionalRightOfWayFt,
-          ),
-        },
-      }),
-    );
+  function saveRightOfWay() {
+    void commitField(form, 'street.width', (width) => {
+      if (width != null) {
+        const rightOfWayFt = normalizeRightOfWayFt(width);
+        form.setValue('street.width', rightOfWayFt);
+        onCommit({
+          street: { ...value.street, width: rightOfWayFt },
+        });
+      }
+    });
   }
 
   const currentSpeedMph =
     projectDetails.percentileSpeed85Mph ?? projectDetails.postedSpeedLimitMph;
-  const currentSpeedCaption = projectDetails.percentileSpeed85Mph
-    ? '85th percentile speed'
-    : 'Posted speed';
 
   return (
     <div className="space-y-4">
@@ -125,6 +112,33 @@ export function AlternativeCrossSectionForm({
                 />
               )}
             />
+            <div className="max-w-40">
+              <Controller
+                name="street.width"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <NumberField
+                    name={field.name}
+                    label="Right-of-way"
+                    min={MIN_RIGHT_OF_WAY_FT}
+                    max={MAX_RIGHT_OF_WAY_FT}
+                    step="any"
+                    inputMode="decimal"
+                    committedValue={value.street.width}
+                    endAdornment="ft"
+                    value={field.value}
+                    invalid={fieldState.invalid}
+                    error={fieldState.error}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    onCommit={saveRightOfWay}
+                  />
+                )}
+              />
+              <p className="mt-1 text-sm text-muted-foreground">
+                Existing: {existingRightOfWayFt}ft
+              </p>
+            </div>
           </div>
           <div className="w-fit">
             <Controller
@@ -154,17 +168,20 @@ export function AlternativeCrossSectionForm({
                     Current
                   </TableHead>
                   <TableHead className="w-[35%] bg-muted/30 text-center">
-                    Goal
+                    Target
                   </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 <TableRow className="hover:bg-transparent">
-                  <TableCell className="whitespace-normal">
-                    {currentSpeedCaption}
-                  </TableCell>
-                  <TableCell className="bg-muted/40 text-center align-middle">
+                  <TableCell className="whitespace-normal">Speed</TableCell>
+                  <TableCell className="flex flex-col items-center justify-center bg-muted/40 text-center align-middle">
                     <span className="font-medium">{currentSpeedMph}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {projectDetails.percentileSpeed85Mph
+                        ? '85th percentile'
+                        : 'Posted'}
+                    </span>
                   </TableCell>
                   <TableCell className="bg-muted/20 align-middle">
                     <Controller
@@ -195,7 +212,7 @@ export function AlternativeCrossSectionForm({
                     Average daily traffic
                   </TableCell>
                   <TableCell className="bg-muted/40 text-center align-middle font-medium">
-                    {projectDetails.averageDailyTraffic.toLocaleString()}
+                    {projectDetails.averageDailyTraffic?.toLocaleString()}
                   </TableCell>
                   <TableCell className="bg-muted/20 align-middle">
                     <Controller
@@ -215,46 +232,6 @@ export function AlternativeCrossSectionForm({
                         />
                       )}
                     />
-                  </TableCell>
-                </TableRow>
-                <TableRow className="hover:bg-transparent">
-                  <TableCell className="whitespace-normal">
-                    Additional right-of-way
-                  </TableCell>
-                  <TableCell className="bg-muted/40 text-center align-middle">
-                    <span className="font-medium">
-                      {value.baseRightOfWayFt} ft
-                    </span>
-                    <span className="block text-xs text-muted-foreground">
-                      Existing
-                    </span>
-                  </TableCell>
-                  <TableCell className="bg-muted/20 align-middle">
-                    <Controller
-                      name="additionalRightOfWayFt"
-                      control={form.control}
-                      render={({ field, fieldState }) => (
-                        <NumberField
-                          name={field.name}
-                          aria-label="Additional right-of-way"
-                          endAdornment="ft"
-                          inputMode="decimal"
-                          parse={parseSignedWidthFt}
-                          committedValue={value.additionalRightOfWayFt}
-                          value={field.value}
-                          invalid={fieldState.invalid}
-                          error={fieldState.error}
-                          onChange={field.onChange}
-                          onBlur={field.onBlur}
-                          onCommit={saveAdditionalRightOfWay}
-                        />
-                      )}
-                    />
-                    <span className="mt-1 block text-xs text-muted-foreground">
-                      {value.baseRightOfWayFt} ft +{' '}
-                      {value.additionalRightOfWayFt} ft = {value.street.width}{' '}
-                      ft total
-                    </span>
                   </TableCell>
                 </TableRow>
               </TableBody>

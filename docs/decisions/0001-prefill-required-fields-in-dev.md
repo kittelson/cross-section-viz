@@ -9,7 +9,8 @@ Reaching a later step (alternatives, output) means filling every earlier
 form by hand on each reload, because app state lives in memory. That slows
 down manual development, and it costs coding agents many browser actions per
 check. Some required fields have no default: the project-details selects
-(land use contexts, road function, downstream intersection), the
+(land use contexts, road function), the yes/no questions, posted
+speed, average daily traffic, the downstream intersection, the
 cross-section location, and the minimum-safe-dimension idea.
 
 ## Decision
