@@ -92,14 +92,17 @@ export function HomePage() {
           </p>
         </div>
         {isAnalysisActive && (
-          <ActiveAnalysisCard
-            community={projectDetails.community}
-            roadwayName={projectDetails.roadwayName}
-            street={existing.street}
-            alternativeCount={alternatives.length}
-            createdAt={createdAt}
-            onContinue={continueAnalysis}
-          />
+          <div className="mt-10 flex flex-col gap-2">
+            <div className="text-sm text-muted-foreground">Active Analysis</div>
+            <ActiveAnalysisCard
+              community={projectDetails.community}
+              roadwayName={projectDetails.roadwayName}
+              street={existing.street}
+              alternativeCount={alternatives.length}
+              createdAt={createdAt}
+              onContinue={continueAnalysis}
+            />
+          </div>
         )}
         <div className="mt-10 flex flex-wrap gap-4">
           <Button

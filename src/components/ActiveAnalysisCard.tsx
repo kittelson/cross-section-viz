@@ -42,7 +42,7 @@ export function ActiveAnalysisCard({
   const communityLabel = community.trim() || 'Community not entered';
 
   return (
-    <Card className="mt-10">
+    <Card>
       <CardHeader className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between">
         <div className="flex min-w-0 gap-4">
           <CardTitle>{title}</CardTitle>
@@ -59,7 +59,7 @@ export function ActiveAnalysisCard({
         <StreetImage
           street={street}
           label="Existing cross-section"
-          className="mx-auto max-h-60 w-full"
+          className="mx-auto w-full"
         />
       </CardContent>
       <CardFooter>
