@@ -1,4 +1,4 @@
-import { Check, Square } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { cn } from 'cn';
 import { GOAL_ICONS } from '@/lib/iconHelpers';
 import { PROJECT_GOAL_OPTIONS } from '@/projectDetails';
