@@ -17,12 +17,15 @@ function getGoalEffects(
   row: SuggestedEditRow,
   selectedGoals: ImpactGoalKey[],
 ): GoalEffect[] {
-  return selectedGoals.flatMap((goal) => {
-    const label =
-      PROJECT_GOAL_OPTIONS.find((option) => option.name === goal)?.label ??
-      goal;
-    return row[goal].map((effect) => ({ goal, label, effect }));
-  });
+  const selectedGoalSet = new Set(selectedGoals);
+  return PROJECT_GOAL_OPTIONS.flatMap((goal) =>
+    row[goal.name].map((effect) => ({
+      goal: goal.name,
+      label: goal.label,
+      effect,
+      isSelected: selectedGoalSet.has(goal.name),
+    })),
+  );
 }
 
 export function SuggestedEditCard({
@@ -43,7 +46,9 @@ export function SuggestedEditCard({
   const adverseEffects = goalEffects.filter(
     ({ effect }) => !isPositiveImpactGrade(effect.score),
   );
-  const neutralGoals = selectedGoals.filter((goal) => row[goal].length === 0);
+  const neutralGoals = PROJECT_GOAL_OPTIONS.map((goal) => goal.name).filter(
+    (goal) => row[goal].length === 0,
+  );
 
   return (
     <SuggestedEditDialog row={row} selectedGoals={selectedGoals}>
