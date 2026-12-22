@@ -1,11 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useAtom, useSetAtom } from 'jotai';
+import { useAtom } from 'jotai';
 import { commitField } from '@/commitField';
 import { BottomNavButtons } from '@/components/BottomNavButtons';
 import { StreetEditor } from '@/components/StreetEditor';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { ALTERNATIVES_ATOM, EXISTING_CROSS_SECTION_ATOM } from '@/atoms';
+import { EXISTING_CROSS_SECTION_ATOM } from '@/atoms';
 import { CrossSectionLocationMap } from '@/components/CrossSectionLocationMap';
 import { NumberField } from '@/components/ui/number-field';
 import {
@@ -14,11 +14,9 @@ import {
 } from '@/existingCrossSection';
 import { PATHS } from '@/paths';
 import {
-  getAlternativeWidthFt,
   MAX_RIGHT_OF_WAY_FT,
   MIN_RIGHT_OF_WAY_FT,
   normalizeRightOfWayFt,
-  parseWidthFt,
 } from '@/rightOfWay';
 import type { Street } from '@/schema/street';
 import { useRaiseFurthestStep } from '@/useRaiseFurthestStep';
@@ -29,7 +27,6 @@ export function ExistingCrossSectionPage() {
   const navigate = useNavigate();
   const raiseFurthestStep = useRaiseFurthestStep();
   const [existing, setExisting] = useAtom(EXISTING_CROSS_SECTION_ATOM);
-  const setAlternatives = useSetAtom(ALTERNATIVES_ATOM);
 
   const form = useForm<ExistingCrossSectionFormValues>({
     resolver: zodResolver(
@@ -52,19 +49,6 @@ export function ExistingCrossSectionPage() {
           ...current,
           street: { ...current.street, width: rightOfWayFt },
         }));
-        setAlternatives((current) =>
-          current.map((alternative) => ({
-            ...alternative,
-            baseRightOfWayFt: rightOfWayFt,
-            street: {
-              ...alternative.street,
-              width: getAlternativeWidthFt(
-                rightOfWayFt,
-                alternative.additionalRightOfWayFt,
-              ),
-            },
-          })),
-        );
       }
     });
   }
@@ -106,8 +90,8 @@ export function ExistingCrossSectionPage() {
                 label="Right-of-way"
                 min={MIN_RIGHT_OF_WAY_FT}
                 max={MAX_RIGHT_OF_WAY_FT}
+                step="any"
                 inputMode="decimal"
-                parse={parseWidthFt}
                 committedValue={existing.street.width}
                 endAdornment="ft"
                 value={field.value}

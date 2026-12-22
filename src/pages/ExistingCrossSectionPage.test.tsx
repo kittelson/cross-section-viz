@@ -29,7 +29,10 @@ describe('ExistingCrossSectionPage', () => {
     const store = createStore();
     renderExistingCrossSection(store);
     const user = userEvent.setup();
-    const rightOfWay = await screen.findByLabelText('Right-of-way');
+    const rightOfWay = (await screen.findByLabelText(
+      'Right-of-way',
+    )) as HTMLInputElement;
+    expect(rightOfWay.type).toBe('number');
 
     await user.clear(rightOfWay);
     await user.type(rightOfWay, '72');
