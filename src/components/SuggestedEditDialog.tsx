@@ -56,7 +56,7 @@ export function SuggestedEditDialog({
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-6xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <span className="text-muted-foreground" aria-hidden>
@@ -74,7 +74,7 @@ export function SuggestedEditDialog({
           neutralGoals={neutralGoals}
         />
         <div className="border-t pt-4">
-          <GoalEffectsDetails goalEffects={goalEffects} />
+          <GoalEffectsDetails row={row} selectedGoals={selectedGoals} />
         </div>
       </DialogContent>
     </Dialog>
