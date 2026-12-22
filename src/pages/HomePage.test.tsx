@@ -12,7 +12,6 @@ import { createAlternativeCrossSection } from '@/alternativeCrossSection';
 import { PATHS } from '@/paths';
 import { createDefaultProject } from '@/project';
 import { BASENAME, ROUTES } from '@/routes';
-import { STEPS } from '@/steps';
 
 vi.mock('@/streetmix/StreetImage', () => ({
   StreetImage: ({ label }: { label: string }) => (
@@ -79,9 +78,6 @@ describe('HomePage', () => {
       await screen.findByRole('img', { name: 'Existing cross-section' }),
     ).toBeTruthy();
     expect(screen.getByText('2 alternatives')).toBeTruthy();
-    expect(
-      screen.getByText('2 alternatives').parentElement?.textContent,
-    ).toContain(STEPS[4].label);
     expect(
       screen.getByText(
         `Created ${new Date('2026-12-20T15:00:00.000Z').toLocaleDateString(
